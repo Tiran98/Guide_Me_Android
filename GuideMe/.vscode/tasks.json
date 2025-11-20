@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Android App",
+			"type": "shell",
+			"command": "echo",
+			"args": [
+				"Android project created successfully. To build: 1. Open in Android Studio, 2. Sync Gradle, 3. Build > Make Project"
+			],
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

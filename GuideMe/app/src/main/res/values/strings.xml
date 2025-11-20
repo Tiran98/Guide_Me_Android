@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GuideMe Navigation</string>
+    
+    <!-- Language Selection -->
+    <string name="welcome_message">Welcome to GuideMe. Please select your preferred language.</string>
+    <string name="language_english">English</string>
+    <string name="language_sinhala">Sinhala</string>
+    <string name="say_english_or_sinhala">Say English or Sinhala to select your language</string>
+    <string name="language_selected">Language selected: %s</string>
+    <string name="language_not_recognized">Language not recognized. Please say English or Sinhala.</string>
+    
+    <!-- Onboarding -->
+    <string name="onboarding_welcome">Welcome to GuideMe. I will guide you through how to use this app.</string>
+    <string name="onboarding_voice_commands">You can control this app using voice commands. Say start guide to begin navigation, stop guide to end, and next to continue.</string>
+    <string name="onboarding_guidance">The app will provide guidance through voice and vibrations while you walk.</string>
+    <string name="onboarding_phone_position">Please keep your phone in your shirt pocket with the camera facing forward during use.</string>
+    <string name="onboarding_say_next">Say next to proceed to the main screen.</string>
+    <string name="say_next_to_continue">Say next to continue</string>
+    <string name="next_not_recognized">Command not recognized. Please say next to continue.</string>
+    
+    <!-- Main Activity -->
+    <string name="main_welcome">Welcome to GuideMe Navigation. Say start guide to begin navigation assistance.</string>
+    <string name="say_start_guide">Say start guide to begin navigation</string>
+    <string name="navigation_started">Navigation started. Keep your phone in your pocket and walk safely.</string>
+    <string name="navigation_stopped">Navigation stopped.</string>
+    <string name="say_stop_guide">Say stop guide to end navigation</string>
+    <string name="command_not_recognized">Command not recognized. Say start guide to begin or stop guide to end.</string>
+    
+    <!-- Navigation Guidance -->
+    <string name="obstacle_detected">Obstacle detected ahead. Please be careful.</string>
+    <string name="sidewalk_deviation">You are moving off the sidewalk. Please adjust your path.</string>
+    <string name="path_clear">Path is clear. Continue walking.</string>
+    <string name="guidance_active">Guidance is active. Walk carefully.</string>
+    
+    <!-- Error Messages -->
+    <string name="camera_permission_denied">Camera permission is required for navigation guidance.</string>
+    <string name="microphone_permission_denied">Microphone permission is required for voice commands.</string>
+    <string name="speech_recognition_not_available">Speech recognition is not available on this device.</string>
+    <string name="text_to_speech_not_available">Text to speech is not available on this device.</string>
+    <string name="camera_initialization_failed">Camera initialization failed. Please restart the app.</string>
+    <string name="stop_navigation_before_closing">Say stop guide to end navigation before closing</string>
+    <string name="complete_onboarding_first">Please complete the onboarding by saying next.</string>
+    
+    <!-- Accessibility -->
+    <string name="accessibility_language_button">Language selection button</string>
+    <string name="accessibility_main_content">Main navigation content</string>
+    <string name="accessibility_camera_preview">Camera preview for obstacle detection</string>
+    
+    <!-- Notifications -->
+    <string name="navigation_notification_title">GuideMe Navigation Active</string>
+    <string name="navigation_notification_text">Tap to return to app. Say stop guide to end navigation.</string>
+    <string name="navigation_channel_name">Navigation Guidance</string>
+    <string name="navigation_channel_description">Notifications for active navigation guidance</string>
+</resources>

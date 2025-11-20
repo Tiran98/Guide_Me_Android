@@ -1,0 +1,3 @@
+com.guideme.navigation.test
+style WhiteBackgroundDialogTheme
+style WhiteBackgroundTheme

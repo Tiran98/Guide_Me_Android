@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "com.guideme.navigation.app-mergeDebugResources-36:/layout/activity_main.xml",
+        "source": "com.guideme.navigation.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-mergeDebugResources-36:/layout/activity_onboarding.xml",
+        "source": "com.guideme.navigation.app-main-39:/layout/activity_onboarding.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-mergeDebugResources-36:/layout/activity_language_selection.xml",
+        "source": "com.guideme.navigation.app-main-39:/layout/activity_language_selection.xml"
+    }
+]

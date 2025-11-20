@@ -1,0 +1,463 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:2:1-75:12
+INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:2:1-75:12
+INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:2:1-75:12
+INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:2:1-75:12
+MERGED from [androidx.databinding:viewbinding:8.2.0] /Users/tiran/.gradle/caches/transforms-3/78e25c3fad51aed3820c47c7424f0ab9/transformed/viewbinding-8.2.0/AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.material:material:1.10.0] /Users/tiran/.gradle/caches/transforms-3/26b39cb81e782b40814f68c1201d33b8/transformed/material-1.10.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/tiran/.gradle/caches/transforms-3/f570898b3a8103785762393a2a8adf27/transformed/constraintlayout-2.1.4/AndroidManifest.xml:2:1-11:12
+MERGED from [androidx.camera:camera-view:1.2.2] /Users/tiran/.gradle/caches/transforms-3/c58b093f53683ce718eeaeae7cf4c9c4/transformed/camera-view-1.2.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /Users/tiran/.gradle/caches/transforms-3/9c6804c3479162785d18099be549470a/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.appcompat:appcompat:1.6.1] /Users/tiran/.gradle/caches/transforms-3/68b2f9db80fd5fbadc0f11fe19280caa/transformed/appcompat-1.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:17:1-34:12
+MERGED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:17:1-36:12
+MERGED from [androidx.camera:camera-lifecycle:1.2.2] /Users/tiran/.gradle/caches/transforms-3/d8a0899573d5656511dd917c36e7d65e/transformed/camera-lifecycle-1.2.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.camera:camera-video:1.2.2] /Users/tiran/.gradle/caches/transforms-3/3939b641cb210aa7211a9a1e98f29a32/transformed/camera-video-1.2.2/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.camera:camera-core:1.2.2] /Users/tiran/.gradle/caches/transforms-3/25df4210a29ebd7d32e11b074972e2fe/transformed/camera-core-1.2.2/AndroidManifest.xml:17:1-36:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] /Users/tiran/.gradle/caches/transforms-3/3eaabffba04d3405ae5b47cdc093003a/transformed/emoji2-views-helper-1.2.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/tiran/.gradle/caches/transforms-3/92be139cae67e2e7bc08fde1b9eb92c2/transformed/viewpager2-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.fragment:fragment:1.5.5] /Users/tiran/.gradle/caches/transforms-3/61187d81c179589e76973a02fee9358a/transformed/fragment-1.5.5/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity:1.8.0] /Users/tiran/.gradle/caches/transforms-3/0354b5ff0e51c8e187b6580262d4afc8/transformed/activity-1.8.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /Users/tiran/.gradle/caches/transforms-3/b3ec49e3bd148e7f3cb89fa5ebfe2900/transformed/drawerlayout-1.1.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /Users/tiran/.gradle/caches/transforms-3/60826601360d9b486139743ee08a3fad/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /Users/tiran/.gradle/caches/transforms-3/2834d0dd5d95ba7b2970106115ac495f/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.transition:transition:1.2.0] /Users/tiran/.gradle/caches/transforms-3/49189e2de297efe064d43790c3efa570/transformed/transition-1.2.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/tiran/.gradle/caches/transforms-3/d649897420ac1028057c37b95a418b9f/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/tiran/.gradle/caches/transforms-3/0f90c68179b8a6322328a0ef08a6bee8/transformed/vectordrawable-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/tiran/.gradle/caches/transforms-3/31048ef192dd2b365bfbd09c13c36f95/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.loader:loader:1.0.0] /Users/tiran/.gradle/caches/transforms-3/16d5d7615e8c23452fc0891a514c9cde/transformed/loader-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/tiran/.gradle/caches/transforms-3/e6ef4efb5339e08f56d9b91f47593720/transformed/savedstate-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.1] /Users/tiran/.gradle/caches/transforms-3/49e19177b8398a3626c88549678437f8/transformed/lifecycle-livedata-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.1] /Users/tiran/.gradle/caches/transforms-3/59d999e8d0af6684ae51f7300a021787/transformed/lifecycle-livedata-core-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.1] /Users/tiran/.gradle/caches/transforms-3/f81406677536a6dcf275209f173ea587/transformed/lifecycle-viewmodel-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.1] /Users/tiran/.gradle/caches/transforms-3/0ddd643d657667b821a9d305a66eb474/transformed/lifecycle-runtime-2.6.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.1] /Users/tiran/.gradle/caches/transforms-3/bf111216fd99f02162b65b615abf3f82/transformed/lifecycle-viewmodel-savedstate-2.6.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core-ktx:1.9.0] /Users/tiran/.gradle/caches/transforms-3/d635b5a0ba72a13188554f6afe91cca3/transformed/core-ktx-1.9.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/tiran/.gradle/caches/transforms-3/b162b02894c5d9a87d33e417890e4f6a/transformed/viewpager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] /Users/tiran/.gradle/caches/transforms-3/6eea87818f87ab9b04ee557a5dfb9629/transformed/recyclerview-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.customview:customview:1.1.0] /Users/tiran/.gradle/caches/transforms-3/5cf33c513eb8caa16208701b68e21c73/transformed/customview-1.1.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:17:1-30:12
+MERGED from [org.tensorflow:tensorflow-lite-support:0.4.4] /Users/tiran/.gradle/caches/transforms-3/ef52dc2ec7f2e5e4c09eafc20f984cae/transformed/tensorflow-lite-support-0.4.4/AndroidManifest.xml:2:1-5:12
+MERGED from [org.tensorflow:tensorflow-lite:2.13.0] /Users/tiran/.gradle/caches/transforms-3/b41f363ea3886853e12b333089ab7e57/transformed/tensorflow-lite-2.13.0/AndroidManifest.xml:2:1-11:12
+MERGED from [org.tensorflow:tensorflow-lite-task-vision:0.4.4] /Users/tiran/.gradle/caches/transforms-3/fd945eda376040b271e487d0dbc79b45/transformed/tensorflow-lite-task-vision-0.4.4/AndroidManifest.xml:2:1-9:12
+MERGED from [org.tensorflow:tensorflow-lite-gpu:2.13.0] /Users/tiran/.gradle/caches/transforms-3/2946b9a2cdbfcb20d9042927891fc220/transformed/tensorflow-lite-gpu-2.13.0/AndroidManifest.xml:2:1-11:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/tiran/.gradle/caches/transforms-3/c1e39a7da963908eca4cd95d680aa986/transformed/cursoradapter-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/tiran/.gradle/caches/transforms-3/22c3b2c5ad8dfeb161cae2b1bd3a8a26/transformed/cardview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/tiran/.gradle/caches/transforms-3/89a61fca4cd00300dafa918f1348ef15/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /Users/tiran/.gradle/caches/transforms-3/3c756e9d127710a561e373bcf1645d7d/transformed/exifinterface-1.3.2/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/tiran/.gradle/caches/transforms-3/2891c34c6af76e2a2166c17c3e4b882f/transformed/startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.0.0] /Users/tiran/.gradle/caches/transforms-3/a99b2682549ccad85c1c363b55de7292/transformed/tracing-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/tiran/.gradle/caches/transforms-3/9f3c6ebe568ae4e3c0b389028f3670a0/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/tiran/.gradle/caches/transforms-3/58f44c99caf86211638d81a3964db1aa/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/tiran/.gradle/caches/transforms-3/926834fefa001d0b1b398c04469f1216/transformed/documentfile-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/tiran/.gradle/caches/transforms-3/f87bfc9271032afb0aaed2affb036761/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] /Users/tiran/.gradle/caches/transforms-3/6da716dd69baf3798661bc0e417a4270/transformed/print-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] /Users/tiran/.gradle/caches/transforms-3/1bef7cd3c886900d7bdb70487368d1d0/transformed/annotation-experimental-1.3.0/AndroidManifest.xml:17:1-22:12
+MERGED from [org.tensorflow:tensorflow-lite-support-api:0.4.4] /Users/tiran/.gradle/caches/transforms-3/e5ee0e163c0b5ec990e4ee21c370bc42/transformed/tensorflow-lite-support-api-0.4.4/AndroidManifest.xml:2:1-5:12
+MERGED from [org.tensorflow:tensorflow-lite-api:2.13.0] /Users/tiran/.gradle/caches/transforms-3/b455dbcd9a869eecc98f0e0b747ad8a0/transformed/tensorflow-lite-api-2.13.0/AndroidManifest.xml:2:1-11:12
+MERGED from [org.tensorflow:tensorflow-lite-task-base:0.4.4] /Users/tiran/.gradle/caches/transforms-3/ec1d2edf4b71268f85c7354182ff9878/transformed/tensorflow-lite-task-base-0.4.4/AndroidManifest.xml:2:1-6:12
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /Users/tiran/.gradle/caches/transforms-3/ca3f76cfbd9a63dd2fd92598d33545eb/transformed/image-1.0.0-beta1/AndroidManifest.xml:2:1-9:12
+	package
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:4:5-37
+		INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml
+	xmlns:tools
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:3:5-51
+	android:versionCode
+		INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.CAMERA
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:7:5-65
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:7:22-62
+uses-permission#android.permission.RECORD_AUDIO
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:10:5-71
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:10:22-68
+uses-permission#android.permission.VIBRATE
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:13:5-66
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:13:22-63
+uses-permission#android.permission.INTERNET
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:16:5-67
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:16:22-64
+uses-permission#android.permission.WAKE_LOCK
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:19:5-68
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:19:22-65
+uses-permission#android.permission.FOREGROUND_SERVICE
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:22:5-77
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:22:22-74
+uses-permission#android.permission.FOREGROUND_SERVICE_CAMERA
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:23:5-84
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:23:22-81
+uses-feature#android.hardware.camera
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:26:5-28:35
+	android:required
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:28:9-32
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:27:9-47
+uses-feature#android.hardware.camera.autofocus
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:29:5-31:35
+	android:required
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:31:9-32
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:30:9-57
+application
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:33:5-73:19
+INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:33:5-73:19
+MERGED from [com.google.android.material:material:1.10.0] /Users/tiran/.gradle/caches/transforms-3/26b39cb81e782b40814f68c1201d33b8/transformed/material-1.10.0/AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.material:material:1.10.0] /Users/tiran/.gradle/caches/transforms-3/26b39cb81e782b40814f68c1201d33b8/transformed/material-1.10.0/AndroidManifest.xml:22:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/tiran/.gradle/caches/transforms-3/f570898b3a8103785762393a2a8adf27/transformed/constraintlayout-2.1.4/AndroidManifest.xml:9:5-20
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/tiran/.gradle/caches/transforms-3/f570898b3a8103785762393a2a8adf27/transformed/constraintlayout-2.1.4/AndroidManifest.xml:9:5-20
+MERGED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:28:5-32:19
+MERGED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:28:5-32:19
+MERGED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-core:1.2.2] /Users/tiran/.gradle/caches/transforms-3/25df4210a29ebd7d32e11b074972e2fe/transformed/camera-core-1.2.2/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-core:1.2.2] /Users/tiran/.gradle/caches/transforms-3/25df4210a29ebd7d32e11b074972e2fe/transformed/camera-core-1.2.2/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:28:5-89
+MERGED from [org.tensorflow:tensorflow-lite:2.13.0] /Users/tiran/.gradle/caches/transforms-3/b41f363ea3886853e12b333089ab7e57/transformed/tensorflow-lite-2.13.0/AndroidManifest.xml:9:5-20
+MERGED from [org.tensorflow:tensorflow-lite:2.13.0] /Users/tiran/.gradle/caches/transforms-3/b41f363ea3886853e12b333089ab7e57/transformed/tensorflow-lite-2.13.0/AndroidManifest.xml:9:5-20
+MERGED from [org.tensorflow:tensorflow-lite-gpu:2.13.0] /Users/tiran/.gradle/caches/transforms-3/2946b9a2cdbfcb20d9042927891fc220/transformed/tensorflow-lite-gpu-2.13.0/AndroidManifest.xml:9:5-20
+MERGED from [org.tensorflow:tensorflow-lite-gpu:2.13.0] /Users/tiran/.gradle/caches/transforms-3/2946b9a2cdbfcb20d9042927891fc220/transformed/tensorflow-lite-gpu-2.13.0/AndroidManifest.xml:9:5-20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/tiran/.gradle/caches/transforms-3/89a61fca4cd00300dafa918f1348ef15/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/tiran/.gradle/caches/transforms-3/89a61fca4cd00300dafa918f1348ef15/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/tiran/.gradle/caches/transforms-3/2891c34c6af76e2a2166c17c3e4b882f/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/tiran/.gradle/caches/transforms-3/2891c34c6af76e2a2166c17c3e4b882f/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [org.tensorflow:tensorflow-lite-api:2.13.0] /Users/tiran/.gradle/caches/transforms-3/b455dbcd9a869eecc98f0e0b747ad8a0/transformed/tensorflow-lite-api-2.13.0/AndroidManifest.xml:9:5-20
+MERGED from [org.tensorflow:tensorflow-lite-api:2.13.0] /Users/tiran/.gradle/caches/transforms-3/b455dbcd9a869eecc98f0e0b747ad8a0/transformed/tensorflow-lite-api-2.13.0/AndroidManifest.xml:9:5-20
+MERGED from [org.tensorflow:tensorflow-lite-task-base:0.4.4] /Users/tiran/.gradle/caches/transforms-3/ec1d2edf4b71268f85c7354182ff9878/transformed/tensorflow-lite-task-base-0.4.4/AndroidManifest.xml:4:4-5:18
+MERGED from [org.tensorflow:tensorflow-lite-task-base:0.4.4] /Users/tiran/.gradle/caches/transforms-3/ec1d2edf4b71268f85c7354182ff9878/transformed/tensorflow-lite-task-base-0.4.4/AndroidManifest.xml:4:4-5:18
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /Users/tiran/.gradle/caches/transforms-3/ca3f76cfbd9a63dd2fd92598d33545eb/transformed/image-1.0.0-beta1/AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /Users/tiran/.gradle/caches/transforms-3/ca3f76cfbd9a63dd2fd92598d33545eb/transformed/image-1.0.0-beta1/AndroidManifest.xml:7:5-20
+	android:extractNativeLibs
+		INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml
+	android:requestLegacyExternalStorage
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:38:9-52
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
+	android:label
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:36:9-41
+	tools:targetApi
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:39:9-29
+	android:icon
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:35:9-43
+	android:allowBackup
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:34:9-35
+	android:theme
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:37:9-40
+activity#com.guideme.navigation.activities.LanguageSelectionActivity
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:42:9-51:20
+	android:screenOrientation
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:45:13-49
+	android:launchMode
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:46:13-43
+	android:exported
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:44:13-36
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:43:13-65
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:47:13-50:29
+action#android.intent.action.MAIN
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:48:17-69
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:48:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:49:17-77
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:49:27-74
+activity#com.guideme.navigation.activities.OnboardingActivity
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:54:9-58:46
+	android:screenOrientation
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:57:13-49
+	android:launchMode
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:58:13-43
+	android:exported
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:56:13-37
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:55:13-58
+activity#com.guideme.navigation.activities.MainActivity
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:61:9-65:46
+	android:screenOrientation
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:64:13-49
+	android:launchMode
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:65:13-43
+	android:exported
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:63:13-37
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:62:13-52
+service#com.guideme.navigation.services.NavigationService
+ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:68:9-71:54
+	android:exported
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:70:13-37
+	android:foregroundServiceType
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:71:13-51
+	android:name
+		ADDED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:69:13-55
+uses-sdk
+INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml
+INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml
+MERGED from [androidx.databinding:viewbinding:8.2.0] /Users/tiran/.gradle/caches/transforms-3/78e25c3fad51aed3820c47c7424f0ab9/transformed/viewbinding-8.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:viewbinding:8.2.0] /Users/tiran/.gradle/caches/transforms-3/78e25c3fad51aed3820c47c7424f0ab9/transformed/viewbinding-8.2.0/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.material:material:1.10.0] /Users/tiran/.gradle/caches/transforms-3/26b39cb81e782b40814f68c1201d33b8/transformed/material-1.10.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.material:material:1.10.0] /Users/tiran/.gradle/caches/transforms-3/26b39cb81e782b40814f68c1201d33b8/transformed/material-1.10.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/tiran/.gradle/caches/transforms-3/f570898b3a8103785762393a2a8adf27/transformed/constraintlayout-2.1.4/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.constraintlayout:constraintlayout:2.1.4] /Users/tiran/.gradle/caches/transforms-3/f570898b3a8103785762393a2a8adf27/transformed/constraintlayout-2.1.4/AndroidManifest.xml:5:5-7:41
+MERGED from [androidx.camera:camera-view:1.2.2] /Users/tiran/.gradle/caches/transforms-3/c58b093f53683ce718eeaeae7cf4c9c4/transformed/camera-view-1.2.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.camera:camera-view:1.2.2] /Users/tiran/.gradle/caches/transforms-3/c58b093f53683ce718eeaeae7cf4c9c4/transformed/camera-view-1.2.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /Users/tiran/.gradle/caches/transforms-3/9c6804c3479162785d18099be549470a/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /Users/tiran/.gradle/caches/transforms-3/9c6804c3479162785d18099be549470a/transformed/appcompat-resources-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] /Users/tiran/.gradle/caches/transforms-3/68b2f9db80fd5fbadc0f11fe19280caa/transformed/appcompat-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] /Users/tiran/.gradle/caches/transforms-3/68b2f9db80fd5fbadc0f11fe19280caa/transformed/appcompat-1.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-lifecycle:1.2.2] /Users/tiran/.gradle/caches/transforms-3/d8a0899573d5656511dd917c36e7d65e/transformed/camera-lifecycle-1.2.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.camera:camera-lifecycle:1.2.2] /Users/tiran/.gradle/caches/transforms-3/d8a0899573d5656511dd917c36e7d65e/transformed/camera-lifecycle-1.2.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.camera:camera-video:1.2.2] /Users/tiran/.gradle/caches/transforms-3/3939b641cb210aa7211a9a1e98f29a32/transformed/camera-video-1.2.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.camera:camera-video:1.2.2] /Users/tiran/.gradle/caches/transforms-3/3939b641cb210aa7211a9a1e98f29a32/transformed/camera-video-1.2.2/AndroidManifest.xml:20:5-44
+MERGED from [androidx.camera:camera-core:1.2.2] /Users/tiran/.gradle/caches/transforms-3/25df4210a29ebd7d32e11b074972e2fe/transformed/camera-core-1.2.2/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-core:1.2.2] /Users/tiran/.gradle/caches/transforms-3/25df4210a29ebd7d32e11b074972e2fe/transformed/camera-core-1.2.2/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] /Users/tiran/.gradle/caches/transforms-3/3eaabffba04d3405ae5b47cdc093003a/transformed/emoji2-views-helper-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] /Users/tiran/.gradle/caches/transforms-3/3eaabffba04d3405ae5b47cdc093003a/transformed/emoji2-views-helper-1.2.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/tiran/.gradle/caches/transforms-3/92be139cae67e2e7bc08fde1b9eb92c2/transformed/viewpager2-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.viewpager2:viewpager2:1.0.0] /Users/tiran/.gradle/caches/transforms-3/92be139cae67e2e7bc08fde1b9eb92c2/transformed/viewpager2-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.5.5] /Users/tiran/.gradle/caches/transforms-3/61187d81c179589e76973a02fee9358a/transformed/fragment-1.5.5/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.5.5] /Users/tiran/.gradle/caches/transforms-3/61187d81c179589e76973a02fee9358a/transformed/fragment-1.5.5/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.8.0] /Users/tiran/.gradle/caches/transforms-3/0354b5ff0e51c8e187b6580262d4afc8/transformed/activity-1.8.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.8.0] /Users/tiran/.gradle/caches/transforms-3/0354b5ff0e51c8e187b6580262d4afc8/transformed/activity-1.8.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /Users/tiran/.gradle/caches/transforms-3/b3ec49e3bd148e7f3cb89fa5ebfe2900/transformed/drawerlayout-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.drawerlayout:drawerlayout:1.1.1] /Users/tiran/.gradle/caches/transforms-3/b3ec49e3bd148e7f3cb89fa5ebfe2900/transformed/drawerlayout-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /Users/tiran/.gradle/caches/transforms-3/60826601360d9b486139743ee08a3fad/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.coordinatorlayout:coordinatorlayout:1.1.0] /Users/tiran/.gradle/caches/transforms-3/60826601360d9b486139743ee08a3fad/transformed/coordinatorlayout-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /Users/tiran/.gradle/caches/transforms-3/2834d0dd5d95ba7b2970106115ac495f/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /Users/tiran/.gradle/caches/transforms-3/2834d0dd5d95ba7b2970106115ac495f/transformed/dynamicanimation-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.transition:transition:1.2.0] /Users/tiran/.gradle/caches/transforms-3/49189e2de297efe064d43790c3efa570/transformed/transition-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.transition:transition:1.2.0] /Users/tiran/.gradle/caches/transforms-3/49189e2de297efe064d43790c3efa570/transformed/transition-1.2.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/tiran/.gradle/caches/transforms-3/d649897420ac1028057c37b95a418b9f/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] /Users/tiran/.gradle/caches/transforms-3/d649897420ac1028057c37b95a418b9f/transformed/vectordrawable-animated-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/tiran/.gradle/caches/transforms-3/0f90c68179b8a6322328a0ef08a6bee8/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] /Users/tiran/.gradle/caches/transforms-3/0f90c68179b8a6322328a0ef08a6bee8/transformed/vectordrawable-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/tiran/.gradle/caches/transforms-3/31048ef192dd2b365bfbd09c13c36f95/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /Users/tiran/.gradle/caches/transforms-3/31048ef192dd2b365bfbd09c13c36f95/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /Users/tiran/.gradle/caches/transforms-3/16d5d7615e8c23452fc0891a514c9cde/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] /Users/tiran/.gradle/caches/transforms-3/16d5d7615e8c23452fc0891a514c9cde/transformed/loader-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/tiran/.gradle/caches/transforms-3/e6ef4efb5339e08f56d9b91f47593720/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/tiran/.gradle/caches/transforms-3/e6ef4efb5339e08f56d9b91f47593720/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.1] /Users/tiran/.gradle/caches/transforms-3/49e19177b8398a3626c88549678437f8/transformed/lifecycle-livedata-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.6.1] /Users/tiran/.gradle/caches/transforms-3/49e19177b8398a3626c88549678437f8/transformed/lifecycle-livedata-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.1] /Users/tiran/.gradle/caches/transforms-3/59d999e8d0af6684ae51f7300a021787/transformed/lifecycle-livedata-core-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.6.1] /Users/tiran/.gradle/caches/transforms-3/59d999e8d0af6684ae51f7300a021787/transformed/lifecycle-livedata-core-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.1] /Users/tiran/.gradle/caches/transforms-3/f81406677536a6dcf275209f173ea587/transformed/lifecycle-viewmodel-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.6.1] /Users/tiran/.gradle/caches/transforms-3/f81406677536a6dcf275209f173ea587/transformed/lifecycle-viewmodel-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.1] /Users/tiran/.gradle/caches/transforms-3/0ddd643d657667b821a9d305a66eb474/transformed/lifecycle-runtime-2.6.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.1] /Users/tiran/.gradle/caches/transforms-3/0ddd643d657667b821a9d305a66eb474/transformed/lifecycle-runtime-2.6.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.1] /Users/tiran/.gradle/caches/transforms-3/bf111216fd99f02162b65b615abf3f82/transformed/lifecycle-viewmodel-savedstate-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.1] /Users/tiran/.gradle/caches/transforms-3/bf111216fd99f02162b65b615abf3f82/transformed/lifecycle-viewmodel-savedstate-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core-ktx:1.9.0] /Users/tiran/.gradle/caches/transforms-3/d635b5a0ba72a13188554f6afe91cca3/transformed/core-ktx-1.9.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.9.0] /Users/tiran/.gradle/caches/transforms-3/d635b5a0ba72a13188554f6afe91cca3/transformed/core-ktx-1.9.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/tiran/.gradle/caches/transforms-3/b162b02894c5d9a87d33e417890e4f6a/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] /Users/tiran/.gradle/caches/transforms-3/b162b02894c5d9a87d33e417890e4f6a/transformed/viewpager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] /Users/tiran/.gradle/caches/transforms-3/6eea87818f87ab9b04ee557a5dfb9629/transformed/recyclerview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.recyclerview:recyclerview:1.1.0] /Users/tiran/.gradle/caches/transforms-3/6eea87818f87ab9b04ee557a5dfb9629/transformed/recyclerview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.1.0] /Users/tiran/.gradle/caches/transforms-3/5cf33c513eb8caa16208701b68e21c73/transformed/customview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.customview:customview:1.1.0] /Users/tiran/.gradle/caches/transforms-3/5cf33c513eb8caa16208701b68e21c73/transformed/customview-1.1.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:20:5-44
+MERGED from [org.tensorflow:tensorflow-lite-support:0.4.4] /Users/tiran/.gradle/caches/transforms-3/ef52dc2ec7f2e5e4c09eafc20f984cae/transformed/tensorflow-lite-support-0.4.4/AndroidManifest.xml:4:3-71
+MERGED from [org.tensorflow:tensorflow-lite-support:0.4.4] /Users/tiran/.gradle/caches/transforms-3/ef52dc2ec7f2e5e4c09eafc20f984cae/transformed/tensorflow-lite-support-0.4.4/AndroidManifest.xml:4:3-71
+MERGED from [org.tensorflow:tensorflow-lite:2.13.0] /Users/tiran/.gradle/caches/transforms-3/b41f363ea3886853e12b333089ab7e57/transformed/tensorflow-lite-2.13.0/AndroidManifest.xml:6:5-7:38
+MERGED from [org.tensorflow:tensorflow-lite:2.13.0] /Users/tiran/.gradle/caches/transforms-3/b41f363ea3886853e12b333089ab7e57/transformed/tensorflow-lite-2.13.0/AndroidManifest.xml:6:5-7:38
+MERGED from [org.tensorflow:tensorflow-lite-task-vision:0.4.4] /Users/tiran/.gradle/caches/transforms-3/fd945eda376040b271e487d0dbc79b45/transformed/tensorflow-lite-task-vision-0.4.4/AndroidManifest.xml:5:5-7:41
+MERGED from [org.tensorflow:tensorflow-lite-task-vision:0.4.4] /Users/tiran/.gradle/caches/transforms-3/fd945eda376040b271e487d0dbc79b45/transformed/tensorflow-lite-task-vision-0.4.4/AndroidManifest.xml:5:5-7:41
+MERGED from [org.tensorflow:tensorflow-lite-gpu:2.13.0] /Users/tiran/.gradle/caches/transforms-3/2946b9a2cdbfcb20d9042927891fc220/transformed/tensorflow-lite-gpu-2.13.0/AndroidManifest.xml:6:5-7:38
+MERGED from [org.tensorflow:tensorflow-lite-gpu:2.13.0] /Users/tiran/.gradle/caches/transforms-3/2946b9a2cdbfcb20d9042927891fc220/transformed/tensorflow-lite-gpu-2.13.0/AndroidManifest.xml:6:5-7:38
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/tiran/.gradle/caches/transforms-3/c1e39a7da963908eca4cd95d680aa986/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /Users/tiran/.gradle/caches/transforms-3/c1e39a7da963908eca4cd95d680aa986/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/tiran/.gradle/caches/transforms-3/22c3b2c5ad8dfeb161cae2b1bd3a8a26/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.cardview:cardview:1.0.0] /Users/tiran/.gradle/caches/transforms-3/22c3b2c5ad8dfeb161cae2b1bd3a8a26/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/tiran/.gradle/caches/transforms-3/89a61fca4cd00300dafa918f1348ef15/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/tiran/.gradle/caches/transforms-3/89a61fca4cd00300dafa918f1348ef15/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /Users/tiran/.gradle/caches/transforms-3/3c756e9d127710a561e373bcf1645d7d/transformed/exifinterface-1.3.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /Users/tiran/.gradle/caches/transforms-3/3c756e9d127710a561e373bcf1645d7d/transformed/exifinterface-1.3.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/tiran/.gradle/caches/transforms-3/2891c34c6af76e2a2166c17c3e4b882f/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/tiran/.gradle/caches/transforms-3/2891c34c6af76e2a2166c17c3e4b882f/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.0.0] /Users/tiran/.gradle/caches/transforms-3/a99b2682549ccad85c1c363b55de7292/transformed/tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] /Users/tiran/.gradle/caches/transforms-3/a99b2682549ccad85c1c363b55de7292/transformed/tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/tiran/.gradle/caches/transforms-3/9f3c6ebe568ae4e3c0b389028f3670a0/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/tiran/.gradle/caches/transforms-3/9f3c6ebe568ae4e3c0b389028f3670a0/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/tiran/.gradle/caches/transforms-3/58f44c99caf86211638d81a3964db1aa/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/tiran/.gradle/caches/transforms-3/58f44c99caf86211638d81a3964db1aa/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/tiran/.gradle/caches/transforms-3/926834fefa001d0b1b398c04469f1216/transformed/documentfile-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] /Users/tiran/.gradle/caches/transforms-3/926834fefa001d0b1b398c04469f1216/transformed/documentfile-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/tiran/.gradle/caches/transforms-3/f87bfc9271032afb0aaed2affb036761/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] /Users/tiran/.gradle/caches/transforms-3/f87bfc9271032afb0aaed2affb036761/transformed/localbroadcastmanager-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /Users/tiran/.gradle/caches/transforms-3/6da716dd69baf3798661bc0e417a4270/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] /Users/tiran/.gradle/caches/transforms-3/6da716dd69baf3798661bc0e417a4270/transformed/print-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] /Users/tiran/.gradle/caches/transforms-3/1bef7cd3c886900d7bdb70487368d1d0/transformed/annotation-experimental-1.3.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] /Users/tiran/.gradle/caches/transforms-3/1bef7cd3c886900d7bdb70487368d1d0/transformed/annotation-experimental-1.3.0/AndroidManifest.xml:20:5-44
+MERGED from [org.tensorflow:tensorflow-lite-support-api:0.4.4] /Users/tiran/.gradle/caches/transforms-3/e5ee0e163c0b5ec990e4ee21c370bc42/transformed/tensorflow-lite-support-api-0.4.4/AndroidManifest.xml:4:3-71
+MERGED from [org.tensorflow:tensorflow-lite-support-api:0.4.4] /Users/tiran/.gradle/caches/transforms-3/e5ee0e163c0b5ec990e4ee21c370bc42/transformed/tensorflow-lite-support-api-0.4.4/AndroidManifest.xml:4:3-71
+MERGED from [org.tensorflow:tensorflow-lite-api:2.13.0] /Users/tiran/.gradle/caches/transforms-3/b455dbcd9a869eecc98f0e0b747ad8a0/transformed/tensorflow-lite-api-2.13.0/AndroidManifest.xml:6:5-7:38
+MERGED from [org.tensorflow:tensorflow-lite-api:2.13.0] /Users/tiran/.gradle/caches/transforms-3/b455dbcd9a869eecc98f0e0b747ad8a0/transformed/tensorflow-lite-api-2.13.0/AndroidManifest.xml:6:5-7:38
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /Users/tiran/.gradle/caches/transforms-3/ca3f76cfbd9a63dd2fd92598d33545eb/transformed/image-1.0.0-beta1/AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.odml:image:1.0.0-beta1] /Users/tiran/.gradle/caches/transforms-3/ca3f76cfbd9a63dd2fd92598d33545eb/transformed/image-1.0.0-beta1/AndroidManifest.xml:5:5-44
+	android:targetSdkVersion
+		INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml
+queries
+ADDED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:22:5-26:15
+intent#action:name:androidx.camera.extensions.action.VENDOR_ACTION
+ADDED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:23:9-25:18
+action#androidx.camera.extensions.action.VENDOR_ACTION
+ADDED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:24:13-86
+	android:name
+		ADDED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:24:21-83
+uses-library#androidx.camera.extensions.impl
+ADDED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:29:9-31:40
+	android:required
+		ADDED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:31:13-37
+	android:name
+		ADDED from [androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:30:13-59
+service#androidx.camera.core.impl.MetadataHolderService
+ADDED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:24:9-33:19
+MERGED from [androidx.camera:camera-core:1.2.2] /Users/tiran/.gradle/caches/transforms-3/25df4210a29ebd7d32e11b074972e2fe/transformed/camera-core-1.2.2/AndroidManifest.xml:29:9-33:78
+MERGED from [androidx.camera:camera-core:1.2.2] /Users/tiran/.gradle/caches/transforms-3/25df4210a29ebd7d32e11b074972e2fe/transformed/camera-core-1.2.2/AndroidManifest.xml:29:9-33:78
+	tools:node
+		ADDED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:29:13-31
+	android:enabled
+		ADDED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:26:13-36
+	android:exported
+		ADDED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:28:13-75
+	android:name
+		ADDED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:25:13-75
+meta-data#androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER
+ADDED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:30:13-32:89
+	android:value
+		ADDED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:32:17-86
+	android:name
+		ADDED from [androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:31:17-103
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/tiran/.gradle/caches/transforms-3/2891c34c6af76e2a2166c17c3e4b882f/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/tiran/.gradle/caches/transforms-3/2891c34c6af76e2a2166c17c3e4b882f/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:30:17-75
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
+permission#com.guideme.navigation.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
+uses-permission#com.guideme.navigation.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.9.0] /Users/tiran/.gradle/caches/transforms-3/69031d9de34e6ae4e80492f7a424b6d1/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
+IMPLIED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:2:1-75:12 reason: src.java.org.tensorflow.lite.task.core has a targetSdkVersion < 4
+uses-permission#android.permission.READ_PHONE_STATE
+IMPLIED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:2:1-75:12 reason: src.java.org.tensorflow.lite.task.core has a targetSdkVersion < 4
+uses-permission#android.permission.READ_EXTERNAL_STORAGE
+IMPLIED from /Users/tiran/Documents/Tiran/GuideMe/app/src/main/AndroidManifest.xml:2:1-75:12 reason: src.java.org.tensorflow.lite.task.core requested WRITE_EXTERNAL_STORAGE

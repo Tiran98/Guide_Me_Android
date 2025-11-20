@@ -1,0 +1,6 @@
+com.guideme.navigation.test.app-annotation-experimental-1.3.0-0 /Users/tiran/.gradle/caches/transforms-3/1bef7cd3c886900d7bdb70487368d1d0/transformed/annotation-experimental-1.3.0/res
+com.guideme.navigation.test.app-core-1.5.0-1 /Users/tiran/.gradle/caches/transforms-3/f4ba8e091f6c74692628b73a584460b8/transformed/core-1.5.0/res
+com.guideme.navigation.test.app-androidTest-2 /Users/tiran/Documents/Tiran/GuideMe/app/build/generated/res/resValues/androidTest/debug
+com.guideme.navigation.test.app-mergeDebugAndroidTestResources-3 /Users/tiran/Documents/Tiran/GuideMe/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+com.guideme.navigation.test.app-mergeDebugAndroidTestResources-4 /Users/tiran/Documents/Tiran/GuideMe/app/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+com.guideme.navigation.test.app-merged_res-5 /Users/tiran/Documents/Tiran/GuideMe/app/build/intermediates/merged_res/debugAndroidTest

@@ -1,0 +1,46 @@
+[
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/mipmap-hdpi_ic_launcher.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/mipmap-hdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/mipmap-xxhdpi_ic_launcher.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/mipmap-xxhdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/mipmap-xxxhdpi_ic_launcher.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/mipmap-xxxhdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/layout_activity_main.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/drawable_ic_navigation.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/drawable/ic_navigation.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/mipmap-xhdpi_ic_launcher.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/mipmap-xhdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/mipmap-mdpi_ic_launcher.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/mipmap-mdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/layout_activity_language_selection.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/layout/activity_language_selection.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/layout_activity_onboarding.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/layout/activity_onboarding.xml"
+    }
+]
