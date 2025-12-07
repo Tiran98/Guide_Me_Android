@@ -93,155 +93,154 @@
 59-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:36:9-41
 60        android:requestLegacyExternalStorage="true"
 60-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:38:9-52
-61        android:testOnly="true"
-62        android:theme="@style/AppTheme" >
-62-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:37:9-40
-63
-64        <!-- Language Selection Activity (Launcher) -->
-65        <activity
-65-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:42:9-51:20
-66            android:name="com.guideme.navigation.activities.LanguageSelectionActivity"
-66-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:43:13-65
-67            android:exported="true"
-67-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:44:13-36
-68            android:launchMode="singleTop"
-68-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:46:13-43
-69            android:screenOrientation="portrait" >
-69-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:45:13-49
-70            <intent-filter>
-70-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:47:13-50:29
-71                <action android:name="android.intent.action.MAIN" />
-71-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:48:17-69
-71-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:48:25-66
-72
-73                <category android:name="android.intent.category.LAUNCHER" />
-73-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:49:17-77
-73-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:49:27-74
-74            </intent-filter>
-75        </activity>
-76
-77        <!-- Onboarding Activity -->
-78        <activity
-78-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:54:9-58:46
-79            android:name="com.guideme.navigation.activities.OnboardingActivity"
-79-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:55:13-58
-80            android:exported="false"
-80-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:56:13-37
-81            android:launchMode="singleTop"
-81-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:58:13-43
-82            android:screenOrientation="portrait" />
-82-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:57:13-49
-83
-84        <!-- Main Navigation Activity -->
-85        <activity
-85-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:61:9-65:46
-86            android:name="com.guideme.navigation.activities.MainActivity"
-86-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:62:13-52
-87            android:exported="false"
-87-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:63:13-37
-88            android:launchMode="singleTop"
-88-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:65:13-43
-89            android:screenOrientation="portrait" />
-89-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:64:13-49
-90
-91        <!-- Navigation Service for background processing -->
-92        <service
-92-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:68:9-71:54
-93            android:name="com.guideme.navigation.services.NavigationService"
-93-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:69:13-55
-94            android:exported="false"
-94-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:70:13-37
-95            android:foregroundServiceType="camera" />
-95-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:71:13-51
-96
-97        <uses-library
-97-->[androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:29:9-31:40
-98            android:name="androidx.camera.extensions.impl"
-98-->[androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:30:13-59
-99            android:required="false" />
-99-->[androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:31:13-37
-100
-101        <service
-101-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:24:9-33:19
-102            android:name="androidx.camera.core.impl.MetadataHolderService"
-102-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:25:13-75
-103            android:enabled="false"
-103-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:26:13-36
-104            android:exported="false" >
-104-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:27:13-37
-105            <meta-data
-105-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:30:13-32:89
-106                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
-106-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:31:17-103
-107                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
-107-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:32:17-86
-108        </service>
-109
-110        <provider
-110-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
-111            android:name="androidx.startup.InitializationProvider"
-111-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:25:13-67
-112            android:authorities="com.guideme.navigation.androidx-startup"
-112-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:26:13-68
-113            android:exported="false" >
-113-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:27:13-37
-114            <meta-data
-114-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
-115                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-115-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:30:17-75
-116                android:value="androidx.startup" />
-116-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:31:17-49
-117            <meta-data
-117-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
-118                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-118-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
-119                android:value="androidx.startup" />
-119-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
-120            <meta-data
-120-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
-121                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-121-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
-122                android:value="androidx.startup" />
-122-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
-123        </provider>
-124
-125        <receiver
-125-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
-126            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-126-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
-127            android:directBootAware="false"
-127-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
-128            android:enabled="true"
-128-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
-129            android:exported="true"
-129-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
-130            android:permission="android.permission.DUMP" >
-130-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
-131            <intent-filter>
-131-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
-132                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-132-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
-132-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
-133            </intent-filter>
-134            <intent-filter>
-134-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
-135                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-135-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
-135-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
-136            </intent-filter>
-137            <intent-filter>
-137-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
-138                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-138-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
-138-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
-139            </intent-filter>
-140            <intent-filter>
-140-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
-141                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-141-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
-141-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
-142            </intent-filter>
-143        </receiver>
-144    </application>
-145
-146</manifest>
+61        android:theme="@style/AppTheme" >
+61-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:37:9-40
+62
+63        <!-- Language Selection Activity (Launcher) -->
+64        <activity
+64-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:42:9-51:20
+65            android:name="com.guideme.navigation.activities.LanguageSelectionActivity"
+65-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:43:13-65
+66            android:exported="true"
+66-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:44:13-36
+67            android:launchMode="singleTop"
+67-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:46:13-43
+68            android:screenOrientation="portrait" >
+68-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:45:13-49
+69            <intent-filter>
+69-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:47:13-50:29
+70                <action android:name="android.intent.action.MAIN" />
+70-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:48:17-69
+70-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:48:25-66
+71
+72                <category android:name="android.intent.category.LAUNCHER" />
+72-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:49:17-77
+72-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:49:27-74
+73            </intent-filter>
+74        </activity>
+75
+76        <!-- Onboarding Activity -->
+77        <activity
+77-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:54:9-58:46
+78            android:name="com.guideme.navigation.activities.OnboardingActivity"
+78-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:55:13-58
+79            android:exported="false"
+79-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:56:13-37
+80            android:launchMode="singleTop"
+80-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:58:13-43
+81            android:screenOrientation="portrait" />
+81-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:57:13-49
+82
+83        <!-- Main Navigation Activity -->
+84        <activity
+84-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:61:9-65:46
+85            android:name="com.guideme.navigation.activities.MainActivity"
+85-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:62:13-52
+86            android:exported="false"
+86-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:63:13-37
+87            android:launchMode="singleTop"
+87-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:65:13-43
+88            android:screenOrientation="portrait" />
+88-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:64:13-49
+89
+90        <!-- Navigation Service for background processing -->
+91        <service
+91-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:68:9-71:54
+92            android:name="com.guideme.navigation.services.NavigationService"
+92-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:69:13-55
+93            android:exported="false"
+93-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:70:13-37
+94            android:foregroundServiceType="camera" />
+94-->/Users/tiran/Documents/Tiran/Guide_Me_Android/GuideMe/app/src/main/AndroidManifest.xml:71:13-51
+95
+96        <uses-library
+96-->[androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:29:9-31:40
+97            android:name="androidx.camera.extensions.impl"
+97-->[androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:30:13-59
+98            android:required="false" />
+98-->[androidx.camera:camera-extensions:1.2.2] /Users/tiran/.gradle/caches/transforms-3/5136b6f193d0421d617ebc399ac22ee3/transformed/camera-extensions-1.2.2/AndroidManifest.xml:31:13-37
+99
+100        <service
+100-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:24:9-33:19
+101            android:name="androidx.camera.core.impl.MetadataHolderService"
+101-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:25:13-75
+102            android:enabled="false"
+102-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:26:13-36
+103            android:exported="false" >
+103-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:27:13-37
+104            <meta-data
+104-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:30:13-32:89
+105                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+105-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:31:17-103
+106                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+106-->[androidx.camera:camera-camera2:1.2.2] /Users/tiran/.gradle/caches/transforms-3/a3eecae8f1e90285e8d92fd9090afcd5/transformed/camera-camera2-1.2.2/AndroidManifest.xml:32:17-86
+107        </service>
+108
+109        <provider
+109-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+110            android:name="androidx.startup.InitializationProvider"
+110-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:25:13-67
+111            android:authorities="com.guideme.navigation.androidx-startup"
+111-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:26:13-68
+112            android:exported="false" >
+112-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:27:13-37
+113            <meta-data
+113-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+114                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+114-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:30:17-75
+115                android:value="androidx.startup" />
+115-->[androidx.emoji2:emoji2:1.2.0] /Users/tiran/.gradle/caches/transforms-3/986cb90b811bf58fb8e8ff4e6584552d/transformed/emoji2-1.2.0/AndroidManifest.xml:31:17-49
+116            <meta-data
+116-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
+117                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+117-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
+118                android:value="androidx.startup" />
+118-->[androidx.lifecycle:lifecycle-process:2.6.1] /Users/tiran/.gradle/caches/transforms-3/6e8a5b813c4f665d15cd61be7df27f51/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
+119            <meta-data
+119-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+120                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+120-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+121                android:value="androidx.startup" />
+121-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+122        </provider>
+123
+124        <receiver
+124-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+125            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+125-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+126            android:directBootAware="false"
+126-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+127            android:enabled="true"
+127-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+128            android:exported="true"
+128-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+129            android:permission="android.permission.DUMP" >
+129-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+130            <intent-filter>
+130-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+131                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+131-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+131-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+132            </intent-filter>
+133            <intent-filter>
+133-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+134                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+134-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+134-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+135            </intent-filter>
+136            <intent-filter>
+136-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+137                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+137-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+137-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+138            </intent-filter>
+139            <intent-filter>
+139-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+140                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+140-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+140-->[androidx.profileinstaller:profileinstaller:1.3.0] /Users/tiran/.gradle/caches/transforms-3/92e8251532aef0a688bfdf15bbedba07/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+141            </intent-filter>
+142        </receiver>
+143    </application>
+144
+145</manifest>

@@ -38,6 +38,10 @@ import com.guideme.navigation.utils.PermissionUtils;
 import com.guideme.navigation.utils.PreferenceManager;
 import com.guideme.navigation.utils.VibrationUtils;
 import com.guideme.navigation.ml.TensorFlowLiteProcessor;
+import com.guideme.navigation.ml.SegmentationNavigator;
+import com.guideme.navigation.models.GuidanceResult;
+import com.guideme.navigation.models.Direction;
+import com.guideme.navigation.models.PathState;
 
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -71,13 +75,29 @@ public class MainActivity extends AppCompatActivity
     private ProcessCameraProvider cameraProvider;
     private ExecutorService cameraExecutor;
     private TensorFlowLiteProcessor tfliteProcessor;
+    private SegmentationNavigator segmentationNavigator;
     private ImageAnalysis imageAnalysis;
     private Preview preview;
 
     private boolean isNavigationActive = false;
+    
+    // For temporal smoothing of guidance messages
+    private String lastGuidanceMessage = "";
+    private long lastGuidanceTime = 0;
+    private static final long MIN_GUIDANCE_INTERVAL_MS = 3000; // Speak guidance every 3 seconds
     private boolean isServiceBound = false;
     private boolean isCameraActive = false;
     private static final String MODEL_PATH = "qpulm_refined_256_fp32.tflite"; // Add your model file to assets
+    
+    // Enhanced guidance state tracking
+    private Direction lastAnnouncedDirection = Direction.CENTER;
+    private PathState lastAnnouncedPathState = PathState.CLEAR;
+    private long lastKeepStraightTime = 0;
+    private static final long KEEP_STRAIGHT_INTERVAL_MS = 10000; // Only announce "keep straight" every 10 seconds
+    private static final long OBSTACLE_REMINDER_INTERVAL_MS = 5000; // Remind about obstacles every 5 seconds
+    private int consecutiveCenterFrames = 0;
+    private int consecutiveObstacleFrames = 0;
+    private static final int CONFIRMATION_FRAMES = 3; // Need 3 frames to confirm a state change
 
     private final ServiceConnection serviceConnection = new ServiceConnection() {
         @Override
@@ -163,6 +183,10 @@ public class MainActivity extends AppCompatActivity
         }
 
         cameraExecutor = Executors.newSingleThreadExecutor();
+
+        // Initialize segmentation navigator
+        segmentationNavigator = new SegmentationNavigator();
+        Log.d(TAG, "SegmentationNavigator initialized");
 
         // Initialize TensorFlow Lite processor with comprehensive error handling
         try {
@@ -372,6 +396,16 @@ public class MainActivity extends AppCompatActivity
         Log.d(TAG, "handleObstacleDetection called, sidewalk=" +
                 (result.getSidewalkPercentage() * 100f) + "%");
         try {
+            // ========== PHASE 1: SEGMENTATION NAVIGATION ==========
+            // Get the 256x256 mask and compute navigation guidance
+            float[][][] mask = result.getSegmentationMask();
+            if (mask != null && segmentationNavigator != null) {
+                GuidanceResult guidance = segmentationNavigator.computeGuidanceFromMask(mask);
+                
+                // Process guidance result
+                processNavigationGuidance(guidance);
+            }
+            
             runOnUiThread(() -> {
                 try {
                     // Overlay mask logic (unchanged)
@@ -399,29 +433,7 @@ public class MainActivity extends AppCompatActivity
                                 ", preview:" + (cameraPreview != null));
                     }
 
-                    // Optional TTS guidance based on sidewalk quality (kept)
-                    /*
-                    if (textToSpeechService != null && isNavigationActive) {
-                        float sidewalkPercentage = result.getSidewalkPercentage();
-
-                        if (sidewalkPercentage > 0.7f) {
-                            if (Math.random() < 0.1) {
-                                textToSpeechService.speak("Clear sidewalk ahead");
-                            }
-                        } else if (sidewalkPercentage > 0.3f) {
-                            textToSpeechService.speak("Partial sidewalk detected");
-                        } else {
-                            textToSpeechService.speak("Caution: Limited sidewalk area");
-                        }
-                    }
-                    */
-
-                    /*
-                    if (vibrationUtils != null && result.getSidewalkPercentage() < 0.3f) {
-                        vibrationUtils.vibrateForObstacleDetected();
-                    }
-                    */
-
+                    // Update status with segmentation info
                     if (tvStatus != null) {
                         tvStatus.setText(String.format("Sidewalk: %.1f%%",
                                 result.getSidewalkPercentage() * 100));
@@ -432,6 +444,192 @@ public class MainActivity extends AppCompatActivity
             });
         } catch (Exception e) {
             Log.e(TAG, "Error handling obstacle detection", e);
+        }
+    }
+    
+    /**
+     * Process navigation guidance from segmentation analysis with intelligent announcement logic
+     */
+    private void processNavigationGuidance(GuidanceResult guidance) {
+        if (guidance == null) return;
+        
+        long currentTime = System.currentTimeMillis();
+        Direction currentDirection = guidance.getDirection();
+        PathState currentPathState = guidance.getPathState();
+        String message = guidance.getBaseMessage();
+        
+        // Log guidance result
+        Log.d(TAG, String.format("Navigation Guidance: %s (L:%d C:%d R:%d) State:%s Dir:%s",
+                message, guidance.getLeftClearDistance(), 
+                guidance.getCenterClearDistance(), guidance.getRightClearDistance(),
+                currentPathState, currentDirection));
+        
+        // Track consecutive frames for the current state
+        if (currentDirection == Direction.CENTER && currentPathState == PathState.CLEAR) {
+            consecutiveCenterFrames++;
+            consecutiveObstacleFrames = 0;
+        } else {
+            consecutiveObstacleFrames++;
+            consecutiveCenterFrames = 0;
+        }
+        
+        boolean shouldSpeak = false;
+        String announcementMessage = message;
+        
+        // Decision logic for announcements
+        if (currentPathState == PathState.BLOCKED_NEAR || 
+            (currentDirection != Direction.CENTER && currentPathState != PathState.CLEAR)) {
+            
+            // CASE 1: Obstacle detected or need to change direction
+            
+            if (lastAnnouncedPathState == PathState.CLEAR && consecutiveObstacleFrames >= CONFIRMATION_FRAMES) {
+                // Transition from clear → obstacle (NEW obstacle)
+                shouldSpeak = true;
+                announcementMessage = getObstacleMessage(currentDirection, guidance);
+                consecutiveObstacleFrames = 0; // Reset after announcing
+                
+            } else if (lastAnnouncedPathState != PathState.CLEAR && 
+                       currentDirection != lastAnnouncedDirection &&
+                       consecutiveObstacleFrames >= CONFIRMATION_FRAMES) {
+                // Direction change while already navigating around obstacles
+                shouldSpeak = true;
+                announcementMessage = getDirectionChangeMessage(currentDirection);
+                consecutiveObstacleFrames = 0;
+                
+            } else if (currentTime - lastGuidanceTime >= OBSTACLE_REMINDER_INTERVAL_MS) {
+                // Periodic reminder while obstacle persists (but less frequent)
+                shouldSpeak = true;
+                announcementMessage = getObstacleReminderMessage(currentDirection);
+            }
+            
+        } else if (currentDirection == Direction.CENTER && currentPathState == PathState.CLEAR) {
+            
+            // CASE 2: Clear path ahead, going straight
+            
+            if (lastAnnouncedPathState != PathState.CLEAR && consecutiveCenterFrames >= CONFIRMATION_FRAMES) {
+                // Transition from obstacle → clear (obstacle cleared)
+                shouldSpeak = true;
+                announcementMessage = "Path clear, continue straight";
+                consecutiveCenterFrames = 0;
+                
+            } else if (currentTime - lastKeepStraightTime >= KEEP_STRAIGHT_INTERVAL_MS) {
+                // Occasional "keep straight" reminder (very infrequent)
+                shouldSpeak = true;
+                announcementMessage = "On track";
+                lastKeepStraightTime = currentTime;
+            }
+            // Otherwise: SILENCE - user is already going straight, no need to announce
+        }
+        
+        // Execute the announcement
+        if (shouldSpeak && isNavigationActive) {
+            // Create final copy for lambda
+            final String finalAnnouncementMessage = announcementMessage;
+            
+            // Speak the message
+            if (textToSpeechService != null) {
+                textToSpeechService.speak(finalAnnouncementMessage);
+            }
+            
+            // Trigger vibration based on direction
+            if (vibrationUtils != null) {
+                triggerNavigationVibration(currentDirection);
+            }
+            
+            // Update state tracking
+            lastAnnouncedDirection = currentDirection;
+            lastAnnouncedPathState = currentPathState;
+            lastGuidanceTime = currentTime;
+            lastGuidanceMessage = finalAnnouncementMessage;
+            
+            // Update navigation status UI
+            runOnUiThread(() -> {
+                if (tvNavigationStatus != null) {
+                    tvNavigationStatus.setText(finalAnnouncementMessage);
+                    tvNavigationStatus.setVisibility(View.VISIBLE);
+                }
+            });
+            
+            Log.d(TAG, "📢 ANNOUNCED: " + finalAnnouncementMessage);
+        } else {
+            Log.d(TAG, "🔇 SILENT: No announcement needed");
+        }
+    }
+    
+    /**
+     * Get appropriate message for new obstacle detection
+     */
+    private String getObstacleMessage(Direction direction, GuidanceResult guidance) {
+        switch (direction) {
+            case LEFT:
+                return "Obstacle detected, move left";
+            case RIGHT:
+                return "Obstacle detected, move right";
+            case NONE:
+                return "Obstacle ahead, slow down";
+            default:
+                return "Obstacle detected";
+        }
+    }
+    
+    /**
+     * Get message for direction change while navigating around obstacles
+     */
+    private String getDirectionChangeMessage(Direction direction) {
+        switch (direction) {
+            case LEFT:
+                return "Move left";
+            case RIGHT:
+                return "Move right";
+            case NONE:
+                return "Slow down";
+            default:
+                return "Adjust direction";
+        }
+    }
+    
+    /**
+     * Get reminder message while obstacle persists
+     */
+    private String getObstacleReminderMessage(Direction direction) {
+        switch (direction) {
+            case LEFT:
+                return "Continue left";
+            case RIGHT:
+                return "Continue right";
+            case NONE:
+                return "Still blocked";
+            default:
+                return "Navigate carefully";
+        }
+    }
+    
+    /**
+     * Trigger appropriate vibration pattern based on navigation direction
+     */
+    private void triggerNavigationVibration(Direction direction) {
+        if (vibrationUtils == null) return;
+        
+        switch (direction) {
+            case CENTER:
+                // Single short vibration for "keep straight"
+                vibrationUtils.vibrate(100);
+                break;
+                
+            case LEFT:
+                // Double vibration for "move left"
+                vibrationUtils.vibrate(new long[]{0, 150, 100, 150});
+                break;
+                
+            case RIGHT:
+                // Triple vibration for "move right"
+                vibrationUtils.vibrate(new long[]{0, 150, 100, 150, 100, 150});
+                break;
+                
+            case NONE:
+                // Long vibration for blocked/slow down
+                vibrationUtils.vibrate(new long[]{0, 500, 200, 500});
+                break;
         }
     }
 
@@ -718,6 +916,20 @@ public class MainActivity extends AppCompatActivity
 
     private void continueStartNavigation() {
         try {
+            // Reset navigation state
+            if (segmentationNavigator != null) {
+                segmentationNavigator.reset();
+            }
+            lastGuidanceMessage = "";
+            lastGuidanceTime = 0;
+            
+            // Reset enhanced guidance state tracking
+            lastAnnouncedDirection = Direction.CENTER;
+            lastAnnouncedPathState = PathState.CLEAR;
+            lastKeepStraightTime = 0;
+            consecutiveCenterFrames = 0;
+            consecutiveObstacleFrames = 0;
+            
             if (isCameraActive && tfliteProcessor != null && tfliteProcessor.isReady()) {
                 startCameraAnalysis();
                 Log.d(TAG, "Camera analysis started for navigation with TensorFlow Lite");
