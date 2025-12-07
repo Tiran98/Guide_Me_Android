@@ -235,8 +235,8 @@ public class NavigationService extends Service {
         navigationState.setLastObstacleDetectionTime(System.currentTimeMillis());
         
         // Provide immediate feedback
-        textToSpeechService.speakObstacleDetected();
-        vibrationUtils.vibrateForObstacle();
+        // textToSpeechService.speakObstacleDetected();
+        // vibrationUtils.vibrateForObstacle();
         
         // Notify listener
         if (serviceListener != null) {
@@ -249,8 +249,10 @@ public class NavigationService extends Service {
         Log.d(TAG, "Sidewalk deviation detected");
         
         // Provide guidance
+        /*
         textToSpeechService.speakSidewalkDeviation();
         vibrationUtils.vibrateForSidewalkDeviation();
+        */
         
         // Notify listener
         if (serviceListener != null) {

@@ -400,6 +400,7 @@ public class MainActivity extends AppCompatActivity
                     }
 
                     // Optional TTS guidance based on sidewalk quality (kept)
+                    /*
                     if (textToSpeechService != null && isNavigationActive) {
                         float sidewalkPercentage = result.getSidewalkPercentage();
 
@@ -413,10 +414,13 @@ public class MainActivity extends AppCompatActivity
                             textToSpeechService.speak("Caution: Limited sidewalk area");
                         }
                     }
+                    */
 
+                    /*
                     if (vibrationUtils != null && result.getSidewalkPercentage() < 0.3f) {
                         vibrationUtils.vibrateForObstacleDetected();
                     }
+                    */
 
                     if (tvStatus != null) {
                         tvStatus.setText(String.format("Sidewalk: %.1f%%",
