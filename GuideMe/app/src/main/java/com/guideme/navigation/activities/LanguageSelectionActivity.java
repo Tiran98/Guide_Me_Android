@@ -64,6 +64,14 @@ public class LanguageSelectionActivity extends AppCompatActivity
         btnEnglish.setOnClickListener(v -> selectLanguage(LanguagePreference.Language.ENGLISH));
         btnSinhala.setOnClickListener(v -> selectLanguage(LanguagePreference.Language.SINHALA));
         
+        // Test mode button (for testing without camera)
+        // Long press on English button to launch test mode
+        btnEnglish.setOnLongClickListener(v -> {
+            Intent intent = new Intent(LanguageSelectionActivity.this, TestActivity.class);
+            startActivity(intent);
+            return true;
+        });
+        
         // Set focus for accessibility
         tvWelcomeMessage.requestFocus();
     }

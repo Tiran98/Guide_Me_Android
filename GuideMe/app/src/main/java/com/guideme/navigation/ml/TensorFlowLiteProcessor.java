@@ -58,21 +58,25 @@ public class TensorFlowLiteProcessor {
         private final long inferenceTime;
         private final float sidewalkPercentage;
         private final Bitmap overlayBitmap;
+        private final Bitmap processedBitmap; // ✨ Phase 2: Add processed frame for YOLO
 
         public InferenceResult(float[][][] segmentationMask,
                                long inferenceTime,
                                float sidewalkPercentage,
-                               Bitmap overlayBitmap) {
+                               Bitmap overlayBitmap,
+                               Bitmap processedBitmap) {
             this.segmentationMask = segmentationMask;
             this.inferenceTime = inferenceTime;
             this.sidewalkPercentage = sidewalkPercentage;
             this.overlayBitmap = overlayBitmap;
+            this.processedBitmap = processedBitmap;
         }
 
         public float[][][] getSegmentationMask() { return segmentationMask; }
         public long getInferenceTime() { return inferenceTime; }
         public float getSidewalkPercentage() { return sidewalkPercentage; }
         public Bitmap getOverlayBitmap() { return overlayBitmap; }
+        public Bitmap getProcessedBitmap() { return processedBitmap; } // ✨ Phase 2
         public boolean hasSidewalk() { return sidewalkPercentage > SIDEWALK_THRESHOLD; }
     }
 
@@ -264,7 +268,10 @@ public class TensorFlowLiteProcessor {
             debugSaveIfNeeded(inputBitmap256, mask, overlay, percentage);
         }
 
-        return new InferenceResult(mask, inferenceTime, percentage, overlay);
+        // ✨ Phase 2: Create a copy of the processed bitmap for YOLO
+        Bitmap processedCopy = inputBitmap256.copy(inputBitmap256.getConfig(), false);
+
+        return new InferenceResult(mask, inferenceTime, percentage, overlay, processedCopy);
     }
 
     // ----------------------------
@@ -441,6 +448,61 @@ public class TensorFlowLiteProcessor {
     // ----------------------------
 
     public boolean isReady() { return interpreter != null; }
+
+    /**
+     * Process a Bitmap directly (for testing without camera)
+     * Assumes bitmap is already 256x256 or will be resized
+     */
+    public void processBitmapDirect(Bitmap inputBitmap, InferenceCallback callback) {
+        Bitmap resized = null;
+        try {
+            if (interpreter == null) {
+                callback.onInferenceError("Interpreter not ready");
+                return;
+            }
+
+            long start = System.currentTimeMillis();
+
+            // Resize to 256x256 if needed
+            if (inputBitmap.getWidth() != INPUT_WIDTH || inputBitmap.getHeight() != INPUT_HEIGHT) {
+                resized = Bitmap.createScaledBitmap(inputBitmap, INPUT_WIDTH, INPUT_HEIGHT, true);
+            } else {
+                resized = inputBitmap.copy(inputBitmap.getConfig(), false);
+            }
+
+            // Build input tensor
+            int[] pixels = new int[INPUT_WIDTH * INPUT_HEIGHT];
+            resized.getPixels(pixels, 0, INPUT_WIDTH, 0, 0, INPUT_WIDTH, INPUT_HEIGHT);
+
+            ByteBuffer inputBuffer = ByteBuffer.allocateDirect(4 * INPUT_WIDTH * INPUT_HEIGHT * 3);
+            inputBuffer.order(ByteOrder.nativeOrder());
+
+            for (int px : pixels) {
+                inputBuffer.putFloat(((px >> 16) & 0xFF) / 255f);
+                inputBuffer.putFloat(((px >> 8) & 0xFF) / 255f);
+                inputBuffer.putFloat((px & 0xFF) / 255f);
+            }
+
+            inputBuffer.rewind();
+
+            interpreter.run(inputBuffer, outputBuffer);
+
+            long inferenceTime = System.currentTimeMillis() - start;
+
+            // Process output
+            InferenceResult result = processOutput(outputBuffer, inferenceTime, resized);
+
+            callback.onInferenceResult(result);
+
+        } catch (Exception e) {
+            Log.e(TAG, "Error processing bitmap", e);
+            callback.onInferenceError("Processing error: " + e.getMessage());
+        } finally {
+            if (resized != null && resized != inputBitmap) {
+                resized.recycle();
+            }
+        }
+    }
 
     public void cleanup() {
         if (interpreter != null) {

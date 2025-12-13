@@ -3157,8 +3157,12 @@ id bounce
 id bounceBoth
 id bounceEnd
 id bounceStart
+id btnBack
 id btnEnglish
+id btnRunTest
 id btnSinhala
+id btnTestImage1
+id btnTestImage2
 id buttonPanel
 id cache_measures
 id callMeasure
@@ -3294,6 +3298,7 @@ id inward
 id italic
 id item_touch_helper_previous_elevation
 id ivSegmentationOverlay
+id ivTestImage
 id jumpToEnd
 id jumpToStart
 id labeled
@@ -3545,6 +3550,7 @@ id tvListeningIndicator
 id tvNavigationStatus
 id tvNextInstruction
 id tvOnboardingStep
+id tvResults
 id tvStatus
 id tvStepCounter
 id tvWelcomeMessage
@@ -3688,6 +3694,7 @@ layout abc_tooltip
 layout activity_language_selection
 layout activity_main
 layout activity_onboarding
+layout activity_test
 layout custom_dialog
 layout design_bottom_navigation_item
 layout design_bottom_sheet_dialog

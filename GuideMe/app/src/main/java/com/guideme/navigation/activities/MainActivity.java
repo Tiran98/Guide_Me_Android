@@ -39,9 +39,12 @@ import com.guideme.navigation.utils.PreferenceManager;
 import com.guideme.navigation.utils.VibrationUtils;
 import com.guideme.navigation.ml.TensorFlowLiteProcessor;
 import com.guideme.navigation.ml.SegmentationNavigator;
+import com.guideme.navigation.ml.YoloHazardDetector;
+import com.guideme.navigation.ml.GuidanceFusion;
 import com.guideme.navigation.models.GuidanceResult;
 import com.guideme.navigation.models.Direction;
 import com.guideme.navigation.models.PathState;
+import com.guideme.navigation.models.HazardFlags;
 
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -79,6 +82,19 @@ public class MainActivity extends AppCompatActivity
     private ImageAnalysis imageAnalysis;
     private Preview preview;
 
+    // ========== PHASE 2: YOLO HAZARD DETECTION ==========
+    private YoloHazardDetector yoloHazardDetector;
+    private static final String YOLO_MODEL_PATH = "yolov8n_float16.tflite";
+    private Bitmap lastFrameBitmap; // Store frame for YOLO processing
+    private float[][][] lastSegmentationMask; // Store mask for YOLO overlap checking
+    private long lastYoloRunTime = 0;
+    private static final long YOLO_INTERVAL_MS = 900; // Run YOLO every 900ms
+    private ExecutorService yoloExecutor; // Dedicated thread for YOLO
+    
+    // ========== PHASE 3: FUSION ==========
+    private HazardFlags latestHazardFlags = HazardFlags.empty(); // Latest hazard detection results
+    private final Object hazardFlagsLock = new Object(); // Thread-safe access to hazard flags
+    
     private boolean isNavigationActive = false;
     
     // For temporal smoothing of guidance messages
@@ -183,10 +199,38 @@ public class MainActivity extends AppCompatActivity
         }
 
         cameraExecutor = Executors.newSingleThreadExecutor();
+        yoloExecutor = Executors.newSingleThreadExecutor(); // Dedicated thread for YOLO
 
         // Initialize segmentation navigator
         segmentationNavigator = new SegmentationNavigator();
         Log.d(TAG, "SegmentationNavigator initialized");
+        
+        // ========== PHASE 2: Initialize YOLO Hazard Detector ==========
+        try {
+            yoloHazardDetector = new YoloHazardDetector(this);
+            Log.d(TAG, "YoloHazardDetector initialized");
+            
+            // Load YOLO model in background
+            new Thread(() -> {
+                try {
+                    boolean yoloLoaded = yoloHazardDetector.loadModel(YOLO_MODEL_PATH);
+                    runOnUiThread(() -> {
+                        if (yoloLoaded) {
+                            Log.d(TAG, "YOLO model loaded successfully: " + YOLO_MODEL_PATH);
+                        } else {
+                            Log.e(TAG, "Failed to load YOLO model: " + YOLO_MODEL_PATH);
+                            yoloHazardDetector = null;
+                        }
+                    });
+                } catch (Exception e) {
+                    Log.e(TAG, "Error loading YOLO model", e);
+                    runOnUiThread(() -> yoloHazardDetector = null);
+                }
+            }).start();
+        } catch (Exception e) {
+            Log.e(TAG, "Error initializing YOLO detector", e);
+            yoloHazardDetector = null;
+        }
 
         // Initialize TensorFlow Lite processor with comprehensive error handling
         try {
@@ -406,6 +450,61 @@ public class MainActivity extends AppCompatActivity
                 processNavigationGuidance(guidance);
             }
             
+            // ========== PHASE 2: YOLO HAZARD DETECTION (PERIODIC) ==========
+            // Store latest frame and mask for YOLO processing
+            if (result.getProcessedBitmap() != null && mask != null) {
+                // Recycle old bitmap if exists
+                if (lastFrameBitmap != null) {
+                    lastFrameBitmap.recycle();
+                }
+                // Store new frame (make a copy to avoid recycling issues)
+                lastFrameBitmap = result.getProcessedBitmap().copy(
+                        result.getProcessedBitmap().getConfig(), false);
+                lastSegmentationMask = mask;
+                
+                // Run YOLO periodically (every ~900ms)
+                long currentTime = System.currentTimeMillis();
+                if (yoloHazardDetector != null && yoloHazardDetector.isReady() &&
+                    (currentTime - lastYoloRunTime) >= YOLO_INTERVAL_MS) {
+                    
+                    lastYoloRunTime = currentTime;
+                    
+                    // Run YOLO in background thread
+                    final Bitmap frameCopy = lastFrameBitmap.copy(lastFrameBitmap.getConfig(), false);
+                    final float[][][] maskCopy = copyMask(lastSegmentationMask);
+                    
+                    yoloExecutor.execute(() -> {
+                        try {
+                            HazardFlags hazards = yoloHazardDetector.detectHazards(frameCopy, maskCopy);
+                            
+                            // ========== PHASE 3: Store hazard flags for fusion ==========
+                            synchronized (hazardFlagsLock) {
+                                latestHazardFlags = hazards;
+                            }
+                            
+                            // Log hazards for debugging
+                            Log.d(TAG, "========== YOLO HAZARD DETECTION ==========");
+                            Log.d(TAG, "Hazards: " + hazards.toString());
+                            if (hazards.hasAnyHazard()) {
+                                Log.d(TAG, "⚠️ Hazard detected!");
+                                if (hazards.isDogNear()) Log.d(TAG, "  → Dog NEAR");
+                                if (hazards.isDogFar()) Log.d(TAG, "  → Dog FAR");
+                                if (hazards.isVehicleNear()) Log.d(TAG, "  → Vehicle NEAR");
+                                if (hazards.isVehicleFar()) Log.d(TAG, "  → Vehicle FAR");
+                            } else {
+                                Log.d(TAG, "✓ No hazards detected");
+                            }
+                            Log.d(TAG, "==========================================");
+                            
+                        } catch (Exception e) {
+                            Log.e(TAG, "Error in YOLO hazard detection", e);
+                        } finally {
+                            frameCopy.recycle();
+                        }
+                    });
+                }
+            }
+            
             runOnUiThread(() -> {
                 try {
                     // Overlay mask logic (unchanged)
@@ -449,6 +548,7 @@ public class MainActivity extends AppCompatActivity
     
     /**
      * Process navigation guidance from segmentation analysis with intelligent announcement logic
+     * Phase 3: Enhanced with YOLO hazard detection fusion
      */
     private void processNavigationGuidance(GuidanceResult guidance) {
         if (guidance == null) return;
@@ -456,11 +556,24 @@ public class MainActivity extends AppCompatActivity
         long currentTime = System.currentTimeMillis();
         Direction currentDirection = guidance.getDirection();
         PathState currentPathState = guidance.getPathState();
-        String message = guidance.getBaseMessage();
+        
+        // ========== PHASE 3: FUSION - Combine segmentation + YOLO ==========
+        HazardFlags currentHazards;
+        synchronized (hazardFlagsLock) {
+            currentHazards = latestHazardFlags;
+        }
+        
+        // Use fusion to get enhanced message
+        String fusedMessage = GuidanceFusion.fuse(guidance, currentHazards);
+        
+        // Log fusion result (optional debug info)
+        if (currentHazards.hasAnyHazard()) {
+            Log.d(TAG, GuidanceFusion.getFusionDebugInfo(guidance, currentHazards));
+        }
         
         // Log guidance result
         Log.d(TAG, String.format("Navigation Guidance: %s (L:%d C:%d R:%d) State:%s Dir:%s",
-                message, guidance.getLeftClearDistance(), 
+                fusedMessage, guidance.getLeftClearDistance(), 
                 guidance.getCenterClearDistance(), guidance.getRightClearDistance(),
                 currentPathState, currentDirection));
         
@@ -474,7 +587,7 @@ public class MainActivity extends AppCompatActivity
         }
         
         boolean shouldSpeak = false;
-        String announcementMessage = message;
+        String announcementMessage = fusedMessage; // Use fused message with hazard info
         
         // Decision logic for announcements
         if (currentPathState == PathState.BLOCKED_NEAR || 
@@ -485,7 +598,7 @@ public class MainActivity extends AppCompatActivity
             if (lastAnnouncedPathState == PathState.CLEAR && consecutiveObstacleFrames >= CONFIRMATION_FRAMES) {
                 // Transition from clear → obstacle (NEW obstacle)
                 shouldSpeak = true;
-                announcementMessage = getObstacleMessage(currentDirection, guidance);
+                announcementMessage = getObstacleMessage(currentDirection, guidance, currentHazards);
                 consecutiveObstacleFrames = 0; // Reset after announcing
                 
             } else if (lastAnnouncedPathState != PathState.CLEAR && 
@@ -493,13 +606,13 @@ public class MainActivity extends AppCompatActivity
                        consecutiveObstacleFrames >= CONFIRMATION_FRAMES) {
                 // Direction change while already navigating around obstacles
                 shouldSpeak = true;
-                announcementMessage = getDirectionChangeMessage(currentDirection);
+                announcementMessage = getDirectionChangeMessage(currentDirection, currentHazards);
                 consecutiveObstacleFrames = 0;
                 
             } else if (currentTime - lastGuidanceTime >= OBSTACLE_REMINDER_INTERVAL_MS) {
                 // Periodic reminder while obstacle persists (but less frequent)
                 shouldSpeak = true;
-                announcementMessage = getObstacleReminderMessage(currentDirection);
+                announcementMessage = getObstacleReminderMessage(currentDirection, currentHazards);
             }
             
         } else if (currentDirection == Direction.CENTER && currentPathState == PathState.CLEAR) {
@@ -558,8 +671,18 @@ public class MainActivity extends AppCompatActivity
     
     /**
      * Get appropriate message for new obstacle detection
+     * Phase 3: Enhanced with hazard information
      */
-    private String getObstacleMessage(Direction direction, GuidanceResult guidance) {
+    private String getObstacleMessage(Direction direction, GuidanceResult guidance, HazardFlags hazards) {
+        // Use fusion to get enhanced message
+        String fusedMessage = GuidanceFusion.fuse(guidance, hazards);
+        
+        // If fusion provides hazard-specific message, use it
+        if (hazards != null && hazards.hasAnyHazard()) {
+            return fusedMessage;
+        }
+        
+        // Otherwise, use standard obstacle messages
         switch (direction) {
             case LEFT:
                 return "Obstacle detected, move left";
@@ -574,8 +697,30 @@ public class MainActivity extends AppCompatActivity
     
     /**
      * Get message for direction change while navigating around obstacles
+     * Phase 3: Enhanced with hazard information
      */
-    private String getDirectionChangeMessage(Direction direction) {
+    private String getDirectionChangeMessage(Direction direction, HazardFlags hazards) {
+        // Check for hazards
+        if (hazards != null && hazards.hasNearHazard()) {
+            String hazardType;
+            if (hazards.isDogNear()) {
+                hazardType = "Dog";
+            } else {
+                String vehicleType = hazards.getNearVehicleType();
+                hazardType = vehicleType != null ? 
+                    vehicleType.substring(0, 1).toUpperCase() + vehicleType.substring(1) : "Vehicle";
+            }
+            switch (direction) {
+                case LEFT:
+                    return hazardType + " ahead, move left";
+                case RIGHT:
+                    return hazardType + " ahead, move right";
+                default:
+                    return hazardType + " ahead, be cautious";
+            }
+        }
+        
+        // Standard direction change messages
         switch (direction) {
             case LEFT:
                 return "Move left";
@@ -590,8 +735,26 @@ public class MainActivity extends AppCompatActivity
     
     /**
      * Get reminder message while obstacle persists
+     * Phase 3: Enhanced with hazard information
      */
-    private String getObstacleReminderMessage(Direction direction) {
+    private String getObstacleReminderMessage(Direction direction, HazardFlags hazards) {
+        // Check for persistent hazards
+        if (hazards != null && hazards.hasAnyHazard()) {
+            String hazardType;
+            if (hazards.isDogNear() || hazards.isDogFar()) {
+                hazardType = "Dog";
+            } else {
+                String vehicleType = hazards.getNearVehicleType();
+                if (vehicleType == null) {
+                    vehicleType = hazards.getFarVehicleType();
+                }
+                hazardType = vehicleType != null ? 
+                    vehicleType.substring(0, 1).toUpperCase() + vehicleType.substring(1) : "Vehicle";
+            }
+            return hazardType + " still ahead, be careful";
+        }
+        
+        // Standard reminder messages
         switch (direction) {
             case LEFT:
                 return "Continue left";
@@ -1236,6 +1399,26 @@ public class MainActivity extends AppCompatActivity
         } catch (Exception e) {
             Log.e(TAG, "Error shutting down camera executor", e);
         }
+        
+        // ========== PHASE 2: Cleanup YOLO resources ==========
+        try {
+            if (yoloExecutor != null && !yoloExecutor.isShutdown()) {
+                yoloExecutor.shutdown();
+                yoloExecutor = null;
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error shutting down YOLO executor", e);
+        }
+        
+        if (yoloHazardDetector != null) {
+            yoloHazardDetector.close();
+            yoloHazardDetector = null;
+        }
+        
+        if (lastFrameBitmap != null) {
+            lastFrameBitmap.recycle();
+            lastFrameBitmap = null;
+        }
 
         if (tfliteProcessor != null) {
             tfliteProcessor.cleanup();
@@ -1267,6 +1450,25 @@ public class MainActivity extends AppCompatActivity
         config.setLocale(locale);
         getBaseContext().getResources().updateConfiguration(config,
                 getBaseContext().getResources().getDisplayMetrics());
+    }
+    
+    /**
+     * Phase 2: Helper method to deep copy segmentation mask for YOLO processing
+     */
+    private float[][][] copyMask(float[][][] original) {
+        if (original == null) return null;
+        
+        int height = original.length;
+        int width = original[0].length;
+        int depth = original[0][0].length;
+        
+        float[][][] copy = new float[height][width][depth];
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                System.arraycopy(original[y][x], 0, copy[y][x], 0, depth);
+            }
+        }
+        return copy;
     }
 
     @Override

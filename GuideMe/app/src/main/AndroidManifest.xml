@@ -64,6 +64,13 @@
             android:screenOrientation="portrait"
             android:launchMode="singleTop" />
 
+        <!-- Test Activity for local testing -->
+        <activity
+            android:name=".activities.TestActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTop" />
+
         <!-- Navigation Service for background processing -->
         <service
             android:name=".services.NavigationService"

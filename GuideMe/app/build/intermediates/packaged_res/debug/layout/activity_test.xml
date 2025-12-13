@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🧪 Local Testing Mode"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingBottom="8dp"
+            android:textColor="#333333"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Test segmentation + YOLO detection without camera"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:paddingBottom="16dp"
+            android:textColor="#666666"/>
+
+        <!-- Control Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/btnTestImage1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="📷 Test 1"
+                android:textSize="16sp"
+                android:layout_marginEnd="4dp"
+                android:padding="12dp"/>
+
+            <Button
+                android:id="@+id/btnTestImage2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="📷 Test 2"
+                android:textSize="16sp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:padding="12dp"/>
+
+            <Button
+                android:id="@+id/btnRunTest"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="▶️ Run"
+                android:textSize="16sp"
+                android:layout_marginStart="4dp"
+                android:padding="12dp"
+                android:enabled="false"/>
+        </LinearLayout>
+
+        <!-- Image Display Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Test Image"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingTop="16dp"
+            android:paddingBottom="8dp"
+            android:textColor="#333333"/>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="256dp"
+            android:background="#E0E0E0">
+
+            <ImageView
+                android:id="@+id/ivTestImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:contentDescription="Test image"/>
+
+            <ImageView
+                android:id="@+id/ivSegmentationOverlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:alpha="0.6"
+                android:contentDescription="Segmentation overlay"/>
+        </FrameLayout>
+
+        <!-- Results Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Analysis Results"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:paddingTop="16dp"
+            android:paddingBottom="8dp"
+            android:textColor="#333333"/>
+
+        <TextView
+            android:id="@+id/tvResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="200dp"
+            android:background="#FFFFFF"
+            android:padding="12dp"
+            android:text="Select a test image to begin..."
+            android:textSize="13sp"
+            android:fontFamily="monospace"
+            android:textColor="#000000"
+            android:gravity="start|top"/>
+
+        <!-- Instructions -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📖 How to Use:\n1. Tap 'Test 1' or 'Test 2' to load test image\n2. Tap 'Run' to analyze\n3. Check results and listen to TTS output\n\n💡 Test images: dogo01.jpeg, dogo02.jpeg"
+            android:textSize="12sp"
+            android:paddingTop="16dp"
+            android:padding="12dp"
+            android:background="#FFF9C4"
+            android:layout_marginTop="8dp"
+            android:textColor="#555555"/>
+
+        <!-- Back Button -->
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="← Back to Main"
+            android:layout_marginTop="16dp"/>
+
+    </LinearLayout>
+</ScrollView>

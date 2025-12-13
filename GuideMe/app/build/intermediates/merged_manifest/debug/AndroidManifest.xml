@@ -87,6 +87,13 @@
             android:launchMode="singleTop"
             android:screenOrientation="portrait" />
 
+        <!-- Test Activity for local testing -->
+        <activity
+            android:name="com.guideme.navigation.activities.TestActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait" />
+
         <!-- Navigation Service for background processing -->
         <service
             android:name="com.guideme.navigation.services.NavigationService"
