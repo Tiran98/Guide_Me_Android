@@ -38,6 +38,10 @@ import com.guideme.navigation.utils.PermissionUtils;
 import com.guideme.navigation.utils.PreferenceManager;
 import com.guideme.navigation.utils.VibrationUtils;
 import com.guideme.navigation.ml.TensorFlowLiteProcessor;
+import com.guideme.navigation.ml.SegmentationNavigator;
+import com.guideme.navigation.models.GuidanceResult;
+import com.guideme.navigation.models.Direction;
+import com.guideme.navigation.models.PathState;
 
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
@@ -46,35 +50,55 @@ import java.util.concurrent.Executors;
 /**
  * Main activity for navigation guidance
  */
-public class MainActivity extends AppCompatActivity 
+public class MainActivity extends AppCompatActivity
         implements VoiceCommandService.VoiceCommandListener, NavigationService.NavigationServiceListener {
-    
+
     private static final String TAG = "MainActivity";
-    
+
+    // 🔇 Turn OFF voice commands for now (no "say guide" needed)
+    private static final boolean USE_VOICE_COMMANDS = false;
+
     private PreviewView cameraPreview;
     private ImageView ivSegmentationOverlay;
     private TextView tvWelcomeMessage;
+
     private TextView tvStatus;
     private TextView tvNavigationStatus;
     private TextView tvListeningIndicator;
-    
+
     private VoiceCommandService voiceCommandService;
     private TextToSpeechService textToSpeechService;
     private NavigationService navigationService;
     private PreferenceManager preferenceManager;
     private VibrationUtils vibrationUtils;
-    
+
     private ProcessCameraProvider cameraProvider;
     private ExecutorService cameraExecutor;
     private TensorFlowLiteProcessor tfliteProcessor;
+    private SegmentationNavigator segmentationNavigator;
     private ImageAnalysis imageAnalysis;
     private Preview preview;
-    
+
     private boolean isNavigationActive = false;
+    
+    // For temporal smoothing of guidance messages
+    private String lastGuidanceMessage = "";
+    private long lastGuidanceTime = 0;
+    private static final long MIN_GUIDANCE_INTERVAL_MS = 3000; // Speak guidance every 3 seconds
     private boolean isServiceBound = false;
     private boolean isCameraActive = false;
-    private static final String MODEL_PATH = "qpulm_256_fp32.tflite"; // Add your model file to assets
+    private static final String MODEL_PATH = "qpulm_refined_256_fp32.tflite"; // Add your model file to assets
     
+    // Enhanced guidance state tracking
+    private Direction lastAnnouncedDirection = Direction.CENTER;
+    private PathState lastAnnouncedPathState = PathState.CLEAR;
+    private long lastKeepStraightTime = 0;
+    private static final long KEEP_STRAIGHT_INTERVAL_MS = 10000; // Only announce "keep straight" every 10 seconds
+    private static final long OBSTACLE_REMINDER_INTERVAL_MS = 5000; // Remind about obstacles every 5 seconds
+    private int consecutiveCenterFrames = 0;
+    private int consecutiveObstacleFrames = 0;
+    private static final int CONFIRMATION_FRAMES = 3; // Need 3 frames to confirm a state change
+
     private final ServiceConnection serviceConnection = new ServiceConnection() {
         @Override
         public void onServiceConnected(ComponentName name, IBinder service) {
@@ -84,7 +108,7 @@ public class MainActivity extends AppCompatActivity
             navigationService.setServiceListener(MainActivity.this);
             isServiceBound = true;
         }
-        
+
         @Override
         public void onServiceDisconnected(ComponentName name) {
             Log.d(TAG, "Navigation service disconnected");
@@ -97,17 +121,20 @@ public class MainActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        
+
         initializeViews();
         initializeServices();
-        
+
         if (PermissionUtils.areAllPermissionsGranted(this)) {
             // Initialize camera executor first
             if (cameraExecutor == null || cameraExecutor.isShutdown()) {
                 cameraExecutor = Executors.newSingleThreadExecutor();
             }
             setupCamera();
-            // Voice recognition will start when TTS completes
+
+            // 🚀 For demo: automatically start navigation (camera + overlay)
+            //if you want to go back with the offline test, you ccan comment this
+            startNavigation(); // commented this for the offline testing, that is gonna happen in a bit
         } else {
             PermissionUtils.requestAllPermissions(this);
         }
@@ -120,38 +147,58 @@ public class MainActivity extends AppCompatActivity
         tvStatus = findViewById(R.id.tvStatus);
         tvNavigationStatus = findViewById(R.id.tvNavigationStatus);
         tvListeningIndicator = findViewById(R.id.tvListeningIndicator);
-        
+
         // Set focus for accessibility
-        tvWelcomeMessage.requestFocus();
+        // tvWelcomeMessage.requestFocus();
+
+        // Optional: allow tap to (re)start navigation if needed
+        // tvWelcomeMessage.setOnClickListener(v -> {
+        //    if (!isNavigationActive) {
+        //        startNavigation();
+        //    } else {
+        //        stopNavigation();
+        //    }
+        // });
+        tvWelcomeMessage.setVisibility(View.GONE);
+        tvStatus.setVisibility(View.VISIBLE);
+        tvNavigationStatus.setVisibility(View.GONE);
+        tvListeningIndicator.setVisibility(View.GONE);
     }
 
     private void initializeServices() {
         preferenceManager = new PreferenceManager(this);
-        
+
         // Apply language settings
         LanguagePreference.Language selectedLanguage = preferenceManager.getSelectedLanguage();
         if (selectedLanguage != null) {
             applyLanguageChange(selectedLanguage);
         }
-        
+
         vibrationUtils = new VibrationUtils(this);
         textToSpeechService = new TextToSpeechService(this);
-        voiceCommandService = new VoiceCommandService(this);
-        voiceCommandService.setCommandListener(this);
-        
+
+        if (USE_VOICE_COMMANDS) {
+            voiceCommandService = new VoiceCommandService(this);
+            voiceCommandService.setCommandListener(this);
+        }
+
         cameraExecutor = Executors.newSingleThreadExecutor();
-        
+
+        // Initialize segmentation navigator
+        segmentationNavigator = new SegmentationNavigator();
+        Log.d(TAG, "SegmentationNavigator initialized");
+
         // Initialize TensorFlow Lite processor with comprehensive error handling
         try {
             Log.d(TAG, "Initializing TensorFlow Lite processor...");
             tfliteProcessor = new TensorFlowLiteProcessor(this);
-            
+
             // Check if model file exists before loading
             try {
                 java.io.InputStream modelStream = getAssets().open(MODEL_PATH);
                 modelStream.close();
                 Log.d(TAG, "Model file verified: " + MODEL_PATH);
-                
+
                 // Load model with error handling in background thread
                 new Thread(() -> {
                     try {
@@ -159,6 +206,7 @@ public class MainActivity extends AppCompatActivity
                         runOnUiThread(() -> {
                             if (modelLoaded) {
                                 Log.d(TAG, "TensorFlow Lite model loaded successfully in background");
+                                // ✅ OFFLINE TEST REMOVED – no testModelOnAssetImage() call here anymore
                             } else {
                                 Log.e(TAG, "Failed to load TensorFlow Lite model: " + MODEL_PATH);
                                 tfliteProcessor = null; // Disable TensorFlow Lite
@@ -177,7 +225,7 @@ public class MainActivity extends AppCompatActivity
                         });
                     }
                 }).start();
-                
+
             } catch (java.io.IOException e) {
                 Log.e(TAG, "Model file not found: " + MODEL_PATH + ". App will run without TensorFlow Lite.", e);
                 tfliteProcessor = null;
@@ -189,15 +237,15 @@ public class MainActivity extends AppCompatActivity
             Log.e(TAG, "Error initializing TensorFlow Lite processor", e);
             tfliteProcessor = null;
         }
-        
+
         // Bind to navigation service
         Intent serviceIntent = new Intent(this, NavigationService.class);
         bindService(serviceIntent, serviceConnection, Context.BIND_AUTO_CREATE);
-        
-        // Start voice recognition after TTS initialization
-        new android.os.Handler(getMainLooper()).postDelayed(() -> {
-            startVoiceRecognitionWithTTS();
-        }, 1000);
+
+        // 🔇 Do NOT start voice recognition automatically when voice commands are disabled
+        if (USE_VOICE_COMMANDS) {
+            new android.os.Handler(getMainLooper()).postDelayed(this::startVoiceRecognitionWithTTS, 1000);
+        }
     }
 
     private void setupCamera() {
@@ -205,11 +253,11 @@ public class MainActivity extends AppCompatActivity
             Log.w(TAG, "Camera permission not granted, cannot setup camera");
             return;
         }
-        
+
         try {
-            ListenableFuture<ProcessCameraProvider> cameraProviderFuture = 
-                ProcessCameraProvider.getInstance(this);
-                
+            ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
+                    ProcessCameraProvider.getInstance(this);
+
             cameraProviderFuture.addListener(() -> {
                 try {
                     cameraProvider = cameraProviderFuture.get();
@@ -243,7 +291,7 @@ public class MainActivity extends AppCompatActivity
             vibrationUtils.vibrateForError();
         });
     }
-    
+
     /**
      * Start camera analysis for TensorFlow Lite processing
      */
@@ -252,25 +300,25 @@ public class MainActivity extends AppCompatActivity
             Log.w(TAG, "Cannot start camera analysis - components not ready");
             return;
         }
-        
+
         try {
             // Rebind with analysis included
             CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
             cameraProvider.bindToLifecycle(
-                this,
-                cameraSelector,
-                preview,
-                imageAnalysis
+                    this,
+                    cameraSelector,
+                    preview,
+                    imageAnalysis
             );
-            
+
             Log.d(TAG, "Camera analysis started for TensorFlow Lite processing");
-            
+
         } catch (Exception e) {
             Log.e(TAG, "Error starting camera analysis", e);
             handleCameraError("Failed to start camera analysis");
         }
     }
-    
+
     /**
      * Stop camera analysis to save battery when not navigating
      */
@@ -278,23 +326,23 @@ public class MainActivity extends AppCompatActivity
         if (cameraProvider == null || preview == null) {
             return;
         }
-        
+
         try {
             // Rebind with only preview (no analysis)
             CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
             cameraProvider.bindToLifecycle(
-                this,
-                cameraSelector,
-                preview
+                    this,
+                    cameraSelector,
+                    preview
             );
-            
+
             Log.d(TAG, "Camera analysis stopped");
-            
+
         } catch (Exception e) {
             Log.e(TAG, "Error stopping camera analysis", e);
         }
     }
-    
+
     /**
      * Process camera image with TensorFlow Lite
      */
@@ -305,7 +353,7 @@ public class MainActivity extends AppCompatActivity
                 imageProxy.close();
                 return;
             }
-            
+
             // Process image asynchronously with QPULM
             tfliteProcessor.processImage(imageProxy, new TensorFlowLiteProcessor.InferenceCallback() {
                 @Override
@@ -315,12 +363,12 @@ public class MainActivity extends AppCompatActivity
                         if (result != null && result.hasSidewalk()) {
                             handleObstacleDetection(result);
                         }
-                        
+
                         // Log segmentation stats
                         if (result != null) {
-                            Log.d(TAG, String.format("QPULM: %.1f%% sidewalk in %dms", 
-                                result.getSidewalkPercentage() * 100, 
-                                result.getInferenceTime()));
+                            Log.d(TAG, String.format("QPULM: %.1f%% sidewalk in %dms",
+                                    result.getSidewalkPercentage() * 100,
+                                    result.getInferenceTime()));
                         }
                     } catch (Exception e) {
                         Log.e(TAG, "Error handling inference result", e);
@@ -328,7 +376,7 @@ public class MainActivity extends AppCompatActivity
                         imageProxy.close();
                     }
                 }
-                
+
                 @Override
                 public void onInferenceError(String error) {
                     Log.e(TAG, "QPULM inference error: " + error);
@@ -340,73 +388,55 @@ public class MainActivity extends AppCompatActivity
             imageProxy.close();
         }
     }
-    
+
     /**
      * Handle segmentation results from QPULM TensorFlow Lite
      */
     private void handleObstacleDetection(TensorFlowLiteProcessor.InferenceResult result) {
+        Log.d(TAG, "handleObstacleDetection called, sidewalk=" +
+                (result.getSidewalkPercentage() * 100f) + "%");
         try {
+            // ========== PHASE 1: SEGMENTATION NAVIGATION ==========
+            // Get the 256x256 mask and compute navigation guidance
+            float[][][] mask = result.getSegmentationMask();
+            if (mask != null && segmentationNavigator != null) {
+                GuidanceResult guidance = segmentationNavigator.computeGuidanceFromMask(mask);
+                
+                // Process guidance result
+                processNavigationGuidance(guidance);
+            }
+            
             runOnUiThread(() -> {
                 try {
-                    // Display the overlay mask following the exact specification:
-                    // 1. Get the 256x256 mask bitmap from TensorFlow Lite output
-                    // 2. Scale this mask bitmap to the screen/preview size
-                    // 3. Set it as the image of the overlay ImageView
+                    // Overlay mask logic (unchanged)
                     if (result.getOverlayBitmap() != null && ivSegmentationOverlay != null && cameraPreview != null) {
-                        // Only scale overlay if preview has valid dimensions
                         if (cameraPreview.getWidth() > 0 && cameraPreview.getHeight() > 0) {
-                            // Scale the 256x256 mask bitmap to the screen/preview size
                             Bitmap scaledOverlay = Bitmap.createScaledBitmap(
-                                result.getOverlayBitmap(), // 256x256 source bitmap
-                                cameraPreview.getWidth(),  // Scale to preview width
-                                cameraPreview.getHeight(), // Scale to preview height
-                                true // Use bilinear filtering for smooth scaling
+                                    result.getOverlayBitmap(),
+                                    cameraPreview.getWidth(),
+                                    cameraPreview.getHeight(),
+                                    true
                             );
-                            
-                            // Set it as the image of the overlay ImageView
-                            // This makes the green sidewalk region appear on top of the live camera feed
+
                             ivSegmentationOverlay.setImageBitmap(scaledOverlay);
                             ivSegmentationOverlay.setVisibility(View.VISIBLE);
-                            
-                            Log.d(TAG, String.format("Overlay scaled: 256x256 → %dx%d and displayed", 
-                                cameraPreview.getWidth(), cameraPreview.getHeight()));
+
+                            Log.d(TAG, String.format("Overlay scaled: 256x256 → %dx%d and displayed",
+                                    cameraPreview.getWidth(), cameraPreview.getHeight()));
                         } else {
-                            Log.w(TAG, "Camera preview dimensions not ready: " + 
-                                cameraPreview.getWidth() + "x" + cameraPreview.getHeight());
+                            Log.w(TAG, "Camera preview dimensions not ready: " +
+                                    cameraPreview.getWidth() + "x" + cameraPreview.getHeight());
                         }
                     } else {
-                        Log.w(TAG, "Overlay components not ready - overlay:" + (result.getOverlayBitmap() != null) + 
-                            ", imageView:" + (ivSegmentationOverlay != null) + 
-                            ", preview:" + (cameraPreview != null));
+                        Log.w(TAG, "Overlay components not ready - overlay:" + (result.getOverlayBitmap() != null) +
+                                ", imageView:" + (ivSegmentationOverlay != null) +
+                                ", preview:" + (cameraPreview != null));
                     }
-                    
-                    // Provide sidewalk guidance based on segmentation
-                    if (textToSpeechService != null && isNavigationActive) {
-                        float sidewalkPercentage = result.getSidewalkPercentage();
-                        
-                        if (sidewalkPercentage > 0.7f) {
-                            // Good sidewalk coverage
-                            if (Math.random() < 0.1) { // Occasionally announce good path
-                                textToSpeechService.speak("Clear sidewalk ahead");
-                            }
-                        } else if (sidewalkPercentage > 0.3f) {
-                            // Partial sidewalk
-                            textToSpeechService.speak("Partial sidewalk detected");
-                        } else {
-                            // Little to no sidewalk
-                            textToSpeechService.speak("Caution: Limited sidewalk area");
-                        }
-                    }
-                    
-                    // Vibration feedback based on sidewalk quality
-                    if (vibrationUtils != null && result.getSidewalkPercentage() < 0.3f) {
-                        vibrationUtils.vibrateForObstacleDetected();
-                    }
-                    
-                    // Update UI with segmentation stats
+
+                    // Update status with segmentation info
                     if (tvStatus != null) {
-                        tvStatus.setText(String.format("Sidewalk: %.1f%%", 
-                            result.getSidewalkPercentage() * 100));
+                        tvStatus.setText(String.format("Sidewalk: %.1f%%",
+                                result.getSidewalkPercentage() * 100));
                     }
                 } catch (Exception e) {
                     Log.e(TAG, "Error updating UI with segmentation result", e);
@@ -416,38 +446,219 @@ public class MainActivity extends AppCompatActivity
             Log.e(TAG, "Error handling obstacle detection", e);
         }
     }
+    
+    /**
+     * Process navigation guidance from segmentation analysis with intelligent announcement logic
+     */
+    private void processNavigationGuidance(GuidanceResult guidance) {
+        if (guidance == null) return;
+        
+        long currentTime = System.currentTimeMillis();
+        Direction currentDirection = guidance.getDirection();
+        PathState currentPathState = guidance.getPathState();
+        String message = guidance.getBaseMessage();
+        
+        // Log guidance result
+        Log.d(TAG, String.format("Navigation Guidance: %s (L:%d C:%d R:%d) State:%s Dir:%s",
+                message, guidance.getLeftClearDistance(), 
+                guidance.getCenterClearDistance(), guidance.getRightClearDistance(),
+                currentPathState, currentDirection));
+        
+        // Track consecutive frames for the current state
+        if (currentDirection == Direction.CENTER && currentPathState == PathState.CLEAR) {
+            consecutiveCenterFrames++;
+            consecutiveObstacleFrames = 0;
+        } else {
+            consecutiveObstacleFrames++;
+            consecutiveCenterFrames = 0;
+        }
+        
+        boolean shouldSpeak = false;
+        String announcementMessage = message;
+        
+        // Decision logic for announcements
+        if (currentPathState == PathState.BLOCKED_NEAR || 
+            (currentDirection != Direction.CENTER && currentPathState != PathState.CLEAR)) {
+            
+            // CASE 1: Obstacle detected or need to change direction
+            
+            if (lastAnnouncedPathState == PathState.CLEAR && consecutiveObstacleFrames >= CONFIRMATION_FRAMES) {
+                // Transition from clear → obstacle (NEW obstacle)
+                shouldSpeak = true;
+                announcementMessage = getObstacleMessage(currentDirection, guidance);
+                consecutiveObstacleFrames = 0; // Reset after announcing
+                
+            } else if (lastAnnouncedPathState != PathState.CLEAR && 
+                       currentDirection != lastAnnouncedDirection &&
+                       consecutiveObstacleFrames >= CONFIRMATION_FRAMES) {
+                // Direction change while already navigating around obstacles
+                shouldSpeak = true;
+                announcementMessage = getDirectionChangeMessage(currentDirection);
+                consecutiveObstacleFrames = 0;
+                
+            } else if (currentTime - lastGuidanceTime >= OBSTACLE_REMINDER_INTERVAL_MS) {
+                // Periodic reminder while obstacle persists (but less frequent)
+                shouldSpeak = true;
+                announcementMessage = getObstacleReminderMessage(currentDirection);
+            }
+            
+        } else if (currentDirection == Direction.CENTER && currentPathState == PathState.CLEAR) {
+            
+            // CASE 2: Clear path ahead, going straight
+            
+            if (lastAnnouncedPathState != PathState.CLEAR && consecutiveCenterFrames >= CONFIRMATION_FRAMES) {
+                // Transition from obstacle → clear (obstacle cleared)
+                shouldSpeak = true;
+                announcementMessage = "Path clear, continue straight";
+                consecutiveCenterFrames = 0;
+                
+            } else if (currentTime - lastKeepStraightTime >= KEEP_STRAIGHT_INTERVAL_MS) {
+                // Occasional "keep straight" reminder (very infrequent)
+                shouldSpeak = true;
+                announcementMessage = "On track";
+                lastKeepStraightTime = currentTime;
+            }
+            // Otherwise: SILENCE - user is already going straight, no need to announce
+        }
+        
+        // Execute the announcement
+        if (shouldSpeak && isNavigationActive) {
+            // Create final copy for lambda
+            final String finalAnnouncementMessage = announcementMessage;
+            
+            // Speak the message
+            if (textToSpeechService != null) {
+                textToSpeechService.speak(finalAnnouncementMessage);
+            }
+            
+            // Trigger vibration based on direction
+            if (vibrationUtils != null) {
+                triggerNavigationVibration(currentDirection);
+            }
+            
+            // Update state tracking
+            lastAnnouncedDirection = currentDirection;
+            lastAnnouncedPathState = currentPathState;
+            lastGuidanceTime = currentTime;
+            lastGuidanceMessage = finalAnnouncementMessage;
+            
+            // Update navigation status UI
+            runOnUiThread(() -> {
+                if (tvNavigationStatus != null) {
+                    tvNavigationStatus.setText(finalAnnouncementMessage);
+                    tvNavigationStatus.setVisibility(View.VISIBLE);
+                }
+            });
+            
+            Log.d(TAG, "📢 ANNOUNCED: " + finalAnnouncementMessage);
+        } else {
+            Log.d(TAG, "🔇 SILENT: No announcement needed");
+        }
+    }
+    
+    /**
+     * Get appropriate message for new obstacle detection
+     */
+    private String getObstacleMessage(Direction direction, GuidanceResult guidance) {
+        switch (direction) {
+            case LEFT:
+                return "Obstacle detected, move left";
+            case RIGHT:
+                return "Obstacle detected, move right";
+            case NONE:
+                return "Obstacle ahead, slow down";
+            default:
+                return "Obstacle detected";
+        }
+    }
+    
+    /**
+     * Get message for direction change while navigating around obstacles
+     */
+    private String getDirectionChangeMessage(Direction direction) {
+        switch (direction) {
+            case LEFT:
+                return "Move left";
+            case RIGHT:
+                return "Move right";
+            case NONE:
+                return "Slow down";
+            default:
+                return "Adjust direction";
+        }
+    }
+    
+    /**
+     * Get reminder message while obstacle persists
+     */
+    private String getObstacleReminderMessage(Direction direction) {
+        switch (direction) {
+            case LEFT:
+                return "Continue left";
+            case RIGHT:
+                return "Continue right";
+            case NONE:
+                return "Still blocked";
+            default:
+                return "Navigate carefully";
+        }
+    }
+    
+    /**
+     * Trigger appropriate vibration pattern based on navigation direction
+     */
+    private void triggerNavigationVibration(Direction direction) {
+        if (vibrationUtils == null) return;
+        
+        switch (direction) {
+            case CENTER:
+                // Single short vibration for "keep straight"
+                vibrationUtils.vibrate(100);
+                break;
+                
+            case LEFT:
+                // Double vibration for "move left"
+                vibrationUtils.vibrate(new long[]{0, 150, 100, 150});
+                break;
+                
+            case RIGHT:
+                // Triple vibration for "move right"
+                vibrationUtils.vibrate(new long[]{0, 150, 100, 150, 100, 150});
+                break;
+                
+            case NONE:
+                // Long vibration for blocked/slow down
+                vibrationUtils.vibrate(new long[]{0, 500, 200, 500});
+                break;
+        }
+    }
 
     private void bindCameraPreview() {
         if (cameraProvider == null) {
             Log.w(TAG, "Cannot bind camera preview - camera provider is null");
             return;
         }
-        
+
         if (!PermissionUtils.isCameraPermissionGranted(this)) {
             Log.w(TAG, "Cannot bind camera preview - camera permission not granted");
             return;
         }
-        
+
         try {
-            // Unbind all use cases before rebinding
             cameraProvider.unbindAll();
-            
-            // Camera selector - use back camera
+
             CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
-            
-            // Check if back camera is available
+
             if (!cameraProvider.hasCamera(cameraSelector)) {
                 Log.e(TAG, "Back camera not available");
                 handleCameraError("Back camera not available on this device");
                 return;
             }
-            
-            // Preview use case - optimized for QPULM TensorFlow Lite input (256x256)
+
             preview = new Preview.Builder()
-                .setTargetResolution(new Size(640, 480)) // Keep camera at reasonable resolution
-                .build();
-            
-            // Set surface provider safely
+                    .setTargetResolution(new Size(640, 480))
+                    .build();
+
             if (cameraPreview != null) {
                 preview.setSurfaceProvider(cameraPreview.getSurfaceProvider());
             } else {
@@ -455,27 +666,51 @@ public class MainActivity extends AppCompatActivity
                 handleCameraError("Camera preview view not available");
                 return;
             }
-            
-            // Image analysis for QPULM TensorFlow Lite inference (will be resized to 256x256)
+
             imageAnalysis = new ImageAnalysis.Builder()
-                .setTargetResolution(new Size(640, 480)) // Camera resolution
-                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_YUV_420_888)
-                .build();
-                
-            // Set analyzer with TensorFlow Lite processing
+                    .setTargetResolution(new Size(640, 480))
+                    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                    .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_YUV_420_888)
+                    .build();
+
             if (cameraExecutor != null && !cameraExecutor.isShutdown()) {
+                // 🔍 NEW: simple analyzer that always forwards frames to TFLite
                 imageAnalysis.setAnalyzer(cameraExecutor, image -> {
                     try {
-                        // Only process images when navigation is active
-                        if (isNavigationActive && tfliteProcessor != null && tfliteProcessor.isReady()) {
-                            processCameraImage(image);
+                        Log.d("CameraX", "Analyzer fired – forwarding frame to TFLite");
+
+                        if (tfliteProcessor != null && tfliteProcessor.isReady()) {
+                            // 🔴 call QPULM directly – THIS triggers the 5-frame save logic
+                            tfliteProcessor.processImage(
+                                    image,
+                                    new TensorFlowLiteProcessor.InferenceCallback() {
+                                        @Override
+                                        public void onInferenceResult(
+                                                TensorFlowLiteProcessor.InferenceResult result) {
+
+                                            // Optional: update overlay / text here if you want
+                                            runOnUiThread(() -> {
+                                                if (result != null && result.getOverlayBitmap() != null) {
+                                                    // You can plug in your overlay handling if needed:
+                                                     handleObstacleDetection(result);
+                                                }
+                                            });
+                                            // NOTE: image is closed inside processImage()'s finally{} block
+                                        }
+
+                                        @Override
+                                        public void onInferenceError(String error) {
+                                            Log.e("CameraX", "QPULM error: " + error);
+                                            // image is also closed in processImage()
+                                        }
+                                    }
+                            );
                         } else {
-                            // Just close the image if not processing
-                            image.close();
+                            image.close(); // if model not ready, just drop frame
                         }
+
                     } catch (Exception e) {
-                        Log.e(TAG, "Error in image analysis", e);
+                        Log.e("CameraX", "Error in analyzer", e);
                         image.close();
                     }
                 });
@@ -484,17 +719,18 @@ public class MainActivity extends AppCompatActivity
                 handleCameraError("Camera processing not available");
                 return;
             }
-            
-            // Initially bind only preview (analysis will be added when navigation starts)
+
+            // 🔗 IMPORTANT: bind both preview AND analysis so analyzer actually runs
             cameraProvider.bindToLifecycle(
-                this,
-                cameraSelector,
-                preview
+                    this,
+                    cameraSelector,
+                    preview,
+                    imageAnalysis
             );
-            
+
             isCameraActive = true;
-            Log.d(TAG, "Camera preview bound successfully");
-            
+            Log.d(TAG, "Camera preview bound successfully (with analysis)");
+
         } catch (IllegalArgumentException e) {
             Log.e(TAG, "Invalid camera configuration", e);
             handleCameraError("Invalid camera configuration");
@@ -507,32 +743,33 @@ public class MainActivity extends AppCompatActivity
         }
     }
 
+    // 🔇 Voice-related helpers now guarded by USE_VOICE_COMMANDS
+
     private void startVoiceRecognitionWithTTS() {
+        if (!USE_VOICE_COMMANDS) return;
+
         if (textToSpeechService != null && textToSpeechService.isInitialized()) {
             textToSpeechService.setTTSListener(new TextToSpeechService.TTSListener() {
                 @Override
                 public void onSpeechStarted() {
                     Log.d(TAG, "TTS started - stopping any ongoing voice recognition");
-                    // Stop any ongoing voice recognition during TTS
                     if (voiceCommandService != null) {
                         voiceCommandService.stopListening();
                     }
                 }
-                
+
                 @Override
                 public void onSpeechCompleted() {
                     Log.d(TAG, "TTS completed - starting voice recognition");
-                    // Start voice recognition only after TTS finishes
                     if (voiceCommandService != null) {
                         voiceCommandService.startListening();
                     }
                     textToSpeechService.setTTSListener(null);
                 }
-                
+
                 @Override
                 public void onSpeechError() {
                     Log.e(TAG, "TTS error - starting voice recognition as fallback");
-                    // Start voice recognition even if TTS fails
                     if (voiceCommandService != null) {
                         voiceCommandService.startListening();
                     }
@@ -541,16 +778,16 @@ public class MainActivity extends AppCompatActivity
             });
             textToSpeechService.speak(getString(R.string.main_welcome));
         } else {
-            // Fallback if TTS is not available
             Log.w(TAG, "TTS not available - starting voice recognition directly");
             if (voiceCommandService != null) {
                 voiceCommandService.startListening();
             }
         }
     }
-    
+
     private void startVoiceRecognitionSafely() {
-        // Only start voice recognition if TTS is not currently speaking
+        if (!USE_VOICE_COMMANDS) return;
+
         if (!isTTSSpeaking() && voiceCommandService != null) {
             Log.d(TAG, "Starting voice recognition - TTS not active");
             voiceCommandService.startListening();
@@ -558,20 +795,24 @@ public class MainActivity extends AppCompatActivity
             Log.d(TAG, "Delaying voice recognition - TTS is currently speaking");
         }
     }
-    
+
     private boolean isTTSSpeaking() {
         return textToSpeechService != null && textToSpeechService.isSpeaking();
     }
 
     @Override
     public void onCommandRecognized(String command) {
+        if (!USE_VOICE_COMMANDS) {
+            // Ignore all voice commands for now
+            return;
+        }
+
         Log.d(TAG, "Command recognized: " + command);
-        
+
         String lowerCommand = command.toLowerCase().trim();
-        
-        // Check for start commands in English and Sinhala
+
         if (lowerCommand.contains("start guide") || lowerCommand.contains("start") ||
-            lowerCommand.contains("ගයිඩ් ආරම්භ කරන්න") || lowerCommand.contains("ආරම්භ")) {
+                lowerCommand.contains("ගයිඩ් ආරම්භ කරන්න") || lowerCommand.contains("ආරම්භ")) {
             if (!isNavigationActive) {
                 startNavigation();
             } else {
@@ -581,10 +822,9 @@ public class MainActivity extends AppCompatActivity
                     }
                 });
             }
-            
-        // Check for stop commands in English and Sinhala
+
         } else if (lowerCommand.contains("stop guide") || lowerCommand.contains("stop") ||
-                   lowerCommand.contains("ගයිඩ් නවත්වන්න") || lowerCommand.contains("නවත්වන්න")) {
+                lowerCommand.contains("ගයිඩ් නවත්වන්න") || lowerCommand.contains("නවත්වන්න")) {
             if (isNavigationActive) {
                 stopNavigation();
             } else {
@@ -594,24 +834,20 @@ public class MainActivity extends AppCompatActivity
                     }
                 });
             }
-            
+
         } else {
-            // Command not recognized
             runOnUiThread(() -> {
                 if (textToSpeechService != null) {
-                    // Use TTS callback to restart voice recognition after speech
                     textToSpeechService.setTTSListener(new TextToSpeechService.TTSListener() {
                         @Override
                         public void onSpeechStarted() {
-                            // Stop voice recognition during TTS
                             if (voiceCommandService != null) {
                                 voiceCommandService.stopListening();
                             }
                         }
-                        
+
                         @Override
                         public void onSpeechCompleted() {
-                            // Restart voice recognition after TTS completes
                             new android.os.Handler(getMainLooper()).postDelayed(() -> {
                                 if (voiceCommandService != null) {
                                     voiceCommandService.startListening();
@@ -619,10 +855,9 @@ public class MainActivity extends AppCompatActivity
                             }, 500);
                             textToSpeechService.setTTSListener(null);
                         }
-                        
+
                         @Override
                         public void onSpeechError() {
-                            // Restart voice recognition even if TTS fails
                             new android.os.Handler(getMainLooper()).postDelayed(() -> {
                                 if (voiceCommandService != null) {
                                     voiceCommandService.startListening();
@@ -633,7 +868,6 @@ public class MainActivity extends AppCompatActivity
                     });
                     textToSpeechService.speak(getString(R.string.command_not_recognized));
                 } else {
-                    // No TTS available, restart voice recognition directly
                     new android.os.Handler(getMainLooper()).postDelayed(() -> {
                         if (voiceCommandService != null) {
                             voiceCommandService.startListening();
@@ -647,9 +881,8 @@ public class MainActivity extends AppCompatActivity
 
     private void startNavigation() {
         Log.d(TAG, "Starting navigation");
-        
+
         try {
-            // Check camera permission before starting navigation
             if (!PermissionUtils.isCameraPermissionGranted(this)) {
                 Log.w(TAG, "Camera permission required for navigation");
                 if (textToSpeechService != null) {
@@ -658,20 +891,16 @@ public class MainActivity extends AppCompatActivity
                 PermissionUtils.requestCameraPermission(this);
                 return;
             }
-            
-            // Ensure camera is set up before navigation
+
             if (cameraProvider == null) {
                 Log.d(TAG, "Setting up camera before starting navigation");
                 setupCamera();
-                // Give camera a moment to initialize
-                new android.os.Handler(getMainLooper()).postDelayed(() -> {
-                    continueStartNavigation();
-                }, 1000);
+                new android.os.Handler(getMainLooper()).postDelayed(this::continueStartNavigation, 1000);
                 return;
             }
-            
+
             continueStartNavigation();
-            
+
         } catch (Exception e) {
             Log.e(TAG, "Error starting navigation", e);
             runOnUiThread(() -> {
@@ -684,25 +913,37 @@ public class MainActivity extends AppCompatActivity
             });
         }
     }
-    
+
     private void continueStartNavigation() {
         try {
-            // Start camera analysis for real-time obstacle detection (only if TensorFlow Lite is ready)
+            // Reset navigation state
+            if (segmentationNavigator != null) {
+                segmentationNavigator.reset();
+            }
+            lastGuidanceMessage = "";
+            lastGuidanceTime = 0;
+            
+            // Reset enhanced guidance state tracking
+            lastAnnouncedDirection = Direction.CENTER;
+            lastAnnouncedPathState = PathState.CLEAR;
+            lastKeepStraightTime = 0;
+            consecutiveCenterFrames = 0;
+            consecutiveObstacleFrames = 0;
+            
             if (isCameraActive && tfliteProcessor != null && tfliteProcessor.isReady()) {
                 startCameraAnalysis();
                 Log.d(TAG, "Camera analysis started for navigation with TensorFlow Lite");
             } else if (isCameraActive) {
                 Log.d(TAG, "Camera active but TensorFlow Lite not ready - starting without ML processing");
-                // Start camera analysis even without TensorFlow Lite for basic camera preview
                 if (cameraProvider != null && imageAnalysis != null) {
                     startCameraAnalysis();
                 }
             }
-            
+
             if (navigationService != null) {
                 navigationService.startNavigation();
             }
-            
+
             runOnUiThread(() -> {
                 try {
                     isNavigationActive = true;
@@ -714,42 +955,41 @@ public class MainActivity extends AppCompatActivity
                         tvNavigationStatus.setTextColor(getResources().getColor(R.color.success_green, null));
                         tvNavigationStatus.setVisibility(View.VISIBLE);
                     }
-                    
-                    // Show camera preview
+
                     if (cameraPreview != null) {
                         cameraPreview.setVisibility(View.VISIBLE);
                     }
-                    
-                    // Provide TTS feedback with proper voice recognition coordination
+
                     if (textToSpeechService != null) {
                         textToSpeechService.setTTSListener(new TextToSpeechService.TTSListener() {
                             @Override
                             public void onSpeechStarted() {
-                                // Stop voice recognition during navigation started message
-                                if (voiceCommandService != null) {
+                                if (USE_VOICE_COMMANDS && voiceCommandService != null) {
                                     voiceCommandService.stopListening();
                                 }
                             }
-                            
+
                             @Override
                             public void onSpeechCompleted() {
-                                // Restart voice recognition after TTS completes
-                                new android.os.Handler(getMainLooper()).postDelayed(() -> {
-                                    if (voiceCommandService != null && isNavigationActive) {
-                                        voiceCommandService.startListening();
-                                    }
-                                }, 500);
+                                if (USE_VOICE_COMMANDS) {
+                                    new android.os.Handler(getMainLooper()).postDelayed(() -> {
+                                        if (voiceCommandService != null && isNavigationActive) {
+                                            voiceCommandService.startListening();
+                                        }
+                                    }, 500);
+                                }
                                 textToSpeechService.setTTSListener(null);
                             }
-                            
+
                             @Override
                             public void onSpeechError() {
-                                // Restart voice recognition even if TTS fails
-                                new android.os.Handler(getMainLooper()).postDelayed(() -> {
-                                    if (voiceCommandService != null && isNavigationActive) {
-                                        voiceCommandService.startListening();
-                                    }
-                                }, 500);
+                                if (USE_VOICE_COMMANDS) {
+                                    new android.os.Handler(getMainLooper()).postDelayed(() -> {
+                                        if (voiceCommandService != null && isNavigationActive) {
+                                            voiceCommandService.startListening();
+                                        }
+                                    }, 500);
+                                }
                                 textToSpeechService.setTTSListener(null);
                             }
                         });
@@ -773,58 +1013,56 @@ public class MainActivity extends AppCompatActivity
 
     private void stopNavigation() {
         Log.d(TAG, "Stopping navigation");
-        
-        // Stop camera analysis to save battery
+
         if (isCameraActive) {
             stopCameraAnalysis();
             Log.d(TAG, "Camera analysis stopped");
         }
-        
+
         if (navigationService != null) {
             navigationService.stopNavigation();
         }
-        
+
         runOnUiThread(() -> {
             isNavigationActive = false;
             tvStatus.setText(getString(R.string.say_start_guide));
             tvNavigationStatus.setVisibility(View.GONE);
-            
-            // Hide camera preview and overlay
+
             cameraPreview.setVisibility(View.GONE);
             if (ivSegmentationOverlay != null) {
                 ivSegmentationOverlay.setVisibility(View.GONE);
             }
-            
-            // Provide TTS feedback with proper voice recognition coordination
+
             if (textToSpeechService != null) {
                 textToSpeechService.setTTSListener(new TextToSpeechService.TTSListener() {
                     @Override
                     public void onSpeechStarted() {
-                        // Stop voice recognition during navigation stopped message
-                        if (voiceCommandService != null) {
+                        if (USE_VOICE_COMMANDS && voiceCommandService != null) {
                             voiceCommandService.stopListening();
                         }
                     }
-                    
+
                     @Override
                     public void onSpeechCompleted() {
-                        // Restart voice recognition after TTS completes
-                        new android.os.Handler(getMainLooper()).postDelayed(() -> {
-                            if (voiceCommandService != null) {
-                                voiceCommandService.startListening();
-                            }
-                        }, 500);
+                        if (USE_VOICE_COMMANDS) {
+                            new android.os.Handler(getMainLooper()).postDelayed(() -> {
+                                if (voiceCommandService != null) {
+                                    voiceCommandService.startListening();
+                                }
+                            }, 500);
+                        }
                         textToSpeechService.setTTSListener(null);
                     }
-                    
+
                     @Override
                     public void onSpeechError() {
-                        // Restart voice recognition even if TTS fails
-                        new android.os.Handler(getMainLooper()).postDelayed(() -> {
-                            if (voiceCommandService != null) {
-                                voiceCommandService.startListening();
-                            }
-                        }, 500);
+                        if (USE_VOICE_COMMANDS) {
+                            new android.os.Handler(getMainLooper()).postDelayed(() -> {
+                                if (voiceCommandService != null) {
+                                    voiceCommandService.startListening();
+                                }
+                            }, 500);
+                        }
                         textToSpeechService.setTTSListener(null);
                     }
                 });
@@ -837,7 +1075,7 @@ public class MainActivity extends AppCompatActivity
     @Override
     public void onNavigationStateChanged(NavigationState.State state) {
         Log.d(TAG, "Navigation state changed: " + state);
-        
+
         runOnUiThread(() -> {
             switch (state) {
                 case ACTIVE:
@@ -845,12 +1083,12 @@ public class MainActivity extends AppCompatActivity
                     tvNavigationStatus.setText("Navigation Active");
                     tvNavigationStatus.setVisibility(View.VISIBLE);
                     break;
-                    
+
                 case IDLE:
                     isNavigationActive = false;
                     tvNavigationStatus.setVisibility(View.GONE);
                     break;
-                    
+
                 case ERROR:
                     if (textToSpeechService != null) {
                         textToSpeechService.speak("Navigation error occurred");
@@ -864,39 +1102,34 @@ public class MainActivity extends AppCompatActivity
     @Override
     public void onObstacleDetected(ObstacleDetectionResult result) {
         Log.d(TAG, "Obstacle detected: " + result.getObstacleType());
-        // Feedback is handled by NavigationService
     }
 
     @Override
     public void onGuidanceMessageGenerated(String message) {
         Log.d(TAG, "Guidance message: " + message);
-        // Additional processing if needed
     }
 
     // VoiceCommandService.VoiceCommandListener implementation
     @Override
     public void onListeningStarted() {
-        runOnUiThread(() -> {
-            tvListeningIndicator.setVisibility(View.VISIBLE);
-        });
+        runOnUiThread(() -> tvListeningIndicator.setVisibility(View.VISIBLE));
     }
 
     @Override
     public void onListeningStopped() {
-        runOnUiThread(() -> {
-            tvListeningIndicator.setVisibility(View.GONE);
-        });
+        runOnUiThread(() -> tvListeningIndicator.setVisibility(View.GONE));
     }
 
     @Override
     public void onError(String error) {
         Log.e(TAG, "Voice recognition error: " + error);
-        
+
+        if (!USE_VOICE_COMMANDS) return;
+
         runOnUiThread(() -> {
             tvListeningIndicator.setVisibility(View.GONE);
             vibrationUtils.vibrateForError();
-            
-            // Restart voice recognition after delay (safely)
+
             new android.os.Handler(getMainLooper()).postDelayed(() -> {
                 if (voiceCommandService != null) {
                     startVoiceRecognitionSafely();
@@ -906,16 +1139,20 @@ public class MainActivity extends AppCompatActivity
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, 
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions,
                                            @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        
+
         if (requestCode == PermissionUtils.REQUEST_ALL_PERMISSIONS) {
             if (PermissionUtils.areAllPermissionsGranted(grantResults)) {
                 setupCamera();
-                startVoiceRecognitionWithTTS();
+                // Auto-start navigation once permissions are granted
+                startNavigation();
+
+                if (USE_VOICE_COMMANDS) {
+                    startVoiceRecognitionWithTTS();
+                }
             } else {
-                // Handle permission denial
                 if (textToSpeechService != null) {
                     StringBuilder permissionMessage = new StringBuilder();
                     if (!PermissionUtils.isCameraPermissionGranted(this)) {
@@ -931,11 +1168,8 @@ public class MainActivity extends AppCompatActivity
                         textToSpeechService.speak(permissionMessage.toString());
                     }
                 }
-                
-                // Close app or request again
-                new android.os.Handler(getMainLooper()).postDelayed(() -> {
-                    finish();
-                }, 3000);
+
+                new android.os.Handler(getMainLooper()).postDelayed(this::finish, 3000);
             }
         }
     }
@@ -943,11 +1177,10 @@ public class MainActivity extends AppCompatActivity
     @Override
     protected void onResume() {
         super.onResume();
-        
-        // Resume voice recognition safely (only if TTS is not speaking)
-        if (voiceCommandService != null && 
-            PermissionUtils.areAllPermissionsGranted(this)) {
-            
+
+        if (USE_VOICE_COMMANDS && voiceCommandService != null &&
+                PermissionUtils.areAllPermissionsGranted(this)) {
+
             new android.os.Handler(getMainLooper()).postDelayed(() -> {
                 if (!voiceCommandService.isListening()) {
                     startVoiceRecognitionSafely();
@@ -959,7 +1192,7 @@ public class MainActivity extends AppCompatActivity
     @Override
     protected void onPause() {
         super.onPause();
-        
+
         if (voiceCommandService != null) {
             voiceCommandService.stopListening();
         }
@@ -968,28 +1201,24 @@ public class MainActivity extends AppCompatActivity
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        
-        // Stop navigation if active
+
         if (isNavigationActive && navigationService != null) {
             navigationService.stopNavigation();
         }
-        
-        // Unbind service
+
         if (isServiceBound) {
             unbindService(serviceConnection);
             isServiceBound = false;
         }
-        
-        // Cleanup services
+
         if (voiceCommandService != null) {
             voiceCommandService.destroy();
         }
-        
+
         if (textToSpeechService != null) {
             textToSpeechService.destroy();
         }
-        
-        // Cleanup camera safely
+
         try {
             if (cameraProvider != null) {
                 cameraProvider.unbindAll();
@@ -998,7 +1227,7 @@ public class MainActivity extends AppCompatActivity
         } catch (Exception e) {
             Log.e(TAG, "Error unbinding camera", e);
         }
-        
+
         try {
             if (cameraExecutor != null && !cameraExecutor.isShutdown()) {
                 cameraExecutor.shutdown();
@@ -1007,8 +1236,7 @@ public class MainActivity extends AppCompatActivity
         } catch (Exception e) {
             Log.e(TAG, "Error shutting down camera executor", e);
         }
-        
-        // Cleanup TensorFlow Lite processor
+
         if (tfliteProcessor != null) {
             tfliteProcessor.cleanup();
             tfliteProcessor = null;
@@ -1016,7 +1244,7 @@ public class MainActivity extends AppCompatActivity
     }
 
     @Override
-    protected void attachBaseContext(android.content.Context newBase) {
+    protected void attachBaseContext(Context newBase) {
         PreferenceManager prefManager = new PreferenceManager(newBase);
         LanguagePreference.Language selectedLanguage = prefManager.getSelectedLanguage();
         if (selectedLanguage != null) {
@@ -1029,27 +1257,27 @@ public class MainActivity extends AppCompatActivity
     private void applyLanguageChange(LanguagePreference.Language language) {
         android.content.res.Configuration config = new android.content.res.Configuration();
         java.util.Locale locale;
-        
+
         if (language == LanguagePreference.Language.SINHALA) {
             locale = new java.util.Locale("si", "LK");
         } else {
             locale = java.util.Locale.ENGLISH;
         }
-        
+
         config.setLocale(locale);
-        getBaseContext().getResources().updateConfiguration(config, getBaseContext().getResources().getDisplayMetrics());
+        getBaseContext().getResources().updateConfiguration(config,
+                getBaseContext().getResources().getDisplayMetrics());
     }
 
     @Override
     public void onBackPressed() {
-        // Stop navigation before closing
         if (isNavigationActive) {
             if (textToSpeechService != null) {
                 textToSpeechService.speak(getString(R.string.stop_navigation_before_closing));
             }
             return;
         }
-        
+
         super.onBackPressed();
     }
 }

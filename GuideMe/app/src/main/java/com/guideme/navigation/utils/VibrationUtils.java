@@ -82,16 +82,20 @@ public class VibrationUtils {
     /**
      * Vibrate for obstacle detected by TensorFlow Lite
      */
+    /*
     public void vibrateForObstacleDetected() {
         vibrate(PATTERN_OBSTACLE_DETECTED);
     }
+    */
 
     /**
      * Vibrate for sidewalk deviation warning
      */
+    /*
     public void vibrateForSidewalkDeviation() {
         vibrate(PATTERN_SIDEWALK_DEVIATION);
     }
+    */
 
     /**
      * Vibrate when navigation starts
