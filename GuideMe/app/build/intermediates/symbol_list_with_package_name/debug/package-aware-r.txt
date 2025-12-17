@@ -3161,6 +3161,9 @@ id btnBack
 id btnEnglish
 id btnRunTest
 id btnSinhala
+id btnTestCentered
+id btnTestEdgeLeft
+id btnTestEdgeRight
 id btnTestImage1
 id btnTestImage2
 id buttonPanel

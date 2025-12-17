@@ -245,18 +245,25 @@ public class NavigationService extends Service {
         }
     }
 
-    private void handleSidewalkDeviation() {
-        Log.d(TAG, "Sidewalk deviation detected");
+    public void handleSidewalkDeviation() {
+        handleSidewalkDeviation(null);
+    }
+
+    public void handleSidewalkDeviation(String directionMessage) {
+        Log.d(TAG, "Sidewalk deviation detected: " + directionMessage);
         
-        // Provide guidance
-        /*
-        textToSpeechService.speakSidewalkDeviation();
+        // Provide guidance with direction
+        if (directionMessage != null && !directionMessage.isEmpty()) {
+            textToSpeechService.speakSidewalkDeviation(directionMessage);
+        } else {
+            textToSpeechService.speakSidewalkDeviation();
+        }
         vibrationUtils.vibrateForSidewalkDeviation();
-        */
         
         // Notify listener
         if (serviceListener != null) {
-            serviceListener.onGuidanceMessageGenerated("Moving off sidewalk");
+            String message = directionMessage != null ? directionMessage : "Moving off sidewalk";
+            serviceListener.onGuidanceMessageGenerated(message);
         }
     }
 

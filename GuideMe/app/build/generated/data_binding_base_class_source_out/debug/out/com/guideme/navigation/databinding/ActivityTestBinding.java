@@ -28,6 +28,15 @@ public final class ActivityTestBinding implements ViewBinding {
   public final Button btnRunTest;
 
   @NonNull
+  public final Button btnTestCentered;
+
+  @NonNull
+  public final Button btnTestEdgeLeft;
+
+  @NonNull
+  public final Button btnTestEdgeRight;
+
+  @NonNull
   public final Button btnTestImage1;
 
   @NonNull
@@ -43,12 +52,16 @@ public final class ActivityTestBinding implements ViewBinding {
   public final TextView tvResults;
 
   private ActivityTestBinding(@NonNull ScrollView rootView, @NonNull Button btnBack,
-      @NonNull Button btnRunTest, @NonNull Button btnTestImage1, @NonNull Button btnTestImage2,
-      @NonNull ImageView ivSegmentationOverlay, @NonNull ImageView ivTestImage,
-      @NonNull TextView tvResults) {
+      @NonNull Button btnRunTest, @NonNull Button btnTestCentered, @NonNull Button btnTestEdgeLeft,
+      @NonNull Button btnTestEdgeRight, @NonNull Button btnTestImage1,
+      @NonNull Button btnTestImage2, @NonNull ImageView ivSegmentationOverlay,
+      @NonNull ImageView ivTestImage, @NonNull TextView tvResults) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.btnRunTest = btnRunTest;
+    this.btnTestCentered = btnTestCentered;
+    this.btnTestEdgeLeft = btnTestEdgeLeft;
+    this.btnTestEdgeRight = btnTestEdgeRight;
     this.btnTestImage1 = btnTestImage1;
     this.btnTestImage2 = btnTestImage2;
     this.ivSegmentationOverlay = ivSegmentationOverlay;
@@ -95,6 +108,24 @@ public final class ActivityTestBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btnTestCentered;
+      Button btnTestCentered = ViewBindings.findChildViewById(rootView, id);
+      if (btnTestCentered == null) {
+        break missingId;
+      }
+
+      id = R.id.btnTestEdgeLeft;
+      Button btnTestEdgeLeft = ViewBindings.findChildViewById(rootView, id);
+      if (btnTestEdgeLeft == null) {
+        break missingId;
+      }
+
+      id = R.id.btnTestEdgeRight;
+      Button btnTestEdgeRight = ViewBindings.findChildViewById(rootView, id);
+      if (btnTestEdgeRight == null) {
+        break missingId;
+      }
+
       id = R.id.btnTestImage1;
       Button btnTestImage1 = ViewBindings.findChildViewById(rootView, id);
       if (btnTestImage1 == null) {
@@ -125,8 +156,9 @@ public final class ActivityTestBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityTestBinding((ScrollView) rootView, btnBack, btnRunTest, btnTestImage1,
-          btnTestImage2, ivSegmentationOverlay, ivTestImage, tvResults);
+      return new ActivityTestBinding((ScrollView) rootView, btnBack, btnRunTest, btnTestCentered,
+          btnTestEdgeLeft, btnTestEdgeRight, btnTestImage1, btnTestImage2, ivSegmentationOverlay,
+          ivTestImage, tvResults);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

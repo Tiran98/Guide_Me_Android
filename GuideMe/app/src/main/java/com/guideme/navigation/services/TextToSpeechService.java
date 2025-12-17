@@ -200,11 +200,17 @@ public class TextToSpeechService {
         speak("Obstacle detected ahead. Please be careful.");
     }
 
-    /*
     public void speakSidewalkDeviation() {
         speak("You are moving off the sidewalk. Please adjust your path.");
     }
-    */
+
+    public void speakSidewalkDeviation(String direction) {
+        if (direction != null && !direction.isEmpty()) {
+            speak(direction);
+        } else {
+            speakSidewalkDeviation();
+        }
+    }
 
     public void speakPathClear() {
         speak("Path is clear. Continue walking.");

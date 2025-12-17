@@ -615,9 +615,25 @@ public class MainActivity extends AppCompatActivity
                 announcementMessage = getObstacleReminderMessage(currentDirection, currentHazards);
             }
             
+        } else if (currentDirection == Direction.LEFT || currentDirection == Direction.RIGHT) {
+            
+            // CASE 2: Sidewalk edge detection - user is near left or right edge (path is CLEAR)
+            
+            if (currentDirection != lastAnnouncedDirection || 
+                currentTime - lastGuidanceTime >= OBSTACLE_REMINDER_INTERVAL_MS) {
+                // Announce edge warning with direction to correct
+                shouldSpeak = true;
+                announcementMessage = guidance.getBaseMessage(); // Use the centering message
+                
+                // Add vibration for sidewalk deviation
+                if (vibrationUtils != null) {
+                    vibrationUtils.vibrateForSidewalkDeviation();
+                }
+            }
+            
         } else if (currentDirection == Direction.CENTER && currentPathState == PathState.CLEAR) {
             
-            // CASE 2: Clear path ahead, going straight
+            // CASE 3: Clear path ahead, going straight and centered
             
             if (lastAnnouncedPathState != PathState.CLEAR && consecutiveCenterFrames >= CONFIRMATION_FRAMES) {
                 // Transition from obstacle → clear (obstacle cleared)

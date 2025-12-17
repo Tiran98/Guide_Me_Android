@@ -44,6 +44,9 @@ public class TestActivity extends AppCompatActivity {
     private Button btnTestImage2;
     private Button btnRunTest;
     private Button btnBack;
+    private Button btnTestEdgeLeft;
+    private Button btnTestEdgeRight;
+    private Button btnTestCentered;
     
     // ML Components
     private TensorFlowLiteProcessor segmentationProcessor;
@@ -74,9 +77,15 @@ public class TestActivity extends AppCompatActivity {
         btnTestImage2 = findViewById(R.id.btnTestImage2);
         btnRunTest = findViewById(R.id.btnRunTest);
         btnBack = findViewById(R.id.btnBack);
+        btnTestEdgeLeft = findViewById(R.id.btnTestEdgeLeft);
+        btnTestEdgeRight = findViewById(R.id.btnTestEdgeRight);
+        btnTestCentered = findViewById(R.id.btnTestCentered);
         
         btnTestImage1.setOnClickListener(v -> loadImageFromAssets("dogo01.jpeg"));
         btnTestImage2.setOnClickListener(v -> loadImageFromAssets("dogo02.jpeg"));
+        btnTestEdgeLeft.setOnClickListener(v -> loadImageFromAssets("edge_left.jpeg"));
+        btnTestEdgeRight.setOnClickListener(v -> loadImageFromAssets("edge_right.jpeg"));
+        btnTestCentered.setOnClickListener(v -> loadImageFromAssets("centered.jpeg"));
         btnRunTest.setOnClickListener(v -> runTest());
         btnBack.setOnClickListener(v -> finish());
         

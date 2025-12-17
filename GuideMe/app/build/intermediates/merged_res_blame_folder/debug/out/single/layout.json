@@ -1,18 +1,18 @@
 [
     {
-        "merged": "/Users/tiran/.gradle/daemon/8.5/com.guideme.navigation.app-mergeDebugResources-36:/layout/activity_language_selection.xml",
-        "source": "/Users/tiran/.gradle/daemon/8.5/com.guideme.navigation.app-main-39:/layout/activity_language_selection.xml"
+        "merged": "com.guideme.navigation.app-mergeDebugResources-36:/layout/activity_main.xml",
+        "source": "com.guideme.navigation.app-main-39:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-mergeDebugResources-36:/layout/activity_onboarding.xml",
+        "source": "com.guideme.navigation.app-main-39:/layout/activity_onboarding.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-mergeDebugResources-36:/layout/activity_language_selection.xml",
+        "source": "com.guideme.navigation.app-main-39:/layout/activity_language_selection.xml"
     },
     {
         "merged": "com.guideme.navigation.app-mergeDebugResources-36:/layout/activity_test.xml",
         "source": "com.guideme.navigation.app-main-39:/layout/activity_test.xml"
-    },
-    {
-        "merged": "/Users/tiran/.gradle/daemon/8.5/com.guideme.navigation.app-mergeDebugResources-36:/layout/activity_onboarding.xml",
-        "source": "/Users/tiran/.gradle/daemon/8.5/com.guideme.navigation.app-main-39:/layout/activity_onboarding.xml"
-    },
-    {
-        "merged": "/Users/tiran/.gradle/daemon/8.5/com.guideme.navigation.app-mergeDebugResources-36:/layout/activity_main.xml",
-        "source": "/Users/tiran/.gradle/daemon/8.5/com.guideme.navigation.app-main-39:/layout/activity_main.xml"
     }
 ]
