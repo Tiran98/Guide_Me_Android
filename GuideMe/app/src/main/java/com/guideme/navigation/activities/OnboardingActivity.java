@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.speech.tts.TextToSpeech;
-import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
@@ -26,8 +25,6 @@ import com.guideme.navigation.utils.VibrationUtils;
 public class OnboardingActivity extends AppCompatActivity
         implements VoiceCommandService.VoiceCommandListener {
 
-    private static final String TAG = "OnboardingActivity";
-    // Turn this to true later if you want voice-based "next"
     private static final boolean USE_VOICE_ONBOARDING = true;
 
     private TextView tvOnboardingStep;
@@ -75,16 +72,13 @@ public class OnboardingActivity extends AppCompatActivity
         tvSkipButton = findViewById(R.id.tvSkipButton);
         tvSkipInstruction = findViewById(R.id.tvSkipInstruction);
 
-        // Set focus for accessibility
         tvOnboardingStep.requestFocus();
 
-        // Tap to go to next step (for demo, no voice needed)
         tvNextInstruction.setOnClickListener(v -> {
             vibrationUtils.vibrateForCommandRecognized();
             goToNextStep();
         });
 
-        // Skip button click listener
         tvSkipButton.setOnClickListener(v -> {
             vibrationUtils.vibrateForCommandRecognized();
             skipOnboarding();
@@ -98,12 +92,11 @@ public class OnboardingActivity extends AppCompatActivity
         voiceCommandService = new VoiceCommandService(this);
         voiceCommandService.setCommandListener(this);
 
-        // Initialize onboarding steps
         initializeOnboardingSteps();
     }
 
     private void startOnboarding() {
-        // Delay to ensure TTS is initialized
+
         new Handler(Looper.getMainLooper()).postDelayed(this::showCurrentStep, 1000);
     }
 
@@ -113,12 +106,9 @@ public class OnboardingActivity extends AppCompatActivity
             return;
         }
 
-        // Ensure onboarding steps are initialized
         if (onboardingSteps == null) {
-            Log.e(TAG, "Onboarding steps not initialized, initializing now");
             initializeOnboardingSteps();
             if (onboardingSteps == null) {
-                Log.e(TAG, "Failed to initialize onboarding steps");
                 return;
             }
         }
@@ -130,7 +120,6 @@ public class OnboardingActivity extends AppCompatActivity
             tvOnboardingStep.setText(stepText);
             tvStepCounter.setText(counterText);
 
-            // Show skip button and instruction only on the first step
             if (currentStep == 0) {
                 tvSkipButton.setVisibility(View.VISIBLE);
                 tvSkipInstruction.setVisibility(View.VISIBLE);
@@ -145,7 +134,7 @@ public class OnboardingActivity extends AppCompatActivity
 
                     @Override
                     public void onSpeechStarted() {
-                        // Stop any ongoing voice recognition during TTS
+
                         if (USE_VOICE_ONBOARDING && voiceCommandService != null) {
                             voiceCommandService.stopListening();
                         }
@@ -155,23 +144,23 @@ public class OnboardingActivity extends AppCompatActivity
                     public void onSpeechCompleted() {
                         messageCount++;
                         if (currentStep == 0 && messageCount == 1) {
-                            // On first step, announce skip instruction after welcome message
+
                             textToSpeechService.speak(getString(R.string.skip_instruction));
                         } else if (currentStep == 0 && messageCount == 2) {
-                            // After skip instruction, announce next instruction
+
                             textToSpeechService.speak(getString(R.string.say_next_to_continue));
                         } else if (currentStep == 0 && messageCount >= 3) {
-                            // After all messages on first step, start listening
+
                             waitingForNext = USE_VOICE_ONBOARDING;
                             if (USE_VOICE_ONBOARDING && voiceCommandService != null) {
                                 voiceCommandService.startListening();
                             }
                             textToSpeechService.setTTSListener(null);
                         } else if (currentStep > 0 && messageCount == 1) {
-                            // For other steps, announce next instruction after step message
+
                             textToSpeechService.speak(getString(R.string.say_next_to_continue));
                         } else if (currentStep > 0 && messageCount >= 2) {
-                            // Start listening after instructions complete
+
                             waitingForNext = USE_VOICE_ONBOARDING;
                             if (USE_VOICE_ONBOARDING && voiceCommandService != null) {
                                 voiceCommandService.startListening();
@@ -182,8 +171,7 @@ public class OnboardingActivity extends AppCompatActivity
 
                     @Override
                     public void onSpeechError() {
-                        Log.e(TAG, "TTS error in step " + (currentStep + 1));
-                        // Continue to next instruction even on error
+
                         if (messageCount == 0 && currentStep == 0) {
                             messageCount = 1;
                             textToSpeechService.speak(getString(R.string.skip_instruction));
@@ -204,7 +192,6 @@ public class OnboardingActivity extends AppCompatActivity
             }
         });
 
-        Log.d(TAG, "Showing step " + (currentStep + 1) + ": " + stepText);
     }
 
     private void goToNextStep() {
@@ -219,13 +206,10 @@ public class OnboardingActivity extends AppCompatActivity
     @Override
     public void onCommandRecognized(String command) {
         if (!USE_VOICE_ONBOARDING) {
-            // Ignore voice commands during onboarding for now
+
             return;
         }
 
-        Log.d(TAG, "Command recognized: " + command);
-
-        // Check for skip command (English: "skip", Sinhala: "මකහරින්න")
         if (currentStep == 0 && (command.toLowerCase().contains("skip") ||
                 command.toLowerCase().contains("මකහරින්න"))) {
             runOnUiThread(() -> {
@@ -242,15 +226,13 @@ public class OnboardingActivity extends AppCompatActivity
             runOnUiThread(() -> {
                 vibrationUtils.vibrateForCommandRecognized();
 
-                // Move to next step
                 currentStep++;
 
-                // Short delay before next step
                 new Handler(Looper.getMainLooper()).postDelayed(this::showCurrentStep, 1000);
             });
 
         } else if (waitingForNext) {
-            // Command not recognized
+
             runOnUiThread(() -> {
                 if (textToSpeechService != null) {
                     textToSpeechService.setTTSListener(new TextToSpeechService.TTSListener() {
@@ -258,7 +240,7 @@ public class OnboardingActivity extends AppCompatActivity
 
                         @Override
                         public void onSpeechStarted() {
-                            // Stop voice recognition during error messages
+
                             if (USE_VOICE_ONBOARDING && voiceCommandService != null) {
                                 voiceCommandService.stopListening();
                             }
@@ -268,7 +250,7 @@ public class OnboardingActivity extends AppCompatActivity
                         public void onSpeechCompleted() {
                             messageCount++;
                             if (messageCount == 2) {
-                                // Both error messages completed, restart voice recognition
+
                                 new Handler(Looper.getMainLooper()).postDelayed(() -> {
                                     if (USE_VOICE_ONBOARDING && voiceCommandService != null && waitingForNext) {
                                         voiceCommandService.startListening();
@@ -280,7 +262,7 @@ public class OnboardingActivity extends AppCompatActivity
 
                         @Override
                         public void onSpeechError() {
-                            // Restart voice recognition even if TTS fails
+
                             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                                 if (USE_VOICE_ONBOARDING && voiceCommandService != null && waitingForNext) {
                                     voiceCommandService.startListening();
@@ -290,7 +272,6 @@ public class OnboardingActivity extends AppCompatActivity
                         }
                     });
 
-                    // Use queue mode to speak both messages in sequence
                     textToSpeechService.speak(getString(R.string.next_not_recognized), TextToSpeech.QUEUE_FLUSH);
                     textToSpeechService.speak(getString(R.string.say_next_to_continue), TextToSpeech.QUEUE_ADD);
                 }
@@ -301,27 +282,22 @@ public class OnboardingActivity extends AppCompatActivity
     }
 
     private void skipOnboarding() {
-        Log.d(TAG, "Skipping onboarding");
 
         runOnUiThread(() -> {
-            // Stop voice recognition
+
             if (USE_VOICE_ONBOARDING && voiceCommandService != null) {
                 voiceCommandService.stopListening();
             }
 
-            // Stop TTS
             if (textToSpeechService != null) {
                 textToSpeechService.stop();
             }
 
-            // Mark onboarding as completed
             preferenceManager.setOnboardingCompleted(true);
             preferenceManager.setFirstTime(false);
 
-            // Provide feedback
             vibrationUtils.vibrateForNavigationStart();
 
-            // Navigate to MainActivity (camera screen)
             Intent intent = new Intent(OnboardingActivity.this, MainActivity.class);
             startActivity(intent);
             finish();
@@ -329,26 +305,23 @@ public class OnboardingActivity extends AppCompatActivity
     }
 
     private void completeOnboarding() {
-        Log.d(TAG, "Onboarding completed");
 
         runOnUiThread(() -> {
-            // Update UI
+
             tvOnboardingStep.setText(getString(R.string.onboarding_complete));
             tvStepCounter.setText(getString(R.string.ready_to_navigate));
             tvNextInstruction.setText(getString(R.string.proceeding_to_main));
             tvListeningIndicator.setVisibility(View.GONE);
 
-            // Stop voice recognition
             if (USE_VOICE_ONBOARDING && voiceCommandService != null) {
                 voiceCommandService.stopListening();
             }
 
-            // Provide completion feedback with proper sequencing
             if (textToSpeechService != null) {
                 textToSpeechService.setTTSListener(new TextToSpeechService.TTSListener() {
                     @Override
                     public void onSpeechStarted() {
-                        // Stop any voice recognition during completion message
+
                         if (USE_VOICE_ONBOARDING && voiceCommandService != null) {
                             voiceCommandService.stopListening();
                         }
@@ -358,11 +331,9 @@ public class OnboardingActivity extends AppCompatActivity
                     public void onSpeechCompleted() {
                         vibrationUtils.vibrateForNavigationStart();
 
-                        // Save onboarding completion
                         preferenceManager.setOnboardingCompleted(true);
                         preferenceManager.setFirstTime(false);
 
-                        // Proceed to main activity
                         new Handler(Looper.getMainLooper()).postDelayed(() -> {
                             Intent intent = new Intent(OnboardingActivity.this, MainActivity.class);
                             startActivity(intent);
@@ -373,13 +344,13 @@ public class OnboardingActivity extends AppCompatActivity
 
                     @Override
                     public void onSpeechError() {
-                        onSpeechCompleted(); // Proceed anyway
+                        onSpeechCompleted();
                     }
                 });
 
                 textToSpeechService.speak(getString(R.string.welcome_to_guideme));
             } else {
-                // Fallback if TTS is not available
+
                 proceedToMain();
             }
         });
@@ -395,12 +366,10 @@ public class OnboardingActivity extends AppCompatActivity
         finish();
     }
 
-    // VoiceCommandService.VoiceCommandListener implementation
     @Override
     public void onListeningStarted() {
         runOnUiThread(() -> {
             tvListeningIndicator.setVisibility(View.VISIBLE);
-            Log.d(TAG, "Voice recognition started");
         });
     }
 
@@ -408,20 +377,18 @@ public class OnboardingActivity extends AppCompatActivity
     public void onListeningStopped() {
         runOnUiThread(() -> {
             tvListeningIndicator.setVisibility(View.GONE);
-            Log.d(TAG, "Voice recognition stopped");
         });
     }
 
     @Override
     public void onError(String error) {
-        Log.e(TAG, "Voice recognition error: " + error);
 
         runOnUiThread(() -> {
             tvListeningIndicator.setVisibility(View.GONE);
             vibrationUtils.vibrateForError();
 
             if (waitingForNext && USE_VOICE_ONBOARDING && voiceCommandService != null) {
-                // Retry after a delay
+
                 new Handler(Looper.getMainLooper()).postDelayed(() -> {
                     if (voiceCommandService != null) {
                         voiceCommandService.startListening();
@@ -435,7 +402,6 @@ public class OnboardingActivity extends AppCompatActivity
     protected void onResume() {
         super.onResume();
 
-        // Resume voice recognition if waiting for next (only when voice onboarding is enabled)
         if (USE_VOICE_ONBOARDING && voiceCommandService != null && waitingForNext) {
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                 if (!voiceCommandService.isListening()) {
@@ -453,7 +419,6 @@ public class OnboardingActivity extends AppCompatActivity
             voiceCommandService.stopListening();
         }
 
-        // Stop any ongoing TTS to prevent conflicts
         if (textToSpeechService != null) {
             textToSpeechService.stop();
             textToSpeechService.setTTSListener(null);
@@ -484,14 +449,13 @@ public class OnboardingActivity extends AppCompatActivity
         }
     }
 
-
     @Override
     public void onBackPressed() {
-        // Do NOT call super, we want to block back navigation
+
         if (textToSpeechService != null) {
             textToSpeechService.speak(getString(R.string.complete_onboarding_first));
         }
-        // Simply return — this blocks exiting onboarding
+
     }
 
 }

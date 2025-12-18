@@ -10,7 +10,6 @@ import android.graphics.Matrix;
 import android.graphics.Rect;
 import android.graphics.YuvImage;
 import android.os.Environment;
-import android.util.Log;
 
 import androidx.camera.core.ImageProxy;
 
@@ -29,8 +28,6 @@ import java.nio.channels.FileChannel;
 
 public class TensorFlowLiteProcessor {
 
-    private static final String TAG = "TFLiteProcessor";
-
     private static final int INPUT_WIDTH = 256;
     private static final int INPUT_HEIGHT = 256;
     private static final int INPUT_CHANNELS = 3;
@@ -38,7 +35,6 @@ public class TensorFlowLiteProcessor {
 
     private static final float SIDEWALK_THRESHOLD = 0.1f;
 
-    // 🔍 Debug saving config
     private static final boolean DEBUG_SAVE_ENABLED = true;
     private static final int DEBUG_MAX_FRAMES = 5;
     private int debugFrameCount = 0;
@@ -58,7 +54,7 @@ public class TensorFlowLiteProcessor {
         private final long inferenceTime;
         private final float sidewalkPercentage;
         private final Bitmap overlayBitmap;
-        private final Bitmap processedBitmap; // ✨ Phase 2: Add processed frame for YOLO
+        private final Bitmap processedBitmap;
 
         public InferenceResult(float[][][] segmentationMask,
                                long inferenceTime,
@@ -76,7 +72,7 @@ public class TensorFlowLiteProcessor {
         public long getInferenceTime() { return inferenceTime; }
         public float getSidewalkPercentage() { return sidewalkPercentage; }
         public Bitmap getOverlayBitmap() { return overlayBitmap; }
-        public Bitmap getProcessedBitmap() { return processedBitmap; } // ✨ Phase 2
+        public Bitmap getProcessedBitmap() { return processedBitmap; }
         public boolean hasSidewalk() { return sidewalkPercentage > SIDEWALK_THRESHOLD; }
     }
 
@@ -84,7 +80,6 @@ public class TensorFlowLiteProcessor {
         this.context = context;
         outputBuffer = new float[1][INPUT_HEIGHT][INPUT_WIDTH][1];
 
-        // Prepare debug directory in Pictures/qpulm_debug
         if (DEBUG_SAVE_ENABLED) {
             File picturesDir = Environment.getExternalStoragePublicDirectory(
                     Environment.DIRECTORY_PICTURES
@@ -92,24 +87,15 @@ public class TensorFlowLiteProcessor {
             debugDir = new File(picturesDir, "qpulm_debug");
             if (!debugDir.exists()) {
                 boolean ok = debugDir.mkdirs();
-                Log.d(TAG, "Debug dir created: " + ok + " at " + debugDir.getAbsolutePath());
-            } else {
-                Log.d(TAG, "Debug dir exists: " + debugDir.getAbsolutePath());
             }
         }
 
-        Log.d(TAG, "Processor initialized. No center crop. Using direct 256x256 resize.");
     }
-
-    // ----------------------------
-    // LOAD MODEL
-    // ----------------------------
 
     public boolean loadModel(String modelPath) {
         try {
             context.getAssets().open(modelPath).close();
         } catch (IOException e) {
-            Log.e(TAG, "Model not found: " + modelPath);
             return false;
         }
 
@@ -119,19 +105,13 @@ public class TensorFlowLiteProcessor {
             Interpreter.Options options = new Interpreter.Options();
             options.setNumThreads(NUM_THREADS);
 
-            try { options.setUseNNAPI(true); } catch (Exception ignore) {}
-
             interpreter = new Interpreter(modelBuffer, options);
 
-            Log.d(TAG, "Model loaded: " + modelPath);
-
-            // Keep offline test – useful sanity check
             this.testModelOnAssetImage("test/IMG20251111100858.jpg");
 
             return true;
 
         } catch (Exception e) {
-            Log.e(TAG, "Error loading model", e);
             return false;
         }
     }
@@ -147,10 +127,6 @@ public class TensorFlowLiteProcessor {
                 fileDescriptor.getStartOffset(),
                 fileDescriptor.getDeclaredLength());
     }
-
-    // ----------------------------
-    // LIVE CAMERA PREPROCESSING
-    // ----------------------------
 
     private Bitmap rotateBitmap(Bitmap bitmap, int rotation) {
         if (rotation == 0) return bitmap;
@@ -179,21 +155,17 @@ public class TensorFlowLiteProcessor {
 
             long start = System.currentTimeMillis();
 
-            // 1. Convert camera image to bitmap
             bitmap = imageProxyToBitmap(imageProxy);
             if (bitmap == null) {
                 callback.onInferenceError("Bitmap conversion failed");
                 return;
             }
 
-            // 2. Rotate upright
             int rotation = imageProxy.getImageInfo().getRotationDegrees();
             rotated = rotateBitmap(bitmap, rotation);
 
-            // 3. Direct resize to 256x256 (same as Python / offline)
             resized = Bitmap.createScaledBitmap(rotated, INPUT_WIDTH, INPUT_HEIGHT, true);
 
-            // 4. Build input tensor
             int[] pixels = new int[INPUT_WIDTH * INPUT_HEIGHT];
             resized.getPixels(pixels, 0, INPUT_WIDTH, 0, 0, INPUT_WIDTH, INPUT_HEIGHT);
 
@@ -212,7 +184,6 @@ public class TensorFlowLiteProcessor {
 
             long inferenceTime = System.currentTimeMillis() - start;
 
-            // 5. Process output + (NEW) save debug images if enabled
             InferenceResult result = processOutput(outputBuffer, inferenceTime, resized);
 
             callback.onInferenceResult(result);
@@ -226,10 +197,6 @@ public class TensorFlowLiteProcessor {
             if (resized != null && resized != rotated) resized.recycle();
         }
     }
-
-    // ----------------------------
-    // OUTPUT PROCESSING
-    // ----------------------------
 
     private InferenceResult processOutput(float[][][][] output,
                                           long inferenceTime,
@@ -258,25 +225,14 @@ public class TensorFlowLiteProcessor {
 
         float percentage = (float) sidewalkPixels / total;
 
-        Log.d(TAG, String.format(
-                "Sidewalk: %.1f%%, Time=%dms",
-                percentage * 100, inferenceTime
-        ));
-
-        // 🔍 NEW: Save debug images (input / mask / overlay) for first few frames
         if (DEBUG_SAVE_ENABLED && inputBitmap256 != null) {
             debugSaveIfNeeded(inputBitmap256, mask, overlay, percentage);
         }
 
-        // ✨ Phase 2: Create a copy of the processed bitmap for YOLO
         Bitmap processedCopy = inputBitmap256.copy(inputBitmap256.getConfig(), false);
 
         return new InferenceResult(mask, inferenceTime, percentage, overlay, processedCopy);
     }
-
-    // ----------------------------
-    // DEBUG SAVE HELPERS
-    // ----------------------------
 
     private void debugSaveIfNeeded(Bitmap input256,
                                    float[][][] mask,
@@ -289,25 +245,21 @@ public class TensorFlowLiteProcessor {
         int idx = debugFrameCount++;
         String base = String.format("frame_%03d_", idx);
 
-        // 1) Save 256x256 input
         saveBitmapToFile(input256, base + "input.jpg", false);
 
-        // 2) Save grayscale mask
         Bitmap maskBitmap = Bitmap.createBitmap(
                 INPUT_WIDTH, INPUT_HEIGHT, Bitmap.Config.ARGB_8888
         );
         for (int y = 0; y < INPUT_HEIGHT; y++) {
             for (int x = 0; x < INPUT_WIDTH; x++) {
-                float p = mask[y][x][0];          // 0..1
-                int g = (int) (p * 255f);         // 0..255
+                float p = mask[y][x][0];
+                int g = (int) (p * 255f);
                 maskBitmap.setPixel(x, y, Color.argb(255, g, g, g));
             }
         }
         saveBitmapToFile(maskBitmap, base + "mask.png", true);
         maskBitmap.recycle();
 
-        // 3) Save overlay (input + green)
-        // If you want to actually merge overlay on top of input:
         Bitmap combined = Bitmap.createBitmap(
                 INPUT_WIDTH, INPUT_HEIGHT, Bitmap.Config.ARGB_8888
         );
@@ -316,11 +268,6 @@ public class TensorFlowLiteProcessor {
         canvas.drawBitmap(overlay, 0, 0, null);
         saveBitmapToFile(combined, base + "overlay.png", true);
         combined.recycle();
-
-        Log.d(TAG, String.format(
-                "Debug saved frame %d sidewalk=%.1f%% in %s",
-                idx, sidewalkPercentage * 100f, debugDir.getAbsolutePath()
-        ));
     }
 
     private void saveBitmapToFile(Bitmap bitmap,
@@ -336,19 +283,16 @@ public class TensorFlowLiteProcessor {
                     asPng ? Bitmap.CompressFormat.PNG : Bitmap.CompressFormat.JPEG;
             bitmap.compress(format, 95, fos);
             fos.flush();
-            Log.d(TAG, "Saved debug image: " + outFile.getAbsolutePath());
-        } catch (Exception e) {
-            Log.e(TAG, "Failed to save debug image " + filename, e);
+        } catch (IOException e) {
         } finally {
             if (fos != null) {
-                try { fos.close(); } catch (IOException ignore) {}
+                try {
+                    fos.close();
+                } catch (IOException e) {
+                }
             }
         }
     }
-
-    // ----------------------------
-    // IMAGEPROXY → BITMAP
-    // ----------------------------
 
     private Bitmap imageProxyToBitmap(ImageProxy imageProxy) {
         try {
@@ -389,14 +333,9 @@ public class TensorFlowLiteProcessor {
             return BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
 
         } catch (Exception e) {
-            Log.e(TAG, "imageProxyToBitmap error", e);
             return null;
         }
     }
-
-    // ----------------------------
-    // OFFLINE TESTING SUPPORT
-    // ----------------------------
 
     public void testModelOnAssetImage(String assetPath) {
         try {
@@ -405,7 +344,6 @@ public class TensorFlowLiteProcessor {
             is.close();
 
             if (bmp == null) {
-                Log.e(TAG, "Offline test bitmap null");
                 return;
             }
 
@@ -431,21 +369,13 @@ public class TensorFlowLiteProcessor {
 
             InferenceResult r = processOutput(outputBuffer, t, resized);
 
-            Log.d(TAG, "Offline test sidewalk: " + (r.getSidewalkPercentage() * 100));
-
             bmp.recycle();
-            // resized recycled in processImage's finally in live path,
-            // but here we recycle manually:
+
             resized.recycle();
 
-        } catch (Exception e) {
-            Log.e(TAG, "Offline test failed", e);
+        } catch (IOException e) {
         }
     }
-
-    // ----------------------------
-    // CLEANUP
-    // ----------------------------
 
     public boolean isReady() { return interpreter != null; }
 
@@ -463,14 +393,12 @@ public class TensorFlowLiteProcessor {
 
             long start = System.currentTimeMillis();
 
-            // Resize to 256x256 if needed
             if (inputBitmap.getWidth() != INPUT_WIDTH || inputBitmap.getHeight() != INPUT_HEIGHT) {
                 resized = Bitmap.createScaledBitmap(inputBitmap, INPUT_WIDTH, INPUT_HEIGHT, true);
             } else {
                 resized = inputBitmap.copy(inputBitmap.getConfig(), false);
             }
 
-            // Build input tensor
             int[] pixels = new int[INPUT_WIDTH * INPUT_HEIGHT];
             resized.getPixels(pixels, 0, INPUT_WIDTH, 0, 0, INPUT_WIDTH, INPUT_HEIGHT);
 
@@ -489,13 +417,11 @@ public class TensorFlowLiteProcessor {
 
             long inferenceTime = System.currentTimeMillis() - start;
 
-            // Process output
             InferenceResult result = processOutput(outputBuffer, inferenceTime, resized);
 
             callback.onInferenceResult(result);
 
         } catch (Exception e) {
-            Log.e(TAG, "Error processing bitmap", e);
             callback.onInferenceError("Processing error: " + e.getMessage());
         } finally {
             if (resized != null && resized != inputBitmap) {

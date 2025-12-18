@@ -26,7 +26,6 @@ public class PreferenceManager {
         editor = preferences.edit();
     }
 
-    // Language preferences
     public void setSelectedLanguage(LanguagePreference.Language language) {
         editor.putString(KEY_SELECTED_LANGUAGE, language.getCode());
         editor.apply();
@@ -44,7 +43,6 @@ public class PreferenceManager {
         return null;
     }
 
-    // First time user
     public void setFirstTime(boolean isFirstTime) {
         editor.putBoolean(KEY_IS_FIRST_TIME, isFirstTime);
         editor.apply();
@@ -54,7 +52,6 @@ public class PreferenceManager {
         return preferences.getBoolean(KEY_IS_FIRST_TIME, true);
     }
 
-    // Onboarding completion
     public void setOnboardingCompleted(boolean completed) {
         editor.putBoolean(KEY_ONBOARDING_COMPLETED, completed);
         editor.apply();
@@ -64,7 +61,6 @@ public class PreferenceManager {
         return preferences.getBoolean(KEY_ONBOARDING_COMPLETED, false);
     }
 
-    // Voice guidance settings
     public void setVoiceGuidanceEnabled(boolean enabled) {
         editor.putBoolean(KEY_VOICE_GUIDANCE_ENABLED, enabled);
         editor.apply();
@@ -74,7 +70,6 @@ public class PreferenceManager {
         return preferences.getBoolean(KEY_VOICE_GUIDANCE_ENABLED, true);
     }
 
-    // Vibration settings
     public void setVibrationEnabled(boolean enabled) {
         editor.putBoolean(KEY_VIBRATION_ENABLED, enabled);
         editor.apply();
@@ -84,7 +79,6 @@ public class PreferenceManager {
         return preferences.getBoolean(KEY_VIBRATION_ENABLED, true);
     }
 
-    // Permission tracking
     public void setCameraPermissionGranted(boolean granted) {
         editor.putBoolean(KEY_CAMERA_PERMISSION_GRANTED, granted);
         editor.apply();
@@ -103,7 +97,6 @@ public class PreferenceManager {
         return preferences.getBoolean(KEY_MICROPHONE_PERMISSION_GRANTED, false);
     }
 
-    // Clear all preferences
     public void clearAllPreferences() {
         editor.clear();
         editor.apply();

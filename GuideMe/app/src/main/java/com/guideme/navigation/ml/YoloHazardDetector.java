@@ -3,7 +3,6 @@ package com.guideme.navigation.ml;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.RectF;
-import android.util.Log;
 
 import com.guideme.navigation.models.HazardFlags;
 
@@ -30,36 +29,24 @@ import java.util.List;
  * - 16: dog
  */
 public class YoloHazardDetector {
-    private static final String TAG = "YoloHazardDetector";
 
-    // YOLO model constants
     private static final int YOLO_INPUT_SIZE = 320;
     private static final int NUM_CHANNELS = 3;
     
-    // YOLOv8 output format: [1, 84, 2100]
-    // 84 = 4 (bbox) + 80 (classes)
-    // 2100 = number of predictions
     private static final int NUM_DETECTIONS = 2100;
     private static final int NUM_ELEMENTS_PER_DETECTION = 84;
     
-    // Detection thresholds
     private static final float CONFIDENCE_THRESHOLD = 0.45f;
-    private static final float OVERLAP_THRESHOLD = 0.10f; // 10% overlap with sidewalk
+    private static final float OVERLAP_THRESHOLD = 0.10f;
     
-    // Target class IDs (COCO dataset)
-    // NOTE: These are the actual COCO class IDs (0-79 in the 80-class subset)
-    // Class mapping: https://github.com/ultralytics/yolov5/blob/master/data/coco.yaml
     private static final int CLASS_BICYCLE = 1;
     private static final int CLASS_CAR = 2;
     private static final int CLASS_MOTORCYCLE = 3;
     private static final int CLASS_DOG = 16;
     
-    // Zone definitions (in 256x256 mask coordinates)
-    // NEAR zone: bottom 40% (y >= 153)
-    // MID zone: middle section (y >= 100 && y < 153)
     private static final int MASK_SIZE = 256;
-    private static final int NEAR_ZONE_START = (int)(MASK_SIZE * 0.6f); // y=153
-    private static final int MID_ZONE_START = (int)(MASK_SIZE * 0.4f);  // y=100
+    private static final int NEAR_ZONE_START = (int)(MASK_SIZE * 0.6f);
+    private static final int MID_ZONE_START = (int)(MASK_SIZE * 0.4f);
     
     private final Context context;
     private Interpreter interpreter;
@@ -83,11 +70,9 @@ public class YoloHazardDetector {
             
             interpreter = new Interpreter(model, options);
             
-            Log.d(TAG, "YOLO model loaded successfully: " + modelPath);
             return true;
             
         } catch (IOException e) {
-            Log.e(TAG, "Failed to load YOLO model: " + modelPath, e);
             return false;
         }
     }
@@ -108,39 +93,31 @@ public class YoloHazardDetector {
      */
     public HazardFlags detectHazards(Bitmap originalFrame, float[][][] mask256) {
         if (!isReady()) {
-            Log.w(TAG, "YOLO detector not ready");
             return HazardFlags.empty();
         }
         
         if (originalFrame == null || mask256 == null) {
-            Log.w(TAG, "Invalid input: frame or mask is null");
             return HazardFlags.empty();
         }
         
         try {
-            // 1. Preprocess: scale frame to 320x320
+
             Bitmap yoloInput = Bitmap.createScaledBitmap(
                     originalFrame, YOLO_INPUT_SIZE, YOLO_INPUT_SIZE, true);
             
-            // 2. Convert to ByteBuffer
             bitmapToInputBuffer(yoloInput);
             
-            // 3. Run YOLO inference
             interpreter.run(inputBuffer, outputBuffer);
             
-            // 4. Parse detections
             List<Detection> detections = parseYoloOutput();
             
-            // 5. Filter and classify hazards
             HazardFlags hazards = classifyHazards(detections, mask256);
             
-            // Cleanup
             yoloInput.recycle();
             
             return hazards;
             
         } catch (Exception e) {
-            Log.e(TAG, "Error during hazard detection", e);
             return HazardFlags.empty();
         }
     }
@@ -155,13 +132,10 @@ public class YoloHazardDetector {
         bitmap.getPixels(pixels, 0, YOLO_INPUT_SIZE, 0, 0, 
                         YOLO_INPUT_SIZE, YOLO_INPUT_SIZE);
         
-        // Normalize to [0, 1] range in HWC format (Height, Width, Channels)
-        // Model expects [1, 320, 320, 3] not CHW!
         for (int y = 0; y < YOLO_INPUT_SIZE; y++) {
             for (int x = 0; x < YOLO_INPUT_SIZE; x++) {
                 int pixel = pixels[y * YOLO_INPUT_SIZE + x];
                 
-                // R, G, B in sequence for each pixel
                 float r = ((pixel >> 16) & 0xFF) / 255.0f;
                 float g = ((pixel >> 8) & 0xFF) / 255.0f;
                 float b = (pixel & 0xFF) / 255.0f;
@@ -179,17 +153,13 @@ public class YoloHazardDetector {
     private List<Detection> parseYoloOutput() {
         List<Detection> detections = new ArrayList<>();
         
-        // YOLOv8 output: [1][84][2100]
-        // For each detection: [cx, cy, w, h, class0_conf, class1_conf, ..., class79_conf]
-        
         for (int i = 0; i < NUM_DETECTIONS; i++) {
-            // Get bbox coordinates (normalized 0-1)
+
             float cx = outputBuffer[0][0][i];
             float cy = outputBuffer[0][1][i];
             float w = outputBuffer[0][2][i];
             float h = outputBuffer[0][3][i];
             
-            // Find best class and confidence
             int bestClass = -1;
             float bestConf = 0;
             
@@ -201,9 +171,8 @@ public class YoloHazardDetector {
                 }
             }
             
-            // Filter by confidence and target classes
             if (bestConf >= CONFIDENCE_THRESHOLD && isTargetClass(bestClass)) {
-                // Convert to corner coordinates in 320x320 space
+
                 float x1 = (cx - w / 2) * YOLO_INPUT_SIZE;
                 float y1 = (cy - h / 2) * YOLO_INPUT_SIZE;
                 float x2 = (cx + w / 2) * YOLO_INPUT_SIZE;
@@ -213,7 +182,6 @@ public class YoloHazardDetector {
             }
         }
         
-        Log.d(TAG, String.format("Detected %d hazards", detections.size()));
         return detections;
     }
     
@@ -239,7 +207,7 @@ public class YoloHazardDetector {
         boolean motorcycleFar = false;
         
         for (Detection det : detections) {
-            // Map bbox from 320x320 to 256x256
+
             float scale = (float) MASK_SIZE / YOLO_INPUT_SIZE;
             RectF bbox256 = new RectF(
                     det.x1 * scale,
@@ -248,19 +216,16 @@ public class YoloHazardDetector {
                     det.y2 * scale
             );
             
-            // Check overlap with sidewalk mask
             float overlapRatio = computeSidewalkOverlap(bbox256, mask256);
             
             if (overlapRatio < OVERLAP_THRESHOLD) {
-                // Not on sidewalk, ignore
+
                 continue;
             }
             
-            // Determine zone based on bottom of bbox
             boolean isNear = bbox256.bottom >= NEAR_ZONE_START;
             boolean isMid = bbox256.bottom >= MID_ZONE_START && bbox256.bottom < NEAR_ZONE_START;
             
-            // Classify by specific object type and zone
             if (isNear) {
                 if (det.classId == CLASS_DOG) dogNear = true;
                 else if (det.classId == CLASS_CAR) carNear = true;
@@ -275,7 +240,6 @@ public class YoloHazardDetector {
             
         }
         
-        // Log summary of detected hazards
         int hazardCount = 0;
         if (dogNear || dogFar) hazardCount++;
         if (carNear || carFar) hazardCount++;
@@ -283,7 +247,6 @@ public class YoloHazardDetector {
         if (motorcycleNear || motorcycleFar) hazardCount++;
         
         if (hazardCount > 0) {
-            Log.d(TAG, String.format("Classified %d hazard types on sidewalk", hazardCount));
         }
         
         return new HazardFlags(dogNear, dogFar, carNear, carFar, 
@@ -294,7 +257,7 @@ public class YoloHazardDetector {
      * Get human-readable class name (COCO dataset)
      */
     private String getClassName(int classId) {
-        // Full COCO 80-class names for debugging
+
         String[] cocoNames = {
             "person", "bicycle", "car", "motorcycle", "airplane", "bus", "train", "truck", "boat",
             "traffic light", "fire hydrant", "stop sign", "parking meter", "bench", "bird", "cat",
@@ -333,7 +296,7 @@ public class YoloHazardDetector {
         for (int y = y1; y <= y2; y++) {
             for (int x = x1; x <= x2; x++) {
                 totalPixels++;
-                if (mask[y][x][0] > 0.5f) { // 1.0 = sidewalk
+                if (mask[y][x][0] > 0.5f) {
                     sidewalkPixels++;
                 }
             }
@@ -346,15 +309,13 @@ public class YoloHazardDetector {
      * Allocate input/output buffers
      */
     private void allocateBuffers() {
-        // Input: [1, 320, 320, 3] in float32 (HWC format)
+
         int inputSize = 1 * YOLO_INPUT_SIZE * YOLO_INPUT_SIZE * NUM_CHANNELS * 4;
         inputBuffer = ByteBuffer.allocateDirect(inputSize);
         inputBuffer.order(ByteOrder.nativeOrder());
         
-        // Output: [1, 84, 2100] in float32
         outputBuffer = new float[1][NUM_ELEMENTS_PER_DETECTION][NUM_DETECTIONS];
         
-        Log.d(TAG, "Buffers allocated for YOLO");
     }
     
     /**
@@ -373,7 +334,7 @@ public class YoloHazardDetector {
     private static class Detection {
         final int classId;
         final float confidence;
-        final float x1, y1, x2, y2; // bbox in 320x320 coords
+        final float x1, y1, x2, y2;
         
         Detection(int classId, float confidence, float x1, float y1, float x2, float y2) {
             this.classId = classId;

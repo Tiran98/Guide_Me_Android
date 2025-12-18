@@ -6,7 +6,6 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import android.util.Log;
 
 /**
  * Utility class for handling runtime permissions
@@ -15,8 +14,6 @@ public class PermissionUtils {
     public static final int REQUEST_CAMERA_PERMISSION = 1001;
     public static final int REQUEST_MICROPHONE_PERMISSION = 1002;
     public static final int REQUEST_ALL_PERMISSIONS = 1003;
-
-    private static final String TAG = "PermissionUtils";
 
     private static final String[] REQUIRED_PERMISSIONS = {
             Manifest.permission.CAMERA,
@@ -32,7 +29,6 @@ public class PermissionUtils {
             return ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) 
                 == PackageManager.PERMISSION_GRANTED;
         } catch (Exception e) {
-            Log.e(TAG, "Error checking camera permission", e);
             return false;
         }
     }    /**

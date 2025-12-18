@@ -10,7 +10,6 @@ import android.os.Build;
  */
 public class VibrationUtils {
     
-    // Vibration patterns
     public static final long[] PATTERN_OBSTACLE_DETECTED = {0, 300, 100, 300, 100, 300};
     public static final long[] PATTERN_SIDEWALK_DEVIATION = {0, 500, 200, 500};
     public static final long[] PATTERN_NAVIGATION_START = {0, 100};
@@ -45,7 +44,7 @@ public class VibrationUtils {
      * Vibrate with a pattern
      */
     public void vibrate(long[] pattern) {
-        vibrate(pattern, -1); // Don't repeat
+        vibrate(pattern, -1);
     }
 
     /**
@@ -82,11 +81,6 @@ public class VibrationUtils {
     /**
      * Vibrate for obstacle detected by TensorFlow Lite
      */
-    /*
-    public void vibrateForObstacleDetected() {
-        vibrate(PATTERN_OBSTACLE_DETECTED);
-    }
-    */
 
     /**
      * Vibrate for sidewalk deviation warning

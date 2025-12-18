@@ -1,7 +1,6 @@
 package com.guideme.navigation.ml;
 
 import android.content.Context;
-import android.util.Log;
 
 import com.guideme.navigation.R;
 import com.guideme.navigation.models.Direction;
@@ -21,51 +20,40 @@ import com.guideme.navigation.models.PathState;
  * - Provides guidance messages with temporal smoothing
  */
 public class SegmentationNavigator {
-    private static final String TAG = "SegmentationNavigator";
 
     private final Context context;
 
-    // Navigation constants
     private static final int MASK_SIZE = 256;
-    private static final int CAMERA_CENTER_X = MASK_SIZE / 2; // x=128, camera's center point
+    private static final int CAMERA_CENTER_X = MASK_SIZE / 2;
 
-    // Horizontal bands for multi-depth analysis - OPTIMIZED for pocket-forward orientation
-    // Rows adjusted to focus on actual walking path ahead, not immediate ground
-    private static final int ROW_NEAR = 220;  // ~1-2m ahead (moved up from 240)
-    private static final int ROW_MID  = 190;  // ~2.5-3.5m ahead (moved up from 200)
-    private static final int ROW_FAR  = 160;  // ~4-6m ahead (moved up from 170)
+    private static final int ROW_NEAR = 220;
+    private static final int ROW_MID  = 190;
+    private static final int ROW_FAR  = 160;
 
-    // Center-of-mass detection thresholds - STRICTER for precision
-    private static final float MIN_SIDEWALK_PIXELS = 15.0f; // increased from 10 - need more data
-    private static final int CENTER_OFFSET_THRESHOLD = 35;  // increased from 25 - less sensitive
-    private static final int CRITICAL_EDGE_THRESHOLD = 50;  // very close to edge - urgent warning
+    private static final float MIN_SIDEWALK_PIXELS = 15.0f;
+    private static final int CENTER_OFFSET_THRESHOLD = 35;
+    private static final int CRITICAL_EDGE_THRESHOLD = 50;
     
-    // Sidewalk coverage thresholds for obstacle detection
-    private static final float BLOCKED_COVERAGE_THRESHOLD = 0.15f;  // <15% sidewalk = blocked
-    private static final float GOOD_COVERAGE_THRESHOLD = 0.40f;     // >40% sidewalk = clear path
+    private static final float BLOCKED_COVERAGE_THRESHOLD = 0.15f;
+    private static final float GOOD_COVERAGE_THRESHOLD = 0.40f;
 
-    // Perspective distortion detection
-    private static final float HIGH_DISTORTION_RATIO = 1.5f;  // Width ratio threshold for detecting chest-height angle
+    private static final float HIGH_DISTORTION_RATIO = 1.5f;
 
-    // Multi-frame consistency checking - NEW
-    private static final int EDGE_CONFIRMATION_FRAMES = 2;  // Reduced from 3 - faster edge warnings
-    private static final int CENTER_CONFIRMATION_FRAMES = 3; // Keep center stable
-    private static final int CRITICAL_CONFIRMATION_FRAMES = 1; // Immediate warning for critical edges
+    private static final int EDGE_CONFIRMATION_FRAMES = 2;
+    private static final int CENTER_CONFIRMATION_FRAMES = 3;
+    private static final int CRITICAL_CONFIRMATION_FRAMES = 1;
     private int leftEdgeCounter = 0;
     private int rightEdgeCounter = 0;
     private int centerCounter = 0;
     
-    // Smoothing history for center position - NEW
     private static final int CENTER_HISTORY_SIZE = 5;
     private int[] centerHistory = new int[CENTER_HISTORY_SIZE];
     private int centerHistoryIndex = 0;
     private boolean centerHistoryFull = false;
 
-    // Temporal smoothing for blocked state
     private int blockedCounter = 0;
-    private static final int BLOCKED_THRESHOLD = 2; // Must be blocked for 2 frames to confirm
+    private static final int BLOCKED_THRESHOLD = 2;
 
-    // Last confirmed direction to prevent oscillation - NEW
     private Direction lastConfirmedDirection = Direction.CENTER;
 
     /**
@@ -74,7 +62,7 @@ public class SegmentationNavigator {
      */
     public SegmentationNavigator(Context context) {
         this.context = context;
-        // Initialize center history with camera center
+
         for (int i = 0; i < CENTER_HISTORY_SIZE; i++) {
             centerHistory[i] = CAMERA_CENTER_X;
         }
@@ -92,7 +80,6 @@ public class SegmentationNavigator {
                 || mask256.length != MASK_SIZE
                 || mask256[0].length != MASK_SIZE
                 || mask256[0][0].length != 1) {
-            Log.e(TAG, "Invalid mask dimensions");
             return createResult(
                     PathState.BLOCKED_NEAR,
                     Direction.NONE,
@@ -101,30 +88,24 @@ public class SegmentationNavigator {
             );
         }
 
-        // STEP 1: Analyze sidewalk coverage at multiple depths to detect obstacles
         float coverageNear = analyzeSidewalkCoverage(mask256, ROW_NEAR);
         float coverageMid = analyzeSidewalkCoverage(mask256, ROW_MID);
         float coverageFar = analyzeSidewalkCoverage(mask256, ROW_FAR);
         
         float avgCoverage = (coverageNear + coverageMid + coverageFar) / 3.0f;
 
-        Log.d(TAG, String.format("Sidewalk coverage - Near:%.2f Mid:%.2f Far:%.2f Avg:%.2f",
-                coverageNear, coverageMid, coverageFar, avgCoverage));
-
         PathState pathState;
         Direction direction;
         String baseMessage;
 
-        // STEP 2: Determine if path is blocked based on sidewalk coverage
         if (avgCoverage < BLOCKED_COVERAGE_THRESHOLD) {
-            // Very little sidewalk visible → blocked
+
             pathState = PathState.BLOCKED_NEAR;
             direction = Direction.NONE;
             baseMessage = "Sidewalk blocked ahead, slow down";
             
-            // Try to suggest a direction if one side has more coverage
             if (coverageNear >= BLOCKED_COVERAGE_THRESHOLD) {
-                // Check which side has more sidewalk
+
                 int centerNear = computeSidewalkCenterX(mask256, ROW_NEAR);
                 if (centerNear >= 0) {
                     if (centerNear < CAMERA_CENTER_X - 20) {
@@ -137,24 +118,20 @@ public class SegmentationNavigator {
                 }
             }
             
-            // Reset centering counters when blocked
             resetCenteringCounters();
         }
-        // STEP 3: Path appears clear, check centering with ENHANCED precision
+
         else if (avgCoverage >= GOOD_COVERAGE_THRESHOLD) {
             pathState = PathState.CLEAR;
             
-            // Use smart center calculation with adaptive weighting
             int smartCenter = computeSmartSidewalkCenter(mask256);
             
             if (smartCenter >= 0) {
-                // Add to smoothing history
+
                 addToHistory(smartCenter);
                 
-                // Get smoothed center using moving average
                 int smoothedCenter = getSmoothedCenter();
                 
-                // Also check consistency across all 3 depths for extra validation
                 SidewalkAnalysis near = analyzeSidewalkAtRow(mask256, ROW_NEAR);
                 SidewalkAnalysis mid = analyzeSidewalkAtRow(mask256, ROW_MID);
                 SidewalkAnalysis far = analyzeSidewalkAtRow(mask256, ROW_FAR);
@@ -163,47 +140,29 @@ public class SegmentationNavigator {
                 
                 int offset = smoothedCenter - CAMERA_CENTER_X;
                 
-                Log.d(TAG, String.format("Smoothed center: %d, Camera center: %d, Offset: %d, Consistent: %b",
-                        smoothedCenter, CAMERA_CENTER_X, offset, centersConsistent));
-                Log.d(TAG, String.format("Individual centers - Near:%d Mid:%d Far:%d",
-                        near.centerX, mid.centerX, far.centerX));
-                
-                // Determine direction with stricter thresholds
                 Direction currentFrameDirection;
                 boolean isCritical = false;
                 
                 if (offset < -CRITICAL_EDGE_THRESHOLD && centersConsistent) {
-                    // CRITICAL: Very close to right edge
+
                     currentFrameDirection = Direction.LEFT;
                     isCritical = true;
-                    Log.d(TAG, "CRITICAL RIGHT EDGE detected! Offset: " + offset);
                 } else if (offset > CRITICAL_EDGE_THRESHOLD && centersConsistent) {
-                    // CRITICAL: Very close to left edge
+
                     currentFrameDirection = Direction.RIGHT;
                     isCritical = true;
-                    Log.d(TAG, "CRITICAL LEFT EDGE detected! Offset: " + offset);
                 } else if (offset < -CENTER_OFFSET_THRESHOLD && centersConsistent) {
-                    // Near right edge
+
                     currentFrameDirection = Direction.LEFT;
-                    Log.d(TAG, "Near RIGHT edge detected. Offset: " + offset);
                 } else if (offset > CENTER_OFFSET_THRESHOLD && centersConsistent) {
-                    // Near left edge  
+
                     currentFrameDirection = Direction.RIGHT;
-                    Log.d(TAG, "Near LEFT edge detected. Offset: " + offset);
                 } else {
-                    // Well centered or inconsistent data
                     currentFrameDirection = Direction.CENTER;
-                    if (!centersConsistent) {
-                        Log.d(TAG, "Centers INCONSISTENT, staying centered. Offset: " + offset);
-                    } else {
-                        Log.d(TAG, "Well centered. Offset: " + offset);
-                    }
                 }
                 
-                // Multi-frame confirmation before changing guidance
                 direction = confirmDirection(currentFrameDirection, isCritical);
                 
-                // Set message based on confirmed direction
                 if (direction == Direction.LEFT) {
                     if (offset < -CRITICAL_EDGE_THRESHOLD) {
                         baseMessage = "WARNING: " + context.getString(R.string.near_right_edge);
@@ -221,7 +180,7 @@ public class SegmentationNavigator {
                 }
                 
             } else {
-                // Can't determine center reliably, stay with last confirmed direction
+
                 direction = lastConfirmedDirection;
                 if (direction == Direction.CENTER) {
                     baseMessage = "On track";
@@ -230,7 +189,7 @@ public class SegmentationNavigator {
                 }
             }
         }
-        // STEP 4: Marginal coverage - treat as potentially blocked
+
         else {
             pathState = PathState.BLOCKED_NEAR;
             direction = Direction.NONE;
@@ -238,7 +197,6 @@ public class SegmentationNavigator {
             resetCenteringCounters();
         }
 
-        // STEP 5: Temporal smoothing for BLOCKED state (reduce noise)
         if (pathState == PathState.BLOCKED_NEAR) {
             blockedCounter++;
         } else {
@@ -246,11 +204,6 @@ public class SegmentationNavigator {
         }
 
         if (pathState == PathState.BLOCKED_NEAR && blockedCounter < BLOCKED_THRESHOLD) {
-            Log.d(TAG, String.format(
-                    "Blocked state not confirmed yet (counter=%d/%d)",
-                    blockedCounter, BLOCKED_THRESHOLD));
-
-            // Temporarily treat as clear to avoid jumpy guidance
             pathState = PathState.CLEAR;
             direction = lastConfirmedDirection;
             baseMessage = direction == Direction.CENTER ? "On track" : "Maintain position";
@@ -265,7 +218,6 @@ public class SegmentationNavigator {
                 (int)(coverageFar * 100)
         );
 
-        Log.d(TAG, "Guidance: " + result.toString());
         return result;
     }
 
@@ -285,21 +237,18 @@ public class SegmentationNavigator {
         float totalSidewalk = 0;
         float weightedSum = 0;
 
-        // Calculate center of mass across the entire width
         for (int x = 0; x < MASK_SIZE; x++) {
             float sidewalkValue = mask256[rowY][x][0];
             if (sidewalkValue > 0.5f) {
                 totalSidewalk += sidewalkValue;
-                weightedSum += x * sidewalkValue;  // weighted by x-position
+                weightedSum += x * sidewalkValue;
             }
         }
 
-        // Need sufficient sidewalk to calculate meaningful center
         if (totalSidewalk < MIN_SIDEWALK_PIXELS) {
             return -1;
         }
 
-        // Return center of mass position
         return (int)(weightedSum / totalSidewalk);
     }
 
@@ -358,19 +307,13 @@ public class SegmentationNavigator {
      */
     private boolean areCentersConsistent(SidewalkAnalysis near, SidewalkAnalysis mid, SidewalkAnalysis far) {
         if (!near.valid || !mid.valid || !far.valid) {
-            return false;  // Need all three to be confident
+            return false;
         }
         
-        // Check if all centers agree on which side of camera center they are
         int nearOffset = near.centerX - CAMERA_CENTER_X;
         int midOffset = mid.centerX - CAMERA_CENTER_X;
         int farOffset = far.centerX - CAMERA_CENTER_X;
         
-        Log.d(TAG, String.format("Raw offsets - Near:%d Mid:%d Far:%d",
-                nearOffset, midOffset, farOffset));
-        
-        // All should have same sign (all left, all right, or all centered)
-        // Reduced threshold from 15 to 12 for better edge sensitivity
         boolean nearLeft = nearOffset < -12;
         boolean midLeft = midOffset < -12;
         boolean farLeft = farOffset < -12;
@@ -379,15 +322,11 @@ public class SegmentationNavigator {
         boolean midRight = midOffset > 12;
         boolean farRight = farOffset > 12;
         
-        // At least 2 out of 3 must agree
         int leftCount = (nearLeft ? 1 : 0) + (midLeft ? 1 : 0) + (farLeft ? 1 : 0);
         int rightCount = (nearRight ? 1 : 0) + (midRight ? 1 : 0) + (farRight ? 1 : 0);
         
         boolean consistent = (leftCount >= 2) || (rightCount >= 2) || 
-                           (leftCount == 0 && rightCount == 0);  // All centered
-        
-        Log.d(TAG, String.format("Center consistency check - Left:%d Right:%d Consistent:%b",
-                leftCount, rightCount, consistent));
+                           (leftCount == 0 && rightCount == 0);
         
         return consistent;
     }
@@ -400,7 +339,7 @@ public class SegmentationNavigator {
      * @param isCritical True if this is a critical edge situation (faster response)
      */
     private Direction confirmDirection(Direction currentFrameDirection, boolean isCritical) {
-        // Update counters based on current frame
+
         if (currentFrameDirection == Direction.LEFT) {
             leftEdgeCounter++;
             rightEdgeCounter = 0;
@@ -415,31 +354,22 @@ public class SegmentationNavigator {
             rightEdgeCounter = 0;
         }
         
-        Log.d(TAG, String.format("Direction counters - Left:%d Right:%d Center:%d (Critical:%b)",
-                leftEdgeCounter, rightEdgeCounter, centerCounter, isCritical));
-        
-        // Determine required confirmations based on situation
+
         int requiredLeftConfirm = isCritical ? CRITICAL_CONFIRMATION_FRAMES : EDGE_CONFIRMATION_FRAMES;
         int requiredRightConfirm = isCritical ? CRITICAL_CONFIRMATION_FRAMES : EDGE_CONFIRMATION_FRAMES;
         int requiredCenterConfirm = CENTER_CONFIRMATION_FRAMES;
         
-        // Only change direction after consistent detection
         if (leftEdgeCounter >= requiredLeftConfirm) {
             lastConfirmedDirection = Direction.LEFT;
-            Log.d(TAG, "LEFT direction CONFIRMED");
             return Direction.LEFT;
         } else if (rightEdgeCounter >= requiredRightConfirm) {
             lastConfirmedDirection = Direction.RIGHT;
-            Log.d(TAG, "RIGHT direction CONFIRMED");
             return Direction.RIGHT;
         } else if (centerCounter >= requiredCenterConfirm) {
             lastConfirmedDirection = Direction.CENTER;
-            Log.d(TAG, "CENTER direction CONFIRMED");
             return Direction.CENTER;
         }
         
-        // Not enough confirmation, stick with last confirmed direction
-        Log.d(TAG, "Not enough confirmation, using last confirmed: " + lastConfirmedDirection);
         return lastConfirmedDirection;
     }
 
@@ -496,8 +426,8 @@ public class SegmentationNavigator {
         for (int x = 0; x < MASK_SIZE; x++) {
             float sidewalkValue = mask256[rowY][x][0];
             if (sidewalkValue > 0.5f) {
-                if (leftEdge == -1) leftEdge = x;  // First sidewalk pixel from left
-                rightEdge = x;  // Keep updating to find last sidewalk pixel
+                if (leftEdge == -1) leftEdge = x;
+                rightEdge = x;
                 
                 totalSidewalk += sidewalkValue;
                 weightedSum += x * sidewalkValue;
@@ -528,71 +458,55 @@ public class SegmentationNavigator {
      * @return X-coordinate of weighted sidewalk center, or -1 if cannot determine
      */
     private int computeSmartSidewalkCenter(float[][][] mask256) {
-        // Analyze sidewalk at all three depths
+
         SidewalkAnalysis near = analyzeSidewalkAtRow(mask256, ROW_NEAR);
         SidewalkAnalysis mid = analyzeSidewalkAtRow(mask256, ROW_MID);
         SidewalkAnalysis far = analyzeSidewalkAtRow(mask256, ROW_FAR);
         
-        Log.d(TAG, String.format("Sidewalk widths - Near:%d Mid:%d Far:%d",
-                near.width, mid.width, far.width));
-        
-        // DETECT PERSPECTIVE DISTORTION from pocket angle
-        // If near sidewalk appears significantly wider than far sidewalk,
-        // camera is angled downward and showing distorted ground at bottom
         boolean highDistortion = false;
         if (near.valid && far.valid && far.width > 20) {
             float widthRatio = (float)near.width / far.width;
             if (widthRatio > HIGH_DISTORTION_RATIO) {
                 highDistortion = true;
-                Log.d(TAG, String.format("HIGH DISTORTION (pocket angle) - width ratio: %.2f", widthRatio));
             }
         }
         
-        // ADAPTIVE WEIGHTING based on detected distortion
         float weightNear, weightMid, weightFar;
         
         if (highDistortion) {
-            // Pocket with downward angle: De-emphasize near (distorted ground)
-            weightNear = 0.10f;  // Minimal weight on distorted view
-            weightMid = 0.45f;   // Primary guidance from mid-range
-            weightFar = 0.45f;   // Equal weight on far path
-            Log.d(TAG, "Using POCKET-ANGLE weights: Near=0.10 Mid=0.45 Far=0.45");
+
+            weightNear = 0.10f;
+            weightMid = 0.45f;
+            weightFar = 0.45f;
         } else {
-            // More horizontal/balanced view: Balanced weighting
+
             weightNear = 0.25f;
-            weightMid = 0.45f;   // Still prioritize mid-range (most reliable)
+            weightMid = 0.45f;
             weightFar = 0.30f;
-            Log.d(TAG, "Using BALANCED weights: Near=0.25 Mid=0.45 Far=0.30");
         }
         
-        // Calculate weighted average of sidewalk centers
         float totalWeight = 0;
         float weightedCenterSum = 0;
         
         if (near.valid) {
             weightedCenterSum += near.centerX * weightNear;
             totalWeight += weightNear;
-            Log.d(TAG, String.format("Near center: %d (weight: %.2f)", near.centerX, weightNear));
         }
         if (mid.valid) {
             weightedCenterSum += mid.centerX * weightMid;
             totalWeight += weightMid;
-            Log.d(TAG, String.format("Mid center: %d (weight: %.2f)", mid.centerX, weightMid));
         }
         if (far.valid) {
             weightedCenterSum += far.centerX * weightFar;
             totalWeight += weightFar;
-            Log.d(TAG, String.format("Far center: %d (weight: %.2f)", far.centerX, weightFar));
         }
         
         if (totalWeight < 0.1f) {
-            Log.w(TAG, "No valid sidewalk measurements for centering");
             return -1;
         }
         
         int smartCenter = (int)(weightedCenterSum / totalWeight);
-        Log.d(TAG, String.format("Smart weighted center: %d (total weight: %.2f)", smartCenter, totalWeight));
-        
+
         return smartCenter;
     }
 
@@ -625,6 +539,5 @@ public class SegmentationNavigator {
         for (int i = 0; i < CENTER_HISTORY_SIZE; i++) {
             centerHistory[i] = CAMERA_CENTER_X;
         }
-        Log.d(TAG, "Navigator state reset");
     }
 }

@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
-import android.util.Log;
 
 import com.guideme.navigation.models.LanguagePreference;
 import com.guideme.navigation.utils.AudioFeedbackUtils;
@@ -21,7 +20,6 @@ import java.util.Locale;
  * Service for handling voice command recognition
  */
 public class VoiceCommandService {
-    private static final String TAG = "VoiceCommandService";
     
     private final Context context;
     private SpeechRecognizer speechRecognizer;
@@ -52,7 +50,6 @@ public class VoiceCommandService {
             speechRecognizer.setRecognitionListener(new RecognitionListener() {
                 @Override
                 public void onReadyForSpeech(Bundle params) {
-                    Log.d(TAG, "Ready for speech");
                     isListening = true;
                     if (commandListener != null) {
                         commandListener.onListeningStarted();
@@ -61,22 +58,20 @@ public class VoiceCommandService {
 
                 @Override
                 public void onBeginningOfSpeech() {
-                    Log.d(TAG, "Beginning of speech");
                 }
 
                 @Override
                 public void onRmsChanged(float rmsdB) {
-                    // RMS value changed - can be used for voice level indication
+
                 }
 
                 @Override
                 public void onBufferReceived(byte[] buffer) {
-                    // Audio buffer received
+
                 }
 
                 @Override
                 public void onEndOfSpeech() {
-                    Log.d(TAG, "End of speech");
                     isListening = false;
                     if (commandListener != null) {
                         commandListener.onListeningStopped();
@@ -85,7 +80,6 @@ public class VoiceCommandService {
 
                 @Override
                 public void onError(int error) {
-                    Log.e(TAG, "Speech recognition error: " + error);
                     isListening = false;
                     if (commandListener != null) {
                         commandListener.onListeningStopped();
@@ -95,12 +89,10 @@ public class VoiceCommandService {
 
                 @Override
                 public void onResults(Bundle results) {
-                    Log.d(TAG, "Speech recognition results received");
                     isListening = false;
                     ArrayList<String> matches = results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                     if (matches != null && !matches.isEmpty()) {
                         String recognizedText = matches.get(0).toLowerCase().trim();
-                        Log.d(TAG, "Recognized text: " + recognizedText);
                         
                         vibrationUtils.vibrateForCommandRecognized();
                         
@@ -113,12 +105,12 @@ public class VoiceCommandService {
 
                 @Override
                 public void onPartialResults(Bundle partialResults) {
-                    // Partial results received
+
                 }
 
                 @Override
                 public void onEvent(int eventType, Bundle params) {
-                    // Speech recognition event
+
                 }
             });
         }
@@ -137,7 +129,6 @@ public class VoiceCommandService {
             Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
             
-            // Set language based on user preference
             LanguagePreference.Language selectedLanguage = preferenceManager.getSelectedLanguage();
             if (selectedLanguage != null) {
                 if (selectedLanguage == LanguagePreference.Language.SINHALA) {
@@ -153,19 +144,16 @@ public class VoiceCommandService {
             intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
             intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.getPackageName());
             
-            // Use microphone audio source explicitly to avoid picking up system audio
             intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, MediaRecorder.AudioSource.MIC);
 
             try {
-                // Play beep to indicate listening has started
+
                 if (audioFeedbackUtils != null) {
                     audioFeedbackUtils.playListeningBeep();
                 }
                 
                 speechRecognizer.startListening(intent);
-                Log.d(TAG, "Started listening for voice commands");
             } catch (Exception e) {
-                Log.e(TAG, "Error starting speech recognition", e);
                 if (commandListener != null) {
                     commandListener.onError("Failed to start voice recognition");
                 }
@@ -177,7 +165,6 @@ public class VoiceCommandService {
         if (speechRecognizer != null && isListening) {
             speechRecognizer.stopListening();
             isListening = false;
-            Log.d(TAG, "Stopped listening for voice commands");
         }
     }
 

@@ -64,7 +64,7 @@ public class LocaleUtils {
      */
     public static Locale getLocaleFromLanguage(LanguagePreference.Language language) {
         if (language == null) {
-            return Locale.ENGLISH; // Default to English
+            return Locale.ENGLISH;
         }
         
         switch (language) {

@@ -25,7 +25,6 @@ public class NavigationState {
         this.obstacleDetectionActive = false;
     }
 
-    // Getters and setters
     public State getCurrentState() {
         return currentState;
     }

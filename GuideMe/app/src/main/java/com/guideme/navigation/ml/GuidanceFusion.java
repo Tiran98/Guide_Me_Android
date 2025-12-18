@@ -38,7 +38,6 @@ public class GuidanceFusion {
             return "Navigation unavailable";
         }
         
-        // If no hazard detector or no hazards, use base message
         if (hazards == null || !hazards.hasAnyHazard()) {
             return navigation.getBaseMessage();
         }
@@ -46,7 +45,6 @@ public class GuidanceFusion {
         PathState pathState = navigation.getPathState();
         Direction direction = navigation.getDirection();
         
-        // Get specific hazard description
         String hazardType = getHazardDescription(hazards);
         if (hazardType == null) {
             return navigation.getBaseMessage();
@@ -56,45 +54,40 @@ public class GuidanceFusion {
         boolean hasDog = hazards.isDogNear() || hazards.isDogFar();
         boolean hasVehicle = hazards.hasAnyVehicleNear() || hazards.hasAnyVehicleFar();
         
-        // ========== CASE 1: PATH BLOCKED NEAR ==========
         if (pathState == PathState.BLOCKED_NEAR) {
             
-            // Sub-case 1A: Blocked with directional guidance (LEFT/RIGHT)
             if (direction == Direction.LEFT || direction == Direction.RIGHT) {
                 if (hasNearHazard) {
-                    // Hazard present + direction available
+
                     String directionText = direction == Direction.LEFT ? "left" : "right";
                     return String.format("%s ahead, move slightly %s", hazardType, directionText);
                 } else {
-                    // No near hazard, use base navigation
+
                     return navigation.getBaseMessage();
                 }
             }
             
-            // Sub-case 1B: Blocked with no direction (NONE/CENTER)
             else {
                 if (hasDog || hasVehicle) {
-                    // Hazard on blocked path
+
                     return String.format("%s ahead on the path, slow down", hazardType);
                 } else {
-                    // No hazard, just blocked
+
                     return "Sidewalk blocked ahead, slow down";
                 }
             }
         }
         
-        // ========== CASE 2: PATH CLEAR ==========
         else if (pathState == PathState.CLEAR) {
             if (hasDog || hasVehicle) {
-                // Hazard detected but path is clear
+
                 return String.format("%s ahead, be cautious", hazardType);
             } else {
-                // No hazard, path clear
+
                 return navigation.getBaseMessage();
             }
         }
         
-        // ========== DEFAULT: Use base message ==========
         return navigation.getBaseMessage();
     }
     
@@ -106,13 +99,11 @@ public class GuidanceFusion {
         boolean hasDog = hazards.isDogNear() || hazards.isDogFar();
         boolean hasVehicle = hazards.hasAnyVehicleNear() || hazards.hasAnyVehicleFar();
         
-        // Multiple hazard types
         if (hasDog && hasVehicle) {
             String vehicleType = getVehicleType(hazards);
             return String.format("Dog and %s", vehicleType);
         }
         
-        // Single hazard type
         if (hasDog) {
             return "Dog";
         }
@@ -129,19 +120,18 @@ public class GuidanceFusion {
      * Checks near zone first, then far zone
      */
     private static String getVehicleType(HazardFlags hazards) {
-        // Check near zone first
+
         String nearType = hazards.getNearVehicleType();
         if (nearType != null) {
             return capitalize(nearType);
         }
         
-        // Check far zone
         String farType = hazards.getFarVehicleType();
         if (farType != null) {
             return capitalize(farType);
         }
         
-        return "Vehicle"; // Fallback
+        return "Vehicle";
     }
     
     /**

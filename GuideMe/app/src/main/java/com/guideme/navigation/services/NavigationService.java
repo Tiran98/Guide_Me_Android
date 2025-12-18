@@ -10,7 +10,6 @@ import android.content.Intent;
 import android.os.Binder;
 import android.os.Build;
 import android.os.IBinder;
-import android.util.Log;
 
 import androidx.core.app.NotificationCompat;
 
@@ -24,7 +23,6 @@ import com.guideme.navigation.utils.VibrationUtils;
  * Foreground service for handling navigation guidance
  */
 public class NavigationService extends Service {
-    private static final String TAG = "NavigationService";
     private static final String CHANNEL_ID = "navigation_channel";
     private static final int NOTIFICATION_ID = 1;
 
@@ -49,7 +47,6 @@ public class NavigationService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        Log.d(TAG, "NavigationService created");
         
         navigationState = new NavigationState();
         textToSpeechService = new TextToSpeechService(this);
@@ -60,8 +57,7 @@ public class NavigationService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        Log.d(TAG, "NavigationService started");
-        return START_STICKY; // Restart if killed
+        return START_STICKY;
     }
 
     @Override
@@ -75,45 +71,34 @@ public class NavigationService extends Service {
 
     public void startNavigation() {
         if (navigationState.getCurrentState() != NavigationState.State.IDLE) {
-            Log.w(TAG, "Navigation already active");
             return;
         }
 
-        Log.d(TAG, "Starting navigation");
         navigationState.setCurrentState(NavigationState.State.STARTING);
         
         try {
-            // Start foreground service
+
             startForeground(NOTIFICATION_ID, createNotification());
-            Log.d(TAG, "Foreground service started successfully");
             
-            // Initialize camera and obstacle detection
             navigationState.setCameraActive(true);
             navigationState.setObstacleDetectionActive(true);
             navigationState.setCurrentState(NavigationState.State.ACTIVE);
             
-            // Provide initial guidance
             textToSpeechService.speakNavigationStarted();
             vibrationUtils.vibrateForNavigationStart();
             
-            // Notify listener
             if (serviceListener != null) {
                 serviceListener.onNavigationStateChanged(navigationState.getCurrentState());
             }
             
         } catch (SecurityException e) {
-            Log.e(TAG, "Security exception starting foreground service - missing FOREGROUND_SERVICE permission", e);
             
-            // Set error state
             navigationState.setCurrentState(NavigationState.State.ERROR);
             
-            // Notify listener of error
             if (serviceListener != null) {
                 serviceListener.onNavigationStateChanged(NavigationState.State.ERROR);
             }
             
-            // Continue without foreground service (basic navigation mode)
-            Log.w(TAG, "Continuing navigation without foreground service");
             try {
                 navigationState.setCameraActive(true);
                 navigationState.setObstacleDetectionActive(true);
@@ -125,12 +110,10 @@ public class NavigationService extends Service {
                     serviceListener.onNavigationStateChanged(NavigationState.State.ACTIVE);
                 }
             } catch (Exception fallbackError) {
-                Log.e(TAG, "Failed to start navigation even in basic mode", fallbackError);
                 navigationState.setCurrentState(NavigationState.State.ERROR);
             }
             
         } catch (Exception e) {
-            Log.e(TAG, "Unexpected error starting navigation", e);
             navigationState.setCurrentState(NavigationState.State.ERROR);
             
             if (serviceListener != null) {
@@ -138,49 +121,34 @@ public class NavigationService extends Service {
             }
         }
         
-        Log.d(TAG, "Navigation started successfully");
     }
 
     public void stopNavigation() {
         if (navigationState.getCurrentState() == NavigationState.State.IDLE) {
-            Log.w(TAG, "Navigation not active");
             return;
         }
 
-        Log.d(TAG, "Stopping navigation");
         navigationState.setCurrentState(NavigationState.State.STOPPING);
         
-        // Stop camera and detection
         navigationState.setCameraActive(false);
         navigationState.setObstacleDetectionActive(false);
         navigationState.setCurrentState(NavigationState.State.IDLE);
         
-        // Provide feedback
         textToSpeechService.speakNavigationStopped();
         vibrationUtils.vibrateForNavigationStop();
         
-        // Stop foreground service
         stopForeground(true);
         
-        // Notify listener
         if (serviceListener != null) {
             serviceListener.onNavigationStateChanged(navigationState.getCurrentState());
         }
         
-        Log.d(TAG, "Navigation stopped successfully");
     }
 
     private void handleObstacleDetection(ObstacleDetectionResult result) {
-        Log.d(TAG, "Obstacle detected: " + result.getObstacleType());
         
-        // Update navigation state
         navigationState.setLastObstacleDetectionTime(System.currentTimeMillis());
         
-        // Provide immediate feedback
-        // textToSpeechService.speakObstacleDetected();
-        // vibrationUtils.vibrateForObstacle();
-        
-        // Notify listener
         if (serviceListener != null) {
             serviceListener.onObstacleDetected(result);
             serviceListener.onGuidanceMessageGenerated("Obstacle detected ahead");
@@ -192,9 +160,7 @@ public class NavigationService extends Service {
     }
 
     public void handleSidewalkDeviation(String directionMessage) {
-        Log.d(TAG, "Sidewalk deviation detected: " + directionMessage);
         
-        // Provide guidance with direction
         if (directionMessage != null && !directionMessage.isEmpty()) {
             textToSpeechService.speakSidewalkDeviation(directionMessage);
         } else {
@@ -202,7 +168,6 @@ public class NavigationService extends Service {
         }
         vibrationUtils.vibrateForSidewalkDeviation();
         
-        // Notify listener
         if (serviceListener != null) {
             String message = directionMessage != null ? directionMessage : "Moving off sidewalk";
             serviceListener.onGuidanceMessageGenerated(message);
@@ -217,7 +182,7 @@ public class NavigationService extends Service {
                 NotificationManager.IMPORTANCE_LOW
             );
             channel.setDescription(getString(R.string.navigation_channel_description));
-            channel.setSound(null, null); // No sound for accessibility
+            channel.setSound(null, null);
             
             NotificationManager notificationManager = getSystemService(NotificationManager.class);
             notificationManager.createNotificationChannel(channel);
@@ -236,10 +201,10 @@ public class NavigationService extends Service {
         return new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setContentTitle(getString(R.string.navigation_notification_title))
                 .setContentText(getString(R.string.navigation_notification_text))
-                .setSmallIcon(R.drawable.ic_navigation) // You'll need to add this icon
+                .setSmallIcon(R.drawable.ic_navigation)
                 .setContentIntent(pendingIntent)
                 .setOngoing(true)
-                .setSilent(true) // No sound for accessibility
+                .setSilent(true)
                 .build();
     }
 
@@ -253,7 +218,6 @@ public class NavigationService extends Service {
 
     @Override
     public void onDestroy() {
-        Log.d(TAG, "NavigationService destroyed");
         
         if (navigationState.isNavigationActive()) {
             stopNavigation();

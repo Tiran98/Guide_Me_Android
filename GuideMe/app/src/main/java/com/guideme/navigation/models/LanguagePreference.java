@@ -27,16 +27,13 @@ public class LanguagePreference {
         public static Language fromString(String text) {
             if (text != null) {
                 String normalizedText = text.toLowerCase().trim();
-                // Remove common punctuation
+
                 normalizedText = normalizedText.replaceAll("[.,!?]", "");
                 
-                // Check for English
                 if (normalizedText.contains("english") || normalizedText.equals("en")) {
                     return ENGLISH;
                 }
                 
-                // Check for Sinhala with multiple phonetic variations
-                // Covers: sinhala, sinhale, singala, singale, sinhalese, cingala, cinhala, etc.
                 if (normalizedText.contains("sinhala") || 
                     normalizedText.contains("singala") ||
                     normalizedText.contains("sinhale") ||
@@ -65,7 +62,6 @@ public class LanguagePreference {
         this.isFirstTime = isFirstTime;
     }
 
-    // Getters and setters
     public Language getSelectedLanguage() {
         return selectedLanguage;
     }

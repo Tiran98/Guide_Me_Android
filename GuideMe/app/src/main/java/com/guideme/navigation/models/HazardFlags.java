@@ -13,7 +13,6 @@ public class HazardFlags {
     private final boolean dogNear;
     private final boolean dogFar;
     
-    // Specific vehicle types
     private final boolean carNear;
     private final boolean carFar;
     private final boolean bicycleNear;
@@ -35,7 +34,6 @@ public class HazardFlags {
         this.motorcycleFar = motorcycleFar;
     }
 
-    // Dog getters
     public boolean isDogNear() {
         return dogNear;
     }
@@ -44,7 +42,6 @@ public class HazardFlags {
         return dogFar;
     }
 
-    // Car getters
     public boolean isCarNear() {
         return carNear;
     }
@@ -53,7 +50,6 @@ public class HazardFlags {
         return carFar;
     }
 
-    // Bicycle getters
     public boolean isBicycleNear() {
         return bicycleNear;
     }
@@ -62,7 +58,6 @@ public class HazardFlags {
         return bicycleFar;
     }
 
-    // Motorcycle getters
     public boolean isMotorcycleNear() {
         return motorcycleNear;
     }
@@ -71,7 +66,6 @@ public class HazardFlags {
         return motorcycleFar;
     }
 
-    // Aggregate checks
     public boolean hasAnyVehicleNear() {
         return carNear || bicycleNear || motorcycleNear;
     }
@@ -80,7 +74,6 @@ public class HazardFlags {
         return carFar || bicycleFar || motorcycleFar;
     }
     
-    // Alias for backward compatibility
     public boolean isVehicleNear() {
         return hasAnyVehicleNear();
     }
