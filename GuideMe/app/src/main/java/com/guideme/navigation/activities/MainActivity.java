@@ -84,7 +84,7 @@ public class MainActivity extends AppCompatActivity
 
     // ========== PHASE 2: YOLO HAZARD DETECTION ==========
     private YoloHazardDetector yoloHazardDetector;
-    private static final String YOLO_MODEL_PATH = "yolov8n_float16.tflite";
+    private static final String YOLO_MODEL_PATH = "yolov8n_float32.tflite";
     private Bitmap lastFrameBitmap; // Store frame for YOLO processing
     private float[][][] lastSegmentationMask; // Store mask for YOLO overlap checking
     private long lastYoloRunTime = 0;

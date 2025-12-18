@@ -101,7 +101,7 @@ public class TestActivity extends AppCompatActivity {
         
         // Initialize YOLO detector
         yoloDetector = new YoloHazardDetector(this);
-        boolean yoloLoaded = yoloDetector.loadModel("yolov8n_float16.tflite");
+        boolean yoloLoaded = yoloDetector.loadModel("yolov8n_float32.tflite");
         
         // Initialize navigator
         navigator = new SegmentationNavigator(this);
