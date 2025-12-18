@@ -197,14 +197,16 @@ public class LanguageSelectionActivity extends AppCompatActivity
 
     @Override
     public void onCommandRecognized(String command) {
-        Log.d(TAG, "Command recognized: " + command);
+        Log.d(TAG, "Command recognized: '" + command + "'");
         
         LanguagePreference.Language selectedLanguage = LanguagePreference.Language.fromString(command);
         
         if (selectedLanguage != null) {
+            Log.d(TAG, "Language matched: " + selectedLanguage.getDisplayName());
             selectLanguage(selectedLanguage);
         } else {
             // Command not recognized
+            Log.w(TAG, "Language not recognized from command: '" + command + "'");
             runOnUiThread(() -> {
                 tvStatus.setText(getString(R.string.language_not_recognized));
                 tvStatus.setVisibility(View.VISIBLE);

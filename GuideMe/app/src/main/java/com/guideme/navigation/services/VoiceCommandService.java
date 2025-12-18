@@ -9,6 +9,7 @@ import android.speech.SpeechRecognizer;
 import android.util.Log;
 
 import com.guideme.navigation.models.LanguagePreference;
+import com.guideme.navigation.utils.AudioFeedbackUtils;
 import com.guideme.navigation.utils.PreferenceManager;
 import com.guideme.navigation.utils.VibrationUtils;
 
@@ -26,6 +27,7 @@ public class VoiceCommandService {
     private VoiceCommandListener commandListener;
     private PreferenceManager preferenceManager;
     private VibrationUtils vibrationUtils;
+    private AudioFeedbackUtils audioFeedbackUtils;
     private boolean isListening = false;
 
     public interface VoiceCommandListener {
@@ -39,6 +41,7 @@ public class VoiceCommandService {
         this.context = context;
         this.preferenceManager = new PreferenceManager(context);
         this.vibrationUtils = new VibrationUtils(context);
+        this.audioFeedbackUtils = new AudioFeedbackUtils(context);
         initializeSpeechRecognizer();
     }
 
@@ -150,6 +153,11 @@ public class VoiceCommandService {
             intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.getPackageName());
 
             try {
+                // Play beep to indicate listening has started
+                if (audioFeedbackUtils != null) {
+                    audioFeedbackUtils.playListeningBeep();
+                }
+                
                 speechRecognizer.startListening(intent);
                 Log.d(TAG, "Started listening for voice commands");
             } catch (Exception e) {
@@ -177,6 +185,11 @@ public class VoiceCommandService {
         if (speechRecognizer != null) {
             speechRecognizer.destroy();
             speechRecognizer = null;
+        }
+        
+        if (audioFeedbackUtils != null) {
+            audioFeedbackUtils.release();
+            audioFeedbackUtils = null;
         }
     }
 

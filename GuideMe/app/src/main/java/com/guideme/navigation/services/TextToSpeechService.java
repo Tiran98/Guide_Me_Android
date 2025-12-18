@@ -5,6 +5,7 @@ import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.util.Log;
 
+import com.guideme.navigation.R;
 import com.guideme.navigation.models.LanguagePreference;
 import com.guideme.navigation.utils.PreferenceManager;
 
@@ -193,15 +194,15 @@ public class TextToSpeechService {
 
     // Predefined speech methods for common guidance messages
     public void speakWelcome() {
-        speak("Welcome to GuideMe Navigation");
+        speak(context.getString(R.string.main_welcome));
     }
 
     public void speakObstacleDetected() {
-        speak("Obstacle detected ahead. Please be careful.");
+        speak(context.getString(R.string.obstacle_detected));
     }
 
     public void speakSidewalkDeviation() {
-        speak("You are moving off the sidewalk. Please adjust your path.");
+        speak(context.getString(R.string.sidewalk_deviation));
     }
 
     public void speakSidewalkDeviation(String direction) {
@@ -213,18 +214,18 @@ public class TextToSpeechService {
     }
 
     public void speakPathClear() {
-        speak("Path is clear. Continue walking.");
+        speak(context.getString(R.string.path_clear));
     }
 
     public void speakNavigationStarted() {
-        speak("Navigation started. Keep your phone in your pocket and walk safely.");
+        speak(context.getString(R.string.navigation_started));
     }
 
     public void speakNavigationStopped() {
-        speak("Navigation stopped.");
+        speak(context.getString(R.string.navigation_stopped));
     }
 
     public void speakLanguageSelected(String language) {
-        speak("Language selected: " + language);
+        speak(context.getString(R.string.language_selected, language));
     }
 }

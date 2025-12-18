@@ -34,11 +34,6 @@ public class NavigationService extends Service {
     private VibrationUtils vibrationUtils;
     private NavigationServiceListener serviceListener;
 
-    // Obstacle detection simulation variables
-    private android.os.Handler obstacleDetectionHandler;
-    private Runnable obstacleDetectionRunnable;
-    private static final long OBSTACLE_CHECK_INTERVAL = 2000; // 2 seconds
-
     public interface NavigationServiceListener {
         void onNavigationStateChanged(NavigationState.State state);
         void onObstacleDetected(ObstacleDetectionResult result);
@@ -59,7 +54,6 @@ public class NavigationService extends Service {
         navigationState = new NavigationState();
         textToSpeechService = new TextToSpeechService(this);
         vibrationUtils = new VibrationUtils(this);
-        obstacleDetectionHandler = new android.os.Handler(getMainLooper());
         
         createNotificationChannel();
     }
@@ -98,9 +92,6 @@ public class NavigationService extends Service {
             navigationState.setObstacleDetectionActive(true);
             navigationState.setCurrentState(NavigationState.State.ACTIVE);
             
-            // Start obstacle detection simulation
-            startObstacleDetection();
-            
             // Provide initial guidance
             textToSpeechService.speakNavigationStarted();
             vibrationUtils.vibrateForNavigationStart();
@@ -128,8 +119,7 @@ public class NavigationService extends Service {
                 navigationState.setObstacleDetectionActive(true);
                 navigationState.setCurrentState(NavigationState.State.ACTIVE);
                 
-                startObstacleDetection();
-                textToSpeechService.speak("Navigation started in basic mode");
+                textToSpeechService.speak(getString(R.string.navigation_started_basic_mode));
                 
                 if (serviceListener != null) {
                     serviceListener.onNavigationStateChanged(NavigationState.State.ACTIVE);
@@ -160,9 +150,6 @@ public class NavigationService extends Service {
         Log.d(TAG, "Stopping navigation");
         navigationState.setCurrentState(NavigationState.State.STOPPING);
         
-        // Stop obstacle detection
-        stopObstacleDetection();
-        
         // Stop camera and detection
         navigationState.setCameraActive(false);
         navigationState.setObstacleDetectionActive(false);
@@ -181,51 +168,6 @@ public class NavigationService extends Service {
         }
         
         Log.d(TAG, "Navigation stopped successfully");
-    }
-
-    private void startObstacleDetection() {
-        obstacleDetectionRunnable = new Runnable() {
-            @Override
-            public void run() {
-                if (navigationState.isNavigationActive()) {
-                    // Simulate obstacle detection (replace with actual ML model integration)
-                    simulateObstacleDetection();
-                    
-                    // Schedule next check
-                    obstacleDetectionHandler.postDelayed(this, OBSTACLE_CHECK_INTERVAL);
-                }
-            }
-        };
-        
-        obstacleDetectionHandler.post(obstacleDetectionRunnable);
-    }
-
-    private void stopObstacleDetection() {
-        if (obstacleDetectionHandler != null && obstacleDetectionRunnable != null) {
-            obstacleDetectionHandler.removeCallbacks(obstacleDetectionRunnable);
-        }
-    }
-
-    private void simulateObstacleDetection() {
-        // This is a simulation - replace with actual ML model integration
-        // Random obstacle detection for demonstration
-        boolean hasObstacle = Math.random() < 0.3; // 30% chance of obstacle
-        
-        if (hasObstacle) {
-            ObstacleDetectionResult result = new ObstacleDetectionResult(
-                true, 
-                "General Obstacle", 
-                0.85f
-            );
-            
-            handleObstacleDetection(result);
-        } else {
-            // Random sidewalk deviation detection
-            boolean sidewalkDeviation = Math.random() < 0.2; // 20% chance
-            if (sidewalkDeviation) {
-                handleSidewalkDeviation();
-            }
-        }
     }
 
     private void handleObstacleDetection(ObstacleDetectionResult result) {
@@ -320,8 +262,6 @@ public class NavigationService extends Service {
         if (textToSpeechService != null) {
             textToSpeechService.destroy();
         }
-        
-        stopObstacleDetection();
         
         super.onDestroy();
     }

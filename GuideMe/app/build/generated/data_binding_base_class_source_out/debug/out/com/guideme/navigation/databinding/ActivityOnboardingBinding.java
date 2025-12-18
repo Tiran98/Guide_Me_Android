@@ -29,15 +29,24 @@ public final class ActivityOnboardingBinding implements ViewBinding {
   public final TextView tvOnboardingStep;
 
   @NonNull
+  public final TextView tvSkipButton;
+
+  @NonNull
+  public final TextView tvSkipInstruction;
+
+  @NonNull
   public final TextView tvStepCounter;
 
   private ActivityOnboardingBinding(@NonNull ConstraintLayout rootView,
       @NonNull TextView tvListeningIndicator, @NonNull TextView tvNextInstruction,
-      @NonNull TextView tvOnboardingStep, @NonNull TextView tvStepCounter) {
+      @NonNull TextView tvOnboardingStep, @NonNull TextView tvSkipButton,
+      @NonNull TextView tvSkipInstruction, @NonNull TextView tvStepCounter) {
     this.rootView = rootView;
     this.tvListeningIndicator = tvListeningIndicator;
     this.tvNextInstruction = tvNextInstruction;
     this.tvOnboardingStep = tvOnboardingStep;
+    this.tvSkipButton = tvSkipButton;
+    this.tvSkipInstruction = tvSkipInstruction;
     this.tvStepCounter = tvStepCounter;
   }
 
@@ -86,6 +95,18 @@ public final class ActivityOnboardingBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvSkipButton;
+      TextView tvSkipButton = ViewBindings.findChildViewById(rootView, id);
+      if (tvSkipButton == null) {
+        break missingId;
+      }
+
+      id = R.id.tvSkipInstruction;
+      TextView tvSkipInstruction = ViewBindings.findChildViewById(rootView, id);
+      if (tvSkipInstruction == null) {
+        break missingId;
+      }
+
       id = R.id.tvStepCounter;
       TextView tvStepCounter = ViewBindings.findChildViewById(rootView, id);
       if (tvStepCounter == null) {
@@ -93,7 +114,7 @@ public final class ActivityOnboardingBinding implements ViewBinding {
       }
 
       return new ActivityOnboardingBinding((ConstraintLayout) rootView, tvListeningIndicator,
-          tvNextInstruction, tvOnboardingStep, tvStepCounter);
+          tvNextInstruction, tvOnboardingStep, tvSkipButton, tvSkipInstruction, tvStepCounter);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

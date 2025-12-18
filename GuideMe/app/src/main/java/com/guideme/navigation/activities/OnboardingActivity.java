@@ -28,12 +28,14 @@ public class OnboardingActivity extends AppCompatActivity
 
     private static final String TAG = "OnboardingActivity";
     // Turn this to true later if you want voice-based "next"
-    private static final boolean USE_VOICE_ONBOARDING = false;
+    private static final boolean USE_VOICE_ONBOARDING = true;
 
     private TextView tvOnboardingStep;
     private TextView tvStepCounter;
     private TextView tvNextInstruction;
     private TextView tvListeningIndicator;
+    private TextView tvSkipButton;
+    private TextView tvSkipInstruction;
 
     private VoiceCommandService voiceCommandService;
     private TextToSpeechService textToSpeechService;
@@ -70,6 +72,8 @@ public class OnboardingActivity extends AppCompatActivity
         tvStepCounter = findViewById(R.id.tvStepCounter);
         tvNextInstruction = findViewById(R.id.tvNextInstruction);
         tvListeningIndicator = findViewById(R.id.tvListeningIndicator);
+        tvSkipButton = findViewById(R.id.tvSkipButton);
+        tvSkipInstruction = findViewById(R.id.tvSkipInstruction);
 
         // Set focus for accessibility
         tvOnboardingStep.requestFocus();
@@ -78,6 +82,12 @@ public class OnboardingActivity extends AppCompatActivity
         tvNextInstruction.setOnClickListener(v -> {
             vibrationUtils.vibrateForCommandRecognized();
             goToNextStep();
+        });
+
+        // Skip button click listener
+        tvSkipButton.setOnClickListener(v -> {
+            vibrationUtils.vibrateForCommandRecognized();
+            skipOnboarding();
         });
     }
 
@@ -120,9 +130,18 @@ public class OnboardingActivity extends AppCompatActivity
             tvOnboardingStep.setText(stepText);
             tvStepCounter.setText(counterText);
 
+            // Show skip button and instruction only on the first step
+            if (currentStep == 0) {
+                tvSkipButton.setVisibility(View.VISIBLE);
+                tvSkipInstruction.setVisibility(View.VISIBLE);
+            } else {
+                tvSkipButton.setVisibility(View.GONE);
+                tvSkipInstruction.setVisibility(View.GONE);
+            }
+
             if (textToSpeechService != null) {
                 textToSpeechService.setTTSListener(new TextToSpeechService.TTSListener() {
-                    private boolean hasSpokenStep = false;
+                    private int messageCount = 0;
 
                     @Override
                     public void onSpeechStarted() {
@@ -134,11 +153,25 @@ public class OnboardingActivity extends AppCompatActivity
 
                     @Override
                     public void onSpeechCompleted() {
-                        if (!hasSpokenStep) {
-                            hasSpokenStep = true;
-                            // For now it still says "say next", but user can tap instead
+                        messageCount++;
+                        if (currentStep == 0 && messageCount == 1) {
+                            // On first step, announce skip instruction after welcome message
+                            textToSpeechService.speak(getString(R.string.skip_instruction));
+                        } else if (currentStep == 0 && messageCount == 2) {
+                            // After skip instruction, announce next instruction
                             textToSpeechService.speak(getString(R.string.say_next_to_continue));
-                        } else {
+                        } else if (currentStep == 0 && messageCount >= 3) {
+                            // After all messages on first step, start listening
+                            waitingForNext = USE_VOICE_ONBOARDING;
+                            if (USE_VOICE_ONBOARDING && voiceCommandService != null) {
+                                voiceCommandService.startListening();
+                            }
+                            textToSpeechService.setTTSListener(null);
+                        } else if (currentStep > 0 && messageCount == 1) {
+                            // For other steps, announce next instruction after step message
+                            textToSpeechService.speak(getString(R.string.say_next_to_continue));
+                        } else if (currentStep > 0 && messageCount >= 2) {
+                            // Start listening after instructions complete
                             waitingForNext = USE_VOICE_ONBOARDING;
                             if (USE_VOICE_ONBOARDING && voiceCommandService != null) {
                                 voiceCommandService.startListening();
@@ -151,8 +184,11 @@ public class OnboardingActivity extends AppCompatActivity
                     public void onSpeechError() {
                         Log.e(TAG, "TTS error in step " + (currentStep + 1));
                         // Continue to next instruction even on error
-                        if (!hasSpokenStep) {
-                            hasSpokenStep = true;
+                        if (messageCount == 0 && currentStep == 0) {
+                            messageCount = 1;
+                            textToSpeechService.speak(getString(R.string.skip_instruction));
+                        } else if (messageCount == 1 && currentStep == 0) {
+                            messageCount = 2;
                             textToSpeechService.speak(getString(R.string.say_next_to_continue));
                         } else {
                             waitingForNext = USE_VOICE_ONBOARDING;
@@ -188,6 +224,16 @@ public class OnboardingActivity extends AppCompatActivity
         }
 
         Log.d(TAG, "Command recognized: " + command);
+
+        // Check for skip command (English: "skip", Sinhala: "මකහරින්න")
+        if (currentStep == 0 && (command.toLowerCase().contains("skip") ||
+                command.toLowerCase().contains("මකහරින්න"))) {
+            runOnUiThread(() -> {
+                vibrationUtils.vibrateForCommandRecognized();
+                skipOnboarding();
+            });
+            return;
+        }
 
         if (waitingForNext && (command.toLowerCase().contains("next") ||
                 command.toLowerCase().contains("ඊළඟ"))) {
@@ -254,14 +300,42 @@ public class OnboardingActivity extends AppCompatActivity
         }
     }
 
+    private void skipOnboarding() {
+        Log.d(TAG, "Skipping onboarding");
+
+        runOnUiThread(() -> {
+            // Stop voice recognition
+            if (USE_VOICE_ONBOARDING && voiceCommandService != null) {
+                voiceCommandService.stopListening();
+            }
+
+            // Stop TTS
+            if (textToSpeechService != null) {
+                textToSpeechService.stop();
+            }
+
+            // Mark onboarding as completed
+            preferenceManager.setOnboardingCompleted(true);
+            preferenceManager.setFirstTime(false);
+
+            // Provide feedback
+            vibrationUtils.vibrateForNavigationStart();
+
+            // Navigate to MainActivity (camera screen)
+            Intent intent = new Intent(OnboardingActivity.this, MainActivity.class);
+            startActivity(intent);
+            finish();
+        });
+    }
+
     private void completeOnboarding() {
         Log.d(TAG, "Onboarding completed");
 
         runOnUiThread(() -> {
             // Update UI
-            tvOnboardingStep.setText("Onboarding Complete!");
-            tvStepCounter.setText("Ready to Navigate");
-            tvNextInstruction.setText("Proceeding to main screen...");
+            tvOnboardingStep.setText(getString(R.string.onboarding_complete));
+            tvStepCounter.setText(getString(R.string.ready_to_navigate));
+            tvNextInstruction.setText(getString(R.string.proceeding_to_main));
             tvListeningIndicator.setVisibility(View.GONE);
 
             // Stop voice recognition
@@ -303,7 +377,7 @@ public class OnboardingActivity extends AppCompatActivity
                     }
                 });
 
-                textToSpeechService.speak("Onboarding complete. Welcome to GuideMe Navigation!");
+                textToSpeechService.speak(getString(R.string.welcome_to_guideme));
             } else {
                 // Fallback if TTS is not available
                 proceedToMain();

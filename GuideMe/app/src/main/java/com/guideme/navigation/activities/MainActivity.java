@@ -115,6 +115,13 @@ public class MainActivity extends AppCompatActivity
     private int consecutiveObstacleFrames = 0;
     private static final int CONFIRMATION_FRAMES = 3; // Need 3 frames to confirm a state change
 
+    // Volume button control - long press Volume Up to toggle navigation
+    private boolean volumeUpPressed = false;
+    private boolean volumeUpLongPressTriggered = false;
+    private static final long LONG_PRESS_DURATION = 800; // 800ms hold to trigger
+    private android.os.Handler volumeButtonHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private Runnable volumeLongPressRunnable;
+
     private final ServiceConnection serviceConnection = new ServiceConnection() {
         @Override
         public void onServiceConnected(ComponentName name, IBinder service) {
@@ -202,7 +209,7 @@ public class MainActivity extends AppCompatActivity
         yoloExecutor = Executors.newSingleThreadExecutor(); // Dedicated thread for YOLO
 
         // Initialize segmentation navigator
-        segmentationNavigator = new SegmentationNavigator();
+        segmentationNavigator = new SegmentationNavigator(this);
         Log.d(TAG, "SegmentationNavigator initialized");
         
         // ========== PHASE 2: Initialize YOLO Hazard Detector ==========
@@ -255,7 +262,7 @@ public class MainActivity extends AppCompatActivity
                                 Log.e(TAG, "Failed to load TensorFlow Lite model: " + MODEL_PATH);
                                 tfliteProcessor = null; // Disable TensorFlow Lite
                                 if (textToSpeechService != null && textToSpeechService.isInitialized()) {
-                                    textToSpeechService.speak("Camera mode without AI processing");
+                                    textToSpeechService.speak(getString(R.string.camera_mode_without_ai));
                                 }
                             }
                         });
@@ -264,7 +271,7 @@ public class MainActivity extends AppCompatActivity
                         runOnUiThread(() -> {
                             tfliteProcessor = null;
                             if (textToSpeechService != null && textToSpeechService.isInitialized()) {
-                                textToSpeechService.speak("Camera mode without AI processing");
+                                textToSpeechService.speak(getString(R.string.camera_mode_without_ai));
                             }
                         });
                     }
@@ -274,7 +281,7 @@ public class MainActivity extends AppCompatActivity
                 Log.e(TAG, "Model file not found: " + MODEL_PATH + ". App will run without TensorFlow Lite.", e);
                 tfliteProcessor = null;
                 if (textToSpeechService != null && textToSpeechService.isInitialized()) {
-                    textToSpeechService.speak("Camera mode without AI processing");
+                    textToSpeechService.speak(getString(R.string.camera_mode_without_ai));
                 }
             }
         } catch (Exception e) {
@@ -623,7 +630,12 @@ public class MainActivity extends AppCompatActivity
                 currentTime - lastGuidanceTime >= OBSTACLE_REMINDER_INTERVAL_MS) {
                 // Announce edge warning with direction to correct
                 shouldSpeak = true;
-                announcementMessage = guidance.getBaseMessage(); // Use the centering message
+                // Use proper string resources based on direction instead of baseMessage
+                if (currentDirection == Direction.LEFT) {
+                    announcementMessage = getString(R.string.near_right_edge);
+                } else {
+                    announcementMessage = getString(R.string.near_left_edge);
+                }
                 
                 // Add vibration for sidewalk deviation
                 if (vibrationUtils != null) {
@@ -638,13 +650,13 @@ public class MainActivity extends AppCompatActivity
             if (lastAnnouncedPathState != PathState.CLEAR && consecutiveCenterFrames >= CONFIRMATION_FRAMES) {
                 // Transition from obstacle → clear (obstacle cleared)
                 shouldSpeak = true;
-                announcementMessage = "Path clear, continue straight";
+                announcementMessage = getString(R.string.path_clear_continue_straight);
                 consecutiveCenterFrames = 0;
                 
             } else if (currentTime - lastKeepStraightTime >= KEEP_STRAIGHT_INTERVAL_MS) {
                 // Occasional "keep straight" reminder (very infrequent)
                 shouldSpeak = true;
-                announcementMessage = "On track";
+                announcementMessage = getString(R.string.on_track);
                 lastKeepStraightTime = currentTime;
             }
             // Otherwise: SILENCE - user is already going straight, no need to announce
@@ -690,24 +702,45 @@ public class MainActivity extends AppCompatActivity
      * Phase 3: Enhanced with hazard information
      */
     private String getObstacleMessage(Direction direction, GuidanceResult guidance, HazardFlags hazards) {
-        // Use fusion to get enhanced message
-        String fusedMessage = GuidanceFusion.fuse(guidance, hazards);
-        
-        // If fusion provides hazard-specific message, use it
+        // Check for hazards and use proper string resources
         if (hazards != null && hazards.hasAnyHazard()) {
-            return fusedMessage;
+            // Check for dog hazards
+            if (hazards.isDogNear()) {
+                switch (direction) {
+                    case LEFT:
+                        return getString(R.string.dog_ahead_move_left);
+                    case RIGHT:
+                        return getString(R.string.dog_ahead_move_right);
+                    default:
+                        return getString(R.string.dog_ahead_be_cautious);
+                }
+            }
+            // Check for vehicle hazards
+            else if (hazards.hasAnyVehicleNear()) {
+                String vehicleType = hazards.getNearVehicleType();
+                String hazardType = vehicleType != null ? 
+                    vehicleType.substring(0, 1).toUpperCase() + vehicleType.substring(1) : getString(R.string.vehicle);
+                switch (direction) {
+                    case LEFT:
+                        return getString(R.string.vehicle_ahead_move_left, hazardType);
+                    case RIGHT:
+                        return getString(R.string.vehicle_ahead_move_right, hazardType);
+                    default:
+                        return getString(R.string.vehicle_ahead_be_cautious, hazardType);
+                }
+            }
         }
         
-        // Otherwise, use standard obstacle messages
+        // No hazards or far hazards only - use standard obstacle messages
         switch (direction) {
             case LEFT:
-                return "Obstacle detected, move left";
+                return getString(R.string.obstacle_detected_move_left);
             case RIGHT:
-                return "Obstacle detected, move right";
+                return getString(R.string.obstacle_detected_move_right);
             case NONE:
-                return "Obstacle ahead, slow down";
+                return getString(R.string.obstacle_ahead_slow_down);
             default:
-                return "Obstacle detected";
+                return getString(R.string.obstacle_detected);
         }
     }
     
@@ -718,34 +751,40 @@ public class MainActivity extends AppCompatActivity
     private String getDirectionChangeMessage(Direction direction, HazardFlags hazards) {
         // Check for hazards
         if (hazards != null && hazards.hasNearHazard()) {
-            String hazardType;
             if (hazards.isDogNear()) {
-                hazardType = "Dog";
+                switch (direction) {
+                    case LEFT:
+                        return getString(R.string.dog_ahead_move_left);
+                    case RIGHT:
+                        return getString(R.string.dog_ahead_move_right);
+                    default:
+                        return getString(R.string.dog_ahead_be_cautious);
+                }
             } else {
                 String vehicleType = hazards.getNearVehicleType();
-                hazardType = vehicleType != null ? 
-                    vehicleType.substring(0, 1).toUpperCase() + vehicleType.substring(1) : "Vehicle";
-            }
-            switch (direction) {
-                case LEFT:
-                    return hazardType + " ahead, move left";
-                case RIGHT:
-                    return hazardType + " ahead, move right";
-                default:
-                    return hazardType + " ahead, be cautious";
+                String hazardType = vehicleType != null ? 
+                    vehicleType.substring(0, 1).toUpperCase() + vehicleType.substring(1) : getString(R.string.vehicle);
+                switch (direction) {
+                    case LEFT:
+                        return getString(R.string.vehicle_ahead_move_left, hazardType);
+                    case RIGHT:
+                        return getString(R.string.vehicle_ahead_move_right, hazardType);
+                    default:
+                        return getString(R.string.vehicle_ahead_be_cautious, hazardType);
+                }
             }
         }
         
         // Standard direction change messages
         switch (direction) {
             case LEFT:
-                return "Move left";
+                return getString(R.string.move_left);
             case RIGHT:
-                return "Move right";
+                return getString(R.string.move_right);
             case NONE:
-                return "Slow down";
+                return getString(R.string.slow_down);
             default:
-                return "Adjust direction";
+                return getString(R.string.adjust_direction);
         }
     }
     
@@ -758,28 +797,28 @@ public class MainActivity extends AppCompatActivity
         if (hazards != null && hazards.hasAnyHazard()) {
             String hazardType;
             if (hazards.isDogNear() || hazards.isDogFar()) {
-                hazardType = "Dog";
+                hazardType = getString(R.string.dog);
             } else {
                 String vehicleType = hazards.getNearVehicleType();
                 if (vehicleType == null) {
                     vehicleType = hazards.getFarVehicleType();
                 }
                 hazardType = vehicleType != null ? 
-                    vehicleType.substring(0, 1).toUpperCase() + vehicleType.substring(1) : "Vehicle";
+                    vehicleType.substring(0, 1).toUpperCase() + vehicleType.substring(1) : getString(R.string.vehicle);
             }
-            return hazardType + " still ahead, be careful";
+            return getString(R.string.hazard_still_ahead, hazardType);
         }
         
         // Standard reminder messages
         switch (direction) {
             case LEFT:
-                return "Continue left";
+                return getString(R.string.continue_left);
             case RIGHT:
-                return "Continue right";
+                return getString(R.string.continue_right);
             case NONE:
-                return "Still blocked";
+                return getString(R.string.still_blocked);
             default:
-                return "Navigate carefully";
+                return getString(R.string.navigate_carefully);
         }
     }
     
@@ -997,7 +1036,7 @@ public class MainActivity extends AppCompatActivity
             } else {
                 runOnUiThread(() -> {
                     if (textToSpeechService != null) {
-                        textToSpeechService.speak("Navigation is already active");
+                        textToSpeechService.speak(getString(R.string.navigation_already_active));
                     }
                 });
             }
@@ -1009,7 +1048,7 @@ public class MainActivity extends AppCompatActivity
             } else {
                 runOnUiThread(() -> {
                     if (textToSpeechService != null) {
-                        textToSpeechService.speak("Navigation is not active");
+                        textToSpeechService.speak(getString(R.string.navigation_not_active));
                     }
                 });
             }
@@ -1084,7 +1123,7 @@ public class MainActivity extends AppCompatActivity
             Log.e(TAG, "Error starting navigation", e);
             runOnUiThread(() -> {
                 if (textToSpeechService != null) {
-                    textToSpeechService.speak("Error starting navigation");
+                    textToSpeechService.speak(getString(R.string.error_starting_navigation));
                 }
                 if (vibrationUtils != null) {
                     vibrationUtils.vibrateForError();
@@ -1130,8 +1169,8 @@ public class MainActivity extends AppCompatActivity
                         tvStatus.setText(getString(R.string.say_stop_guide));
                     }
                     if (tvNavigationStatus != null) {
-                        tvNavigationStatus.setText("Navigation Active");
-                        tvNavigationStatus.setTextColor(getResources().getColor(R.color.success_green, null));
+                        tvNavigationStatus.setText(getString(R.string.navigation_active));
+                        tvNavigationStatus.setTextColor(getResources().getColor(android.R.color.black, null));
                         tvNavigationStatus.setVisibility(View.VISIBLE);
                     }
 
@@ -1184,7 +1223,7 @@ public class MainActivity extends AppCompatActivity
             Log.e(TAG, "Error in continueStartNavigation", e);
             runOnUiThread(() -> {
                 if (textToSpeechService != null) {
-                    textToSpeechService.speak("Navigation setup error");
+                    textToSpeechService.speak(getString(R.string.navigation_setup_error));
                 }
             });
         }
@@ -1259,7 +1298,7 @@ public class MainActivity extends AppCompatActivity
             switch (state) {
                 case ACTIVE:
                     isNavigationActive = true;
-                    tvNavigationStatus.setText("Navigation Active");
+                    tvNavigationStatus.setText(getString(R.string.navigation_active));
                     tvNavigationStatus.setVisibility(View.VISIBLE);
                     break;
 
@@ -1270,7 +1309,7 @@ public class MainActivity extends AppCompatActivity
 
                 case ERROR:
                     if (textToSpeechService != null) {
-                        textToSpeechService.speak("Navigation error occurred");
+                        textToSpeechService.speak(getString(R.string.navigation_error_occurred));
                     }
                     vibrationUtils.vibrateForError();
                     break;
@@ -1485,6 +1524,141 @@ public class MainActivity extends AppCompatActivity
             }
         }
         return copy;
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, android.view.KeyEvent event) {
+        if (keyCode == android.view.KeyEvent.KEYCODE_VOLUME_UP) {
+            // Only handle first key down, ignore repeats
+            if (event.getRepeatCount() == 0) {
+                volumeUpPressed = true;
+                volumeUpLongPressTriggered = false;
+                
+                // Start long press detection
+                volumeLongPressRunnable = new Runnable() {
+                    @Override
+                    public void run() {
+                        if (volumeUpPressed && !volumeUpLongPressTriggered) {
+                            volumeUpLongPressTriggered = true;
+                            
+                            // Provide haptic feedback for long press
+                            if (vibrationUtils != null) {
+                                vibrationUtils.vibrateForCommandRecognized();
+                            }
+                            
+                            // Toggle navigation
+                            if (isNavigationActive) {
+                                stopNavigationByButton();
+                            } else {
+                                startNavigationByButton();
+                            }
+                        }
+                    }
+                };
+                volumeButtonHandler.postDelayed(volumeLongPressRunnable, LONG_PRESS_DURATION);
+            }
+            
+            // Allow normal volume control
+            return super.onKeyDown(keyCode, event);
+        }
+        
+        return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    public boolean onKeyUp(int keyCode, android.view.KeyEvent event) {
+        if (keyCode == android.view.KeyEvent.KEYCODE_VOLUME_UP) {
+            volumeUpPressed = false;
+            
+            // Cancel long press detection if button released early
+            if (volumeLongPressRunnable != null) {
+                volumeButtonHandler.removeCallbacks(volumeLongPressRunnable);
+            }
+            
+            // If long press was triggered, consume the key up to prevent volume change
+            if (volumeUpLongPressTriggered) {
+                return true;
+            }
+        }
+        
+        return super.onKeyUp(keyCode, event);
+    }
+
+    /**
+     * Start navigation via volume button press
+     */
+    private void startNavigationByButton() {
+        Log.d(TAG, "Navigation start requested via volume button");
+        
+        // Provide haptic feedback
+        if (vibrationUtils != null) {
+            vibrationUtils.vibrateForNavigationStart();
+        }
+        
+        // Start navigation
+        startNavigation();
+        
+        // Announce via TTS
+        runOnUiThread(() -> {
+            if (textToSpeechService != null) {
+                textToSpeechService.speak(getString(R.string.navigation_started_by_button));
+            }
+        });
+    }
+
+    /**
+     * Stop navigation via volume button press
+     */
+    private void stopNavigationByButton() {
+        Log.d(TAG, "Navigation stop requested via volume button");
+        
+        // Provide haptic feedback
+        if (vibrationUtils != null) {
+            vibrationUtils.vibrateForNavigationStop();
+        }
+        
+        // Stop navigation
+        stopNavigation();
+        
+        // Announce via TTS and then close the app
+        runOnUiThread(() -> {
+            if (textToSpeechService != null) {
+                textToSpeechService.setTTSListener(new TextToSpeechService.TTSListener() {
+                    @Override
+                    public void onSpeechStarted() {
+                        // Stop voice recognition during announcement
+                        if (voiceCommandService != null) {
+                            voiceCommandService.stopListening();
+                        }
+                    }
+
+                    @Override
+                    public void onSpeechCompleted() {
+                        // Close the app after announcement
+                        new android.os.Handler(getMainLooper()).postDelayed(() -> {
+                            finish();
+                        }, 500);
+                        textToSpeechService.setTTSListener(null);
+                    }
+
+                    @Override
+                    public void onSpeechError() {
+                        // Close the app even if TTS fails
+                        new android.os.Handler(getMainLooper()).postDelayed(() -> {
+                            finish();
+                        }, 500);
+                        textToSpeechService.setTTSListener(null);
+                    }
+                });
+                
+                textToSpeechService.speak(getString(R.string.navigation_stopped_by_button));
+            } else {
+                // If no TTS, just close the app
+                new android.os.Handler(getMainLooper()).postDelayed(() -> {
+                    finish();
+                }, 500);
+            }
+        });
     }
 
     @Override

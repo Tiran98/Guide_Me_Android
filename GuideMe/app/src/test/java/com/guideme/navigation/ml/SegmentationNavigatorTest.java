@@ -20,7 +20,7 @@ public class SegmentationNavigatorTest {
 
     @Before
     public void setUp() {
-        navigator = new SegmentationNavigator();
+        navigator = new SegmentationNavigator(androidx.test.core.app.ApplicationProvider.getApplicationContext());
     }
 
     /**

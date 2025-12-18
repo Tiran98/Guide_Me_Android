@@ -18,6 +18,11 @@
     <string name="onboarding_say_next">ප්‍රධාන තිරයට යාමට ඊළඟ කියන්න.</string>
     <string name="say_next_to_continue">ඉදිරියට යාමට ඊළඟ කියන්න</string>
     <string name="next_not_recognized">විධානය හඳුනාගත නොහැකි විය. කරුණාකර ඉදිරියට යාමට ඊළඟ කියන්න.</string>
+    <string name="skip_onboarding">මඟහරින්න</string>
+    <string name="say_skip_to_skip">ඔන්බෝර්ඩිං මඟ හැරීමට මඟහරින්න කියන්න</string>    <string name="skip_instruction">ඔන්බෝර්ඩිං මග හැරීමට ස්පර්ශ කරන්න හෝ මකහරින්න කියන්න</string>    <string name="onboarding_complete">ඔන්බෝර්ඩිං සම්පූර්ණයි!</string>
+    <string name="ready_to_navigate">නැවිගේෂන් සඳහා සූදානම්</string>
+    <string name="proceeding_to_main">ප්‍රධාන තිරයට යමින්...</string>
+    <string name="welcome_to_guideme">ඔන්බෝර්ඩිං සම්පූර්ණයි. ගයිඩ්මී නැවිගේෂන් වෙත සාදරයෙන් පිළිගන්නවා!</string>
     
     <!-- Main Activity -->
     <string name="main_welcome">ගයිඩ්මී නැවිගේෂන් වෙත සාදරයෙන් පිළිගන්නවා. නැවිගේෂන් ආරම්භ කිරීමට ගයිඩ් ආරම්භ කරන්න කියන්න.</string>
@@ -30,8 +35,34 @@
     <!-- Navigation Guidance -->
     <string name="obstacle_detected">ඉදිරිපිටදී බාධාවක් අනාවරණය වී ඇත. කරුණාකර පරිස්සම් වන්න.</string>
     <string name="sidewalk_deviation">ඔබ පයින්නෙන් ඉවතට යනවා. කරුණාකර ඔබගේ මාර්ගය සකසන්න.</string>
+    <string name="near_left_edge">ඔබ වම් කෙළවරට ආසන්නයි, මඳක් දකුණට යන්න.</string>
+    <string name="near_right_edge">ඔබ දකුණු කෙළවරට ආසන්නයි, මඳක් වමට යන්න.</string>
     <string name="path_clear">මාර්ගය පැහැදිලියි. ඇවිදීම දිගටම කරන්න.</string>
     <string name="guidance_active">මග පෙන්වීම සක්‍රීයයි. පරිස්සමෙන් ඇවිදින්න.</string>
+    
+    <!-- Detailed Navigation Messages -->
+    <string name="obstacle_detected_move_left">බාධාවක් හමු වුණා, වමට යන්න</string>
+    <string name="obstacle_detected_move_right">බාධාවක් හමු වුණා, දකුණට යන්න</string>
+    <string name="obstacle_ahead_slow_down">ඉදිරියෙ බාධාවක්, වේගය අඩු කරන්න</string>
+    <string name="move_left">වමට යන්න</string>
+    <string name="move_right">දකුණට යන්න</string>
+    <string name="slow_down">වේගය අඩු කරන්න</string>
+    <string name="adjust_direction">දිශාව සකසන්න</string>
+    <string name="continue_left">වමට දිගටම යන්න</string>
+    <string name="continue_right">දකුණට දිගටම යන්න</string>
+    <string name="still_blocked">තවමත් වසා ඇත</string>
+    <string name="navigate_carefully">පරිස්සමෙන් යන්න</string>
+    <string name="path_clear_continue_straight">මාර්ගය පැහැදිලියි, කෙළින්ම යන්න</string>
+    <string name="on_track">නිවැරදි මාර්ගයේ</string>
+    <string name="dog">බල්ලා</string>
+    <string name="vehicle">වාහනය</string>
+    <string name="dog_ahead_move_left">ඉදිරියෙ බල්ලෙක්, වමට යන්න</string>
+    <string name="dog_ahead_move_right">ඉදිරියෙ බල්ලෙක්, දකුණට යන්න</string>
+    <string name="dog_ahead_be_cautious">ඉදිරියෙ බල්ලෙක්, පරිස්සම් වන්න</string>
+    <string name="vehicle_ahead_move_left">ඉදිරියෙ %s, වමට යන්න</string>
+    <string name="vehicle_ahead_move_right">ඉදිරියෙ %s, දකුණට යන්න</string>
+    <string name="vehicle_ahead_be_cautious">ඉදිරියෙ %s, පරිස්සම් වන්න</string>
+    <string name="hazard_still_ahead">ඉදිරියෙ තවමත් %s, පරිස්සම් වන්න</string>
     
     <!-- Error Messages -->
     <string name="camera_permission_denied">නැවිගේෂන් මග පෙන්වීම සඳහා කැමරා අවසරය අවශ්‍යයි.</string>
@@ -41,6 +72,20 @@
     <string name="camera_initialization_failed">කැමරා ආරම්භ කිරීම අසාර්ථක විය. කරුණාකර අප්ලිකේෂන් එක නැවත ආරම්භ කරන්න.</string>
     <string name="stop_navigation_before_closing">වසා දමන්නට පෙර නැවිගේෂන් අවසන් කිරීමට ගයිඩ් නවත්වන්න කියන්න</string>
     <string name="complete_onboarding_first">කරුණාකර ඊළඟ කියමින් ඔන්බෝර්ඩිං සම්පූර්ණ කරන්න.</string>
+    <string name="camera_mode_without_ai">AI ක්‍රියාකාරිත්වයකින් තොරව කැමරා ප්‍රකාරය</string>
+    <string name="navigation_already_active">නැවිගේෂන් දැනටමත් සක්‍රීයයි</string>
+    <string name="navigation_not_active">නැවිගේෂන් සක්‍රීය නොවේ</string>
+    <string name="error_starting_navigation">නැවිගේෂන් ආරම්භ කිරීමේ දෝෂයක්</string>
+    <string name="navigation_active">නැවිගේෂන් සක්‍රීයයි</string>
+    <string name="navigation_setup_error">නැවිගේෂන් සැකසුම් දෝෂයක්</string>
+    <string name="navigation_error_occurred">නැවිගේෂන් දෝෂයක් සිදු විය</string>
+    <string name="navigation_started_basic_mode">මූලික ප්‍රකාරයෙන් නැවිගේෂන් ආරම්භ විය</string>
+    
+    <!-- Volume Button Control -->
+    <string name="volume_button_stop_guide">නැවිගේෂන් නවත්වන්න හඬ පරිමා බොත්තම ඔබන්න</string>
+    <string name="volume_button_start_guide">නැවිගේෂන් ආරම්භ කරන්න හඬ පරිමා බොත්තම ඔබන්න</string>
+    <string name="navigation_stopped_by_button">නැවිගේෂන් නවත්වා ඇත</string>
+    <string name="navigation_started_by_button">නැවිගේෂන් ආරම්භ කළා</string>
     
     <!-- Accessibility -->
     <string name="accessibility_language_button">භාෂා තේරීමේ බොත්තම</string>

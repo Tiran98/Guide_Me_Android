@@ -49,6 +49,34 @@
                 android:textColor="@color/text_secondary"
                 android:textSize="18sp" />
 
+            <!-- Skip button (only visible on first step) -->
+            <TextView
+                android:id="@+id/tvSkipButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="10dp"
+                android:background="@android:color/transparent"
+                android:padding="16dp"
+                android:text="@string/skip_onboarding"
+                android:textColor="@color/primary_blue"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:visibility="visible" />
+
+            <!-- Skip instruction (only visible on first step) -->
+            <TextView
+                android:id="@+id/tvSkipInstruction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:gravity="center"
+                android:text="@string/skip_instruction"
+                android:textColor="@color/text_secondary"
+                android:textSize="16sp"
+                android:visibility="visible" />
+
             <!-- Next instruction -->
             <TextView
                 android:id="@+id/tvNextInstruction"

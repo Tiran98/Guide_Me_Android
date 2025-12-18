@@ -104,7 +104,7 @@ public class TestActivity extends AppCompatActivity {
         boolean yoloLoaded = yoloDetector.loadModel("yolov8n_float16.tflite");
         
         // Initialize navigator
-        navigator = new SegmentationNavigator();
+        navigator = new SegmentationNavigator(this);
         
         if (segLoaded && yoloLoaded) {
             Log.d(TAG, "✅ All models loaded successfully");
