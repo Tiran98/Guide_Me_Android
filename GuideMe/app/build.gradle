@@ -36,7 +36,6 @@ android {
         resources {
             excludes += '/META-INF/{AL2.0,LGPL2.1}'
         }
-        // Prevent compression of TensorFlow Lite model files
         jniLibs {
             useLegacyPackaging = true
         }
@@ -54,28 +53,23 @@ dependencies {
     implementation 'androidx.core:core:1.9.0'
     implementation 'androidx.activity:activity:1.6.1'
     implementation 'androidx.fragment:fragment:1.5.5'
-    
-    // Camera X for camera functionality
+
     implementation 'androidx.camera:camera-core:1.2.2'
     implementation 'androidx.camera:camera-camera2:1.2.2'
     implementation 'androidx.camera:camera-lifecycle:1.2.2'
     implementation 'androidx.camera:camera-video:1.2.2'
     implementation 'androidx.camera:camera-view:1.2.2'
     implementation 'androidx.camera:camera-extensions:1.2.2'
-    
-    // For ML processing with TensorFlow Lite
+
     implementation 'org.tensorflow:tensorflow-lite:2.13.0'
     implementation 'org.tensorflow:tensorflow-lite-support:0.4.4'
     implementation 'org.tensorflow:tensorflow-lite-task-vision:0.4.4'
-    implementation 'org.tensorflow:tensorflow-lite-gpu:2.13.0' // GPU acceleration
-    
-    // For concurrent processing
+    implementation 'org.tensorflow:tensorflow-lite-gpu:2.13.0'
+
     implementation 'androidx.concurrent:concurrent-futures:1.1.0'
-    
-    // For permissions handling
+
     implementation 'androidx.activity:activity:1.6.1'
-    
-    // Testing dependencies
+
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
