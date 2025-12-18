@@ -166,7 +166,6 @@
     <string name="say_stop_guide">නැවිගේෂන් නවත්වාමට ගයිඩ් නවත්වන්න කියන්න</string>
     <string msgid="6264217191555673260" name="search_menu_title">"සෙවීම"</string>
     <string name="sidewalk_deviation">ඔබ පයින්නෙන් ඉවතට යනවා. කරුණාකර ඔබගේ මාර්ගය සකසන්න.</string>
-    <string name="skip_instruction">ඔන්බෝර්ඩිං මග හැරීමට ස්පර්ශ කරන්න හෝ මකහරින්න කියන්න</string>
     <string name="skip_onboarding">මඟහරින්න</string>
     <string name="slow_down">වේගය අඩු කරන්න</string>
     <string name="speech_recognition_not_available">මෙම උපකරණයේ කථන හඳුනාගැනීම ලබා නොගත හැකිය.</string>

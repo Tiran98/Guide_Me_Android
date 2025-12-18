@@ -19,8 +19,8 @@
     <string name="say_next_to_continue">Say next to continue</string>
     <string name="next_not_recognized">Command not recognized. Please say next to continue.</string>
     <string name="skip_onboarding">Skip</string>
+    <string name="skip_instruction">Or say skip to skip onboarding</string>
     <string name="say_skip_to_skip">Say skip to skip onboarding</string>
-    <string name="skip_instruction">Tap or say skip to skip onboarding</string>
     <string name="onboarding_complete">Onboarding Complete!</string>
     <string name="ready_to_navigate">Ready to Navigate</string>
     <string name="proceeding_to_main">Proceeding to main screen...</string>

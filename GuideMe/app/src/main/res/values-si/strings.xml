@@ -19,7 +19,8 @@
     <string name="say_next_to_continue">ඉදිරියට යාමට ඊළඟ කියන්න</string>
     <string name="next_not_recognized">විධානය හඳුනාගත නොහැකි විය. කරුණාකර ඉදිරියට යාමට ඊළඟ කියන්න.</string>
     <string name="skip_onboarding">මඟහරින්න</string>
-    <string name="say_skip_to_skip">ඔන්බෝර්ඩිං මඟ හැරීමට මඟහරින්න කියන්න</string>    <string name="skip_instruction">ඔන්බෝර්ඩිං මග හැරීමට ස්පර්ශ කරන්න හෝ මකහරින්න කියන්න</string>    <string name="onboarding_complete">ඔන්බෝර්ඩිං සම්පූර්ණයි!</string>
+    <string name="say_skip_to_skip">ඔන්බෝර්ඩිං මඟ හැරීමට මඟහරින්න කියන්න</string>
+    <string name="onboarding_complete">ඔන්බෝර්ඩිං සම්පූර්ණයි!</string>
     <string name="ready_to_navigate">නැවිගේෂන් සඳහා සූදානම්</string>
     <string name="proceeding_to_main">ප්‍රධාන තිරයට යමින්...</string>
     <string name="welcome_to_guideme">ඔන්බෝර්ඩිං සම්පූර්ණයි. ගයිඩ්මී නැවිගේෂන් වෙත සාදරයෙන් පිළිගන්නවා!</string>

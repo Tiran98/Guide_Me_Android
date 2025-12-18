@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light"
+    android:background="@drawable/rounded_background_gradient"
     android:focusable="true"
     android:focusableInTouchMode="true"
     tools:context=".activities.LanguageSelectionActivity">
@@ -12,17 +12,14 @@
     <!-- Large heading text for accessibility -->
     <TextView
         android:id="@+id/tvWelcomeMessage"
+        style="@style/HeadingTextStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
         android:layout_marginTop="80dp"
         android:layout_marginEnd="24dp"
         android:contentDescription="@string/welcome_message"
-        android:gravity="center"
         android:text="@string/welcome_message"
-        android:textColor="@color/text_primary"
-        android:textSize="28sp"
-        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -30,41 +27,35 @@
     <!-- Language instruction text -->
     <TextView
         android:id="@+id/tvLanguageInstruction"
+        style="@style/InstructionTextStyle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
         android:layout_marginTop="40dp"
         android:layout_marginEnd="24dp"
-        android:gravity="center"
         android:text="@string/say_english_or_sinhala"
-        android:textColor="@color/text_secondary"
-        android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvWelcomeMessage" />
 
-    <!-- English button for visual reference -->
+    <!-- English button with rounded style -->
     <Button
         android:id="@+id/btnEnglish"
-        style="@style/AccessibilityButtonStyle"
+        style="@style/RoundedButtonPrimary"
         android:layout_marginTop="60dp"
-        android:background="@color/primary_blue"
         android:contentDescription="@string/language_english"
         android:text="@string/language_english"
-        android:textColor="@color/text_white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvLanguageInstruction" />
 
-    <!-- Sinhala button for visual reference -->
+    <!-- Sinhala button with rounded style -->
     <Button
         android:id="@+id/btnSinhala"
-        style="@style/AccessibilityButtonStyle"
+        style="@style/RoundedButtonSecondary"
         android:layout_marginTop="20dp"
-        android:background="@color/primary_blue"
         android:contentDescription="@string/language_sinhala"
         android:text="@string/language_sinhala"
-        android:textColor="@color/text_white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btnEnglish" />
@@ -78,8 +69,8 @@
         android:layout_marginTop="40dp"
         android:layout_marginEnd="24dp"
         android:gravity="center"
-        android:textColor="@color/success_green"
-        android:textSize="18sp"
+        android:textColor="@color/success_pastel_green"
+        android:textSize="20sp"
         android:textStyle="bold"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
@@ -98,7 +89,7 @@
         android:layout_marginBottom="40dp"
         android:gravity="center"
         android:text="Listening..."
-        android:textColor="@color/primary_blue"
+        android:textColor="@color/primary_pastel_blue"
         android:textSize="18sp"
         android:textStyle="italic"
         android:visibility="gone"

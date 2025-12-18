@@ -4,6 +4,10 @@
         "source": "com.guideme.navigation.app-main-39:/mipmap-hdpi/ic_launcher.xml"
     },
     {
+        "merged": "com.guideme.navigation.app-merged_res-37:/drawable_rounded_background_gradient.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/drawable/rounded_background_gradient.xml"
+    },
+    {
         "merged": "com.guideme.navigation.app-merged_res-37:/mipmap-xxxhdpi_ic_launcher.xml.flat",
         "source": "com.guideme.navigation.app-main-39:/mipmap-xxxhdpi/ic_launcher.xml"
     },
@@ -16,12 +20,16 @@
         "source": "com.guideme.navigation.app-main-39:/layout/activity_language_selection.xml"
     },
     {
+        "merged": "com.guideme.navigation.app-merged_res-37:/mipmap-xxhdpi_ic_launcher.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/mipmap-xxhdpi/ic_launcher.xml"
+    },
+    {
         "merged": "com.guideme.navigation.app-merged_res-37:/drawable_ic_launcher_foreground.xml.flat",
         "source": "com.guideme.navigation.app-main-39:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.guideme.navigation.app-merged_res-37:/mipmap-xxhdpi_ic_launcher.xml.flat",
-        "source": "com.guideme.navigation.app-main-39:/mipmap-xxhdpi/ic_launcher.xml"
+        "merged": "com.guideme.navigation.app-merged_res-37:/drawable_rounded_button_secondary.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/drawable/rounded_button_secondary.xml"
     },
     {
         "merged": "com.guideme.navigation.app-merged_res-37:/layout_activity_main.xml.flat",
@@ -42,6 +50,10 @@
     {
         "merged": "com.guideme.navigation.app-merged_res-37:/drawable_ic_launcher_background.xml.flat",
         "source": "com.guideme.navigation.app-main-39:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.guideme.navigation.app-merged_res-37:/drawable_rounded_button_primary.xml.flat",
+        "source": "com.guideme.navigation.app-main-39:/drawable/rounded_button_primary.xml"
     },
     {
         "merged": "com.guideme.navigation.app-merged_res-37:/layout_activity_onboarding.xml.flat",

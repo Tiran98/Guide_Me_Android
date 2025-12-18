@@ -1,22 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="accent_pastel_lavender">#9D8EC4</color>
+    <color name="accent_pastel_rose">#D4838B</color>
     <color name="accent_pink">#FF4081</color>
     <color name="background_dark">#303030</color>
-    <color name="background_light">#FAFAFA</color>
+    <color name="background_light">#F8F9FA</color>
+    <color name="background_pastel_gradient_end">#F5E6F1</color>
+    <color name="background_pastel_gradient_start">#E8F4F8</color>
     <color name="background_white">#FFFFFF</color>
+    <color name="button_primary">#6B9BD1</color>
+    <color name="button_primary_pressed">#5A89BC</color>
+    <color name="button_secondary">#9D8EC4</color>
+    <color name="button_secondary_pressed">#8B7CAF</color>
+    <color name="error_pastel_red">#D97B7B</color>
     <color name="error_red">#F44336</color>
     <color name="high_contrast_black">#000000</color>
     <color name="high_contrast_blue">#0000FF</color>
     <color name="high_contrast_white">#FFFFFF</color>
+    <color name="pastel_cream">#F5ECD7</color>
+    <color name="pastel_mint">#85C1A0</color>
+    <color name="pastel_peach">#E8B4A0</color>
+    <color name="pastel_sky">#A8D5E2</color>
     <color name="primary_blue">#2196F3</color>
     <color name="primary_blue_dark">#1976D2</color>
+    <color name="primary_pastel_blue">#6B9BD1</color>
+    <color name="primary_pastel_blue_dark">#4A7BA7</color>
     <color name="semi_transparent_black">#80000000</color>
     <color name="success_green">#4CAF50</color>
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
+    <color name="success_pastel_green">#7CB88F</color>
+    <color name="text_on_pastel">#2C3E50</color>
+    <color name="text_primary">#2C3E50</color>
+    <color name="text_secondary">#5D6D7E</color>
     <color name="text_white">#FFFFFF</color>
     <color name="transparent">#00000000</color>
     <color name="warning_orange">#FF9800</color>
+    <color name="warning_pastel_orange">#E8AD79</color>
     <string name="accessibility_camera_preview">Camera preview for obstacle detection</string>
     <string name="accessibility_language_button">Language selection button</string>
     <string name="accessibility_main_content">Main navigation content</string>
@@ -83,7 +101,7 @@
     <string name="say_start_guide">Say start guide to begin navigation</string>
     <string name="say_stop_guide">Say stop guide to end navigation</string>
     <string name="sidewalk_deviation">You are moving off the sidewalk. Please adjust your path.</string>
-    <string name="skip_instruction">Tap or say skip to skip onboarding</string>
+    <string name="skip_instruction">Or say skip to skip onboarding</string>
     <string name="skip_onboarding">Skip</string>
     <string name="slow_down">Slow down</string>
     <string name="speech_recognition_not_available">Speech recognition is not available on this device.</string>
@@ -101,16 +119,19 @@
     <style name="AccessibilityButtonStyle">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">48dp</item>
+        <item name="android:minHeight">56dp</item>
         <item name="android:layout_margin">16dp</item>
         <item name="android:textSize">20sp</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/rounded_button_primary</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:elevation">4dp</item>
     </style>
     <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
         
-        <item name="colorPrimary">#2196F3</item>
-        <item name="colorPrimaryDark">#1976D2</item>
-        <item name="colorAccent">#FF4081</item>
+        <item name="colorPrimary">@color/primary_pastel_blue</item>
+        <item name="colorPrimaryDark">@color/primary_pastel_blue_dark</item>
+        <item name="colorAccent">@color/accent_pastel_rose</item>
         
         
         <item name="windowActionBar">false</item>
@@ -119,10 +140,47 @@
     <style name="FullScreenTheme" parent="AppTheme">
         <item name="android:windowFullscreen">true</item>
     </style>
+    <style name="HeadingTextStyle">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="InstructionTextStyle">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:gravity">center</item>
+    </style>
     <style name="LargeTextStyle">
         <item name="android:textSize">24sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">#000000</item>
+        <item name="android:textColor">@color/text_primary</item>
         <item name="android:layout_margin">16dp</item>
+    </style>
+    <style name="RoundedButtonPrimary">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:layout_marginStart">24dp</item>
+        <item name="android:layout_marginEnd">24dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/rounded_button_primary</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:elevation">4dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    <style name="RoundedButtonSecondary">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:layout_marginStart">24dp</item>
+        <item name="android:layout_marginEnd">24dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/rounded_button_secondary</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:elevation">4dp</item>
+        <item name="android:stateListAnimator">@null</item>
     </style>
 </resources>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Base application theme. -->
+    <!-- Base application theme with pastel colors -->
     <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
-        <!-- Customize your theme here. -->
-        <item name="colorPrimary">#2196F3</item>
-        <item name="colorPrimaryDark">#1976D2</item>
-        <item name="colorAccent">#FF4081</item>
+        <!-- Pastel theme colors -->
+        <item name="colorPrimary">@color/primary_pastel_blue</item>
+        <item name="colorPrimaryDark">@color/primary_pastel_blue_dark</item>
+        <item name="colorAccent">@color/accent_pastel_rose</item>
         
         <!-- Hide action bar for accessibility -->
         <item name="windowActionBar">false</item>
@@ -21,17 +21,65 @@
     <style name="LargeTextStyle">
         <item name="android:textSize">24sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textColor">#000000</item>
+        <item name="android:textColor">@color/text_primary</item>
         <item name="android:layout_margin">16dp</item>
     </style>
     
-    <!-- Button style for accessibility -->
+    <!-- Updated Button style for accessibility with rounded corners -->
     <style name="AccessibilityButtonStyle">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:minHeight">48dp</item>
+        <item name="android:minHeight">56dp</item>
         <item name="android:layout_margin">16dp</item>
         <item name="android:textSize">20sp</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/rounded_button_primary</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:elevation">4dp</item>
+    </style>
+    
+    <!-- Primary rounded button style -->
+    <style name="RoundedButtonPrimary">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:layout_marginStart">24dp</item>
+        <item name="android:layout_marginEnd">24dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/rounded_button_primary</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:elevation">4dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    
+    <!-- Secondary rounded button style -->
+    <style name="RoundedButtonSecondary">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:layout_marginStart">24dp</item>
+        <item name="android:layout_marginEnd">24dp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/rounded_button_secondary</item>
+        <item name="android:textColor">@color/text_white</item>
+        <item name="android:elevation">4dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+    
+    <!-- Heading text style with pastel theme -->
+    <style name="HeadingTextStyle">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:gravity">center</item>
+    </style>
+    
+    <!-- Instruction text style -->
+    <style name="InstructionTextStyle">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:gravity">center</item>
     </style>
 </resources>

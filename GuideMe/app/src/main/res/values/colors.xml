@@ -1,29 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Primary colors for the app -->
-    <color name="primary_blue">#2196F3</color>
-    <color name="primary_blue_dark">#1976D2</color>
-    <color name="accent_pink">#FF4081</color>
+    <!-- Accessible Pastel Theme Colors -->
+    <!-- Primary pastel colors with WCAG AA contrast compliance -->
+    <color name="primary_pastel_blue">#6B9BD1</color>
+    <color name="primary_pastel_blue_dark">#4A7BA7</color>
+    <color name="accent_pastel_rose">#D4838B</color>
+    <color name="accent_pastel_lavender">#9D8EC4</color>
     
-    <!-- Text colors -->
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
+    <!-- Secondary pastel colors -->
+    <color name="pastel_mint">#85C1A0</color>
+    <color name="pastel_peach">#E8B4A0</color>
+    <color name="pastel_sky">#A8D5E2</color>
+    <color name="pastel_cream">#F5ECD7</color>
+    
+    <!-- Text colors - ensuring readability -->
+    <color name="text_primary">#2C3E50</color>
+    <color name="text_secondary">#5D6D7E</color>
     <color name="text_white">#FFFFFF</color>
+    <color name="text_on_pastel">#2C3E50</color>
     
     <!-- Background colors -->
-    <color name="background_light">#FAFAFA</color>
+    <color name="background_light">#F8F9FA</color>
+    <color name="background_pastel_gradient_start">#E8F4F8</color>
+    <color name="background_pastel_gradient_end">#F5E6F1</color>
     <color name="background_white">#FFFFFF</color>
     <color name="background_dark">#303030</color>
     
-    <!-- Status colors -->
-    <color name="success_green">#4CAF50</color>
-    <color name="warning_orange">#FF9800</color>
-    <color name="error_red">#F44336</color>
+    <!-- Status colors with pastel tones -->
+    <color name="success_pastel_green">#7CB88F</color>
+    <color name="warning_pastel_orange">#E8AD79</color>
+    <color name="error_pastel_red">#D97B7B</color>
+    
+    <!-- Button colors -->
+    <color name="button_primary">#6B9BD1</color>
+    <color name="button_primary_pressed">#5A89BC</color>
+    <color name="button_secondary">#9D8EC4</color>
+    <color name="button_secondary_pressed">#8B7CAF</color>
     
     <!-- High contrast colors for accessibility -->
     <color name="high_contrast_black">#000000</color>
     <color name="high_contrast_white">#FFFFFF</color>
     <color name="high_contrast_blue">#0000FF</color>
+    
+    <!-- Legacy colors (keeping for backward compatibility) -->
+    <color name="primary_blue">#2196F3</color>
+    <color name="primary_blue_dark">#1976D2</color>
+    <color name="accent_pink">#FF4081</color>
+    <color name="success_green">#4CAF50</color>
+    <color name="warning_orange">#FF9800</color>
+    <color name="error_red">#F44336</color>
     
     <!-- Transparent colors -->
     <color name="transparent">#00000000</color>

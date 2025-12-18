@@ -152,11 +152,13 @@ public class LanguageSelectionActivity extends AppCompatActivity
                             // First message completed, speak the instruction
                             textToSpeechService.speak(getString(R.string.say_english_or_sinhala));
                         } else {
-                            // All messages completed, now start listening
-                            Log.d(TAG, "All TTS completed - starting voice recognition");
-                            if (voiceCommandService != null && !isLanguageSelected) {
-                                voiceCommandService.startListening();
-                            }
+                            // All messages completed, now start listening after a delay
+                            Log.d(TAG, "All TTS completed - starting voice recognition after delay");
+                            new android.os.Handler(getMainLooper()).postDelayed(() -> {
+                                if (voiceCommandService != null && !isLanguageSelected && !isTTSSpeaking()) {
+                                    voiceCommandService.startListening();
+                                }
+                            }, 800); // Wait 800ms to ensure audio system has released
                             textToSpeechService.setTTSListener(null); // Remove listener
                         }
                     }
@@ -164,10 +166,12 @@ public class LanguageSelectionActivity extends AppCompatActivity
                     @Override
                     public void onSpeechError() {
                         Log.e(TAG, "TTS error occurred");
-                        // Start voice recognition even if TTS fails
-                        if (voiceCommandService != null && !isLanguageSelected) {
-                            voiceCommandService.startListening();
-                        }
+                        // Start voice recognition even if TTS fails, but with delay
+                        new android.os.Handler(getMainLooper()).postDelayed(() -> {
+                            if (voiceCommandService != null && !isLanguageSelected && !isTTSSpeaking()) {
+                                voiceCommandService.startListening();
+                            }
+                        }, 800);
                         textToSpeechService.setTTSListener(null);
                     }
                 });
@@ -228,12 +232,12 @@ public class LanguageSelectionActivity extends AppCompatActivity
                         public void onSpeechCompleted() {
                             messageCount++;
                             if (messageCount == 2) {
-                                // Both messages completed, restart voice recognition
+                                // Both messages completed, restart voice recognition after delay
                                 new android.os.Handler(getMainLooper()).postDelayed(() -> {
-                                    if (voiceCommandService != null && !isLanguageSelected) {
+                                    if (voiceCommandService != null && !isLanguageSelected && !isTTSSpeaking()) {
                                         voiceCommandService.startListening();
                                     }
-                                }, 500);
+                                }, 800);
                                 textToSpeechService.setTTSListener(null);
                             }
                         }
@@ -242,10 +246,10 @@ public class LanguageSelectionActivity extends AppCompatActivity
                         public void onSpeechError() {
                             // Restart voice recognition even if TTS fails
                             new android.os.Handler(getMainLooper()).postDelayed(() -> {
-                                if (voiceCommandService != null && !isLanguageSelected) {
+                                if (voiceCommandService != null && !isLanguageSelected && !isTTSSpeaking()) {
                                     voiceCommandService.startListening();
                                 }
-                            }, 500);
+                            }, 800);
                             textToSpeechService.setTTSListener(null);
                         }
                     });
@@ -467,7 +471,8 @@ public class LanguageSelectionActivity extends AppCompatActivity
             PermissionUtils.areAllPermissionsGranted(this)) {
             
             new android.os.Handler(getMainLooper()).postDelayed(() -> {
-                if (!voiceCommandService.isListening()) {
+                // Only start if not already listening AND TTS is not speaking
+                if (!voiceCommandService.isListening() && !isTTSSpeaking()) {
                     startVoiceRecognitionSafely();
                 }
             }, 1000);

@@ -1349,6 +1349,8 @@ color abc_tint_spinner
 color abc_tint_switch_track
 color accent_material_dark
 color accent_material_light
+color accent_pastel_lavender
+color accent_pastel_rose
 color accent_pink
 color androidx_core_ripple_material_light
 color androidx_core_secondary_text_default_material_light
@@ -1358,6 +1360,8 @@ color background_floating_material_light
 color background_light
 color background_material_dark
 color background_material_light
+color background_pastel_gradient_end
+color background_pastel_gradient_start
 color background_white
 color bright_foreground_disabled_material_dark
 color bright_foreground_disabled_material_light
@@ -1367,6 +1371,10 @@ color bright_foreground_material_dark
 color bright_foreground_material_light
 color button_material_dark
 color button_material_light
+color button_primary
+color button_primary_pressed
+color button_secondary
+color button_secondary_pressed
 color cardview_dark_background
 color cardview_light_background
 color cardview_shadow_end_color
@@ -1415,6 +1423,7 @@ color dim_foreground_material_dark
 color dim_foreground_material_light
 color error_color_material_dark
 color error_color_material_light
+color error_pastel_red
 color error_red
 color foreground_material_dark
 color foreground_material_light
@@ -2049,12 +2058,18 @@ color mtrl_textinput_focused_box_stroke_color
 color mtrl_textinput_hovered_box_stroke_color
 color notification_action_color_filter
 color notification_icon_bg_color
+color pastel_cream
+color pastel_mint
+color pastel_peach
+color pastel_sky
 color primary_blue
 color primary_blue_dark
 color primary_dark_material_dark
 color primary_dark_material_light
 color primary_material_dark
 color primary_material_light
+color primary_pastel_blue
+color primary_pastel_blue_dark
 color primary_text_default_material_dark
 color primary_text_default_material_light
 color primary_text_disabled_material_dark
@@ -2067,12 +2082,14 @@ color secondary_text_disabled_material_dark
 color secondary_text_disabled_material_light
 color semi_transparent_black
 color success_green
+color success_pastel_green
 color switch_thumb_disabled_material_dark
 color switch_thumb_disabled_material_light
 color switch_thumb_material_dark
 color switch_thumb_material_light
 color switch_thumb_normal_material_dark
 color switch_thumb_normal_material_light
+color text_on_pastel
 color text_primary
 color text_secondary
 color text_white
@@ -2080,6 +2097,7 @@ color tooltip_background_dark
 color tooltip_background_light
 color transparent
 color warning_orange
+color warning_pastel_orange
 dimen abc_action_bar_content_inset_material
 dimen abc_action_bar_content_inset_with_nav
 dimen abc_action_bar_default_height_material
@@ -3056,6 +3074,9 @@ drawable notification_template_icon_bg
 drawable notification_template_icon_low_bg
 drawable notification_tile_bg
 drawable notify_panel_notification_icon_bg
+drawable rounded_background_gradient
+drawable rounded_button_primary
+drawable rounded_button_secondary
 drawable test_level_drawable
 drawable tooltip_frame_dark
 drawable tooltip_frame_light
@@ -4312,6 +4333,8 @@ style CardView
 style CardView_Dark
 style CardView_Light
 style FullScreenTheme
+style HeadingTextStyle
+style InstructionTextStyle
 style LargeTextStyle
 style MaterialAlertDialog_Material3
 style MaterialAlertDialog_Material3_Animation
@@ -4347,6 +4370,8 @@ style Platform_V21_AppCompat_Light
 style Platform_V25_AppCompat
 style Platform_V25_AppCompat_Light
 style Platform_Widget_AppCompat_Spinner
+style RoundedButtonPrimary
+style RoundedButtonSecondary
 style RtlOverlay_DialogWindowTitle_AppCompat
 style RtlOverlay_Widget_AppCompat_ActionBar_TitleItem
 style RtlOverlay_Widget_AppCompat_DialogTitle_Icon
