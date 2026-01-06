@@ -645,9 +645,9 @@ public class MainActivity extends AppCompatActivity
         
         switch (direction) {
             case LEFT:
-                return getString(R.string.move_left);
+                return getString(R.string.obstacle_detected_move_left);
             case RIGHT:
-                return getString(R.string.move_right);
+                return getString(R.string.obstacle_detected_move_right);
             case NONE:
                 return getString(R.string.slow_down);
             default:

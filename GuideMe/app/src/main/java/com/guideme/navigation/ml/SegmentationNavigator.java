@@ -103,18 +103,30 @@ public class SegmentationNavigator {
             pathState = PathState.BLOCKED_NEAR;
             direction = Direction.NONE;
             baseMessage = "Sidewalk blocked ahead, slow down";
-            
-            if (coverageNear >= BLOCKED_COVERAGE_THRESHOLD) {
 
-                int centerNear = computeSidewalkCenterX(mask256, ROW_NEAR);
-                if (centerNear >= 0) {
-                    if (centerNear < CAMERA_CENTER_X - 20) {
-                        direction = Direction.LEFT;
-                        baseMessage = "Obstacle ahead, move slightly left";
-                    } else if (centerNear > CAMERA_CENTER_X + 20) {
-                        direction = Direction.RIGHT;
-                        baseMessage = "Obstacle ahead, move slightly right";
-                    }
+            // Check all rows, prioritize furthest for earliest warning
+            int centerFar = computeSidewalkCenterX(mask256, ROW_FAR);    // ~8-12 feet
+            int centerMid = computeSidewalkCenterX(mask256, ROW_MID);    // ~4-6 feet
+            int centerNear = computeSidewalkCenterX(mask256, ROW_NEAR);  // ~1-3 feet
+
+            // Use the furthest available sidewalk detection
+            int guidanceCenter = -1;
+            if (centerFar >= 0) {
+                guidanceCenter = centerFar;  // Best: far detection available
+            } else if (centerMid >= 0) {
+                guidanceCenter = centerMid;  // Medium: mid detection available
+            } else if (centerNear >= 0) {
+                guidanceCenter = centerNear; // Last resort: near detection
+            }
+
+            // Provide directional guidance if any sidewalk detected
+            if (guidanceCenter >= 0) {
+                if (guidanceCenter < CAMERA_CENTER_X - 20) {
+                    direction = Direction.LEFT;
+                    baseMessage = "Obstacle ahead, move slightly left";
+                } else if (guidanceCenter > CAMERA_CENTER_X + 20) {
+                    direction = Direction.RIGHT;
+                    baseMessage = "Obstacle ahead, move slightly right";
                 }
             }
             
@@ -194,6 +206,29 @@ public class SegmentationNavigator {
             pathState = PathState.BLOCKED_NEAR;
             direction = Direction.NONE;
             baseMessage = "Sidewalk unclear ahead, slow down";
+            // Check all rows for directional guidance even in middle zone
+            int centerFar = computeSidewalkCenterX(mask256, ROW_FAR);
+            int centerMid = computeSidewalkCenterX(mask256, ROW_MID);
+            int centerNear = computeSidewalkCenterX(mask256, ROW_NEAR);
+
+            int guidanceCenter = -1;
+            if (centerFar >= 0) {
+                guidanceCenter = centerFar;
+            } else if (centerMid >= 0) {
+                guidanceCenter = centerMid;
+            } else if (centerNear >= 0) {
+                guidanceCenter = centerNear;
+            }
+
+            if (guidanceCenter >= 0) {
+                if (guidanceCenter < CAMERA_CENTER_X - 20) {
+                    direction = Direction.LEFT;
+                    baseMessage = "Obstacle ahead, move slightly left";
+                } else if (guidanceCenter > CAMERA_CENTER_X + 20) {
+                    direction = Direction.RIGHT;
+                    baseMessage = "Obstacle ahead, move slightly right";
+                }
+            }
             resetCenteringCounters();
         }
 
