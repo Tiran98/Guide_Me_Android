@@ -36,8 +36,8 @@ public class YoloHazardDetector {
     private static final int NUM_DETECTIONS = 2100;
     private static final int NUM_ELEMENTS_PER_DETECTION = 84;
     
-    private static final float CONFIDENCE_THRESHOLD = 0.45f;
-    private static final float OVERLAP_THRESHOLD = 0.10f;
+    private static final float CONFIDENCE_THRESHOLD = 0.25f;
+    private static final float OVERLAP_THRESHOLD = 0.05f;
     
     private static final int CLASS_BICYCLE = 1;
     private static final int CLASS_CAR = 2;
